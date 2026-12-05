@@ -237,11 +237,11 @@ include tools/recipe_methods/propofol/compute_propofol_reference_features.py
 include tools/recipe_methods/propofol/precompute_propofol_cleaning.py
 include tools/recipe_methods/propofol/propofol_group.py
 include tools/recipe_methods/propofol/workflow.py
-include tools/recipe_methods/replay_recipe.py
 include tools/recipe_methods/pursue_mmn/__init__.py
 include tools/recipe_methods/pursue_mmn/mmn_group.py
 include tools/recipe_methods/pursue_mmn/mmn_participant.py
 include tools/recipe_methods/pursue_mmn/workflow.py
+include tools/recipe_methods/replay_recipe.py
 include tools/recipe_methods/resting/__init__.py
 include tools/recipe_methods/resting/participant.py
 include tools/recipe_methods/resting/rest_group.py
