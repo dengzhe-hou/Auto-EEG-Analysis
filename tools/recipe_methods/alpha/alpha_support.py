@@ -6,7 +6,7 @@ from autoreject.autoreject import _get_interp_chs, _interpolate_bad_epochs
 import mne
 import numpy as np
 
-from .alpha_fit import BASELINE, CODES, EPOCH_RANGE, FREQUENCIES, LEFT_ROI, RIGHT_ROI, load_raw
+from .alpha_fit import BASELINE, CODES, EPOCH_RANGE, FREQUENCIES, LEFT_ROI, RIGHT_ROI, load_raw, morlet_support
 
 
 def expanded_epochs(person, raw_root, previous, fit_directory, report):
@@ -28,8 +28,10 @@ def expanded_epochs(person, raw_root, previous, fit_directory, report):
     with np.load(old/"autoreject.npz",allow_pickle=False) as log:
         channels=log["channels"].tolist()
         assert raw.ch_names==channels
-        use=~log["bad_epochs"]
-        chosen=log["epoch_event_indices"][use]
+        use = ~log["bad_epochs"]
+        if "full_morlet_support" in log:
+            use &= log["full_morlet_support"]
+        chosen = log["epoch_event_indices"][use]
         labels=log["labels"].copy()
     native_rows=[r for r in rows if r["input_eligible"]]
     kept_rows=[native_rows[int(i)] for i in chosen]
@@ -38,10 +40,7 @@ def expanded_epochs(person, raw_root, previous, fit_directory, report):
                   for r in csv.DictReader(stream,delimiter="\t") if r["retained"]=="True"]
     actual=[(r["run"],int(r["source_event_row"]),int(r["native_sample_0based"]),r["cue"]) for r in kept_rows]
     assert actual==expected
-    support=max((len(w)-1)//2 for w in mne.time_frequency.morlet(
-                rate,FREQUENCIES,n_cycles=FREQUENCIES/2,zero_mean=True))
-    decimation=4
-    pad=((support+decimation-1)//decimation)*decimation
+    support, pad = morlet_support(rate)
     left,right=EPOCH_RANGE
     expanded=mne.Epochs(raw,events[chosen],event_id=CODES,tmin=left-pad/rate,tmax=right+pad/rate,
                         baseline=BASELINE,preload=True,reject_by_annotation=True,verbose="ERROR")

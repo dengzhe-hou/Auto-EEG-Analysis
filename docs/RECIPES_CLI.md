@@ -63,7 +63,10 @@ approved participant set in a real group analysis.
 - `spatial-attention` takes `people`, `minimum_retained_per_side` and
   `group_test`. It derives native event and sample maps from the original run
   files and checks them against `native_events` if provided. Cue codes, ICA and
-  power settings follow the supported recipe method.
+  power settings follow the supported recipe method. Supply each verified
+  acquisition run explicitly. A cue is retained for power analysis only if
+  the extended epoch contains the full Morlet support inside recorded EEG.
+  The trial table records any retained AutoReject trials excluded at this step.
 - `propofol` takes `people` with explicit paired states `awake.raw` and
   `sedated.raw`. Use the documented anesthesia configuration for cleaning and
   inference. A state can specify an `approved_cleaning` directory relative to

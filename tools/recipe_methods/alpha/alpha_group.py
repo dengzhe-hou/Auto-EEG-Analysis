@@ -91,7 +91,8 @@ def alpha_stats(input_data, config):
 def checked_person(item, folder, minimum, native_subject):
     identifier = item["subject"]
     receipt = read_json(folder / "SUBJECT_REFERENCE.json")
-    assert receipt["subject"] == identifier and receipt["native_runs"] == len(item["runs"]) == 6
+    assert receipt["subject"] == identifier
+    assert receipt["native_runs"] == len(item["runs"]) == len(native_subject["runs"])
     expected = {}
     for run in native_subject["runs"]:
         for event in run["native_events"]:

@@ -22,6 +22,13 @@ EPOCH_RANGE = (-.5, 1.5)
 BASELINE = (-.5, -.2)
 FREQUENCIES = np.arange(4., 31.)
 
+
+def morlet_support(rate):
+    wavelets = mne.time_frequency.morlet(rate, FREQUENCIES, n_cycles=FREQUENCIES / 2, zero_mean=True)
+    support = max((len(wavelet) - 1) // 2 for wavelet in wavelets)
+    padding = ((support + 3) // 4) * 4
+    return support, padding
+
 def load_raw(root, person):
     readings, events, source = [], [], []
     for run in person["runs"]:
@@ -89,11 +96,21 @@ def retain_trials(signal, events, sources, output):
     autoreject = AutoReject(random_state=SEED, n_jobs=1, verbose=False)
     clean, log = autoreject.fit_transform(epochs, return_log=True)
     np.testing.assert_array_equal(epochs.selection[~log.bad_epochs], clean.selection)
+
+    rate = signal.info["sfreq"]
+    _, padding = morlet_support(rate)
+    left, right = EPOCH_RANGE
+    padded = mne.Epochs(signal, events, event_id=CODES, tmin=left - padding / rate,
+                        tmax=right + padding / rate, baseline=None, preload=False,
+                        reject_by_annotation=True, verbose="ERROR").drop_bad(verbose="ERROR")
+    supported = np.isin(epochs.selection, padded.selection)
+    unsupported = ~supported[~log.bad_epochs]
     valid_rows = [i for i, row in enumerate(sources) if row["input_eligible"]]
     original_rows = {valid_rows[int(k)] for k in epochs.selection}
-    retained_rows = {valid_rows[int(k)] for k in clean.selection}
-    counts = {condition: len(clean[condition]) for condition in CODES}
-    assert counts == dict(Counter(sources[index]["cue"] for index in retained_rows))
+    retained_rows = {valid_rows[int(k)] for k in clean.selection[~unsupported]}
+    unsupported_rows = {valid_rows[int(k)] for k in clean.selection[unsupported]}
+    retained_sides = Counter(sources[index]["cue"] for index in retained_rows)
+    counts = {condition: retained_sides[condition] for condition in CODES}
     fields = ("run", "source_event_row", "native_sample_0based", "cue", "speaker_arrangement",
               "anticipation_ms", "retained", "reason")
     with (output / "trial-audit.tsv").open("x", encoding="utf-8", newline="") as f:
@@ -101,9 +118,12 @@ def retain_trials(signal, events, sources, output):
         writer.writeheader()
         for i, row in enumerate(sources):
             keep = i in retained_rows
-            reason = ("retained" if keep else "autoreject" if i in original_rows else
-                      "annotation_or_boundary" if row["input_eligible"] else "cue_interval_below_1000_ms")
+            reason = ("retained" if keep else "insufficient_morlet_support" if i in unsupported_rows else
+                      "autoreject" if i in original_rows else "annotation_or_boundary" if row["input_eligible"]
+                      else "cue_interval_below_1000_ms")
             writer.writerow({**{key: row[key] for key in fields[:-2]}, "retained": keep, "reason": reason})
     np.savez_compressed(output / "autoreject.npz", labels=log.labels, bad_epochs=log.bad_epochs,
+                        full_morlet_support=supported,
                         epoch_event_indices=epochs.selection, channels=log.ch_names)
+    clean.drop(np.flatnonzero(unsupported), reason="insufficient_morlet_support", verbose="ERROR")
     return clean, counts

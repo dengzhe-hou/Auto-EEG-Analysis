@@ -91,3 +91,45 @@ def test_lemon_reads_published_names_with_older_header_references(tmp_path):
     [(raw, _)] = lemon_blocks(case, ("eyes_closed",))["eyes_closed"]
     np.testing.assert_allclose(raw.get_data(), expected, atol=1e-12, rtol=0)
     assert header.read_bytes() == source
+
+
+def test_attention_counts_only_trials_with_full_morlet_support(tmp_path, monkeypatch):
+    import csv
+    from types import SimpleNamespace
+    import mne
+    import numpy as np
+
+    pytest.importorskip("autoreject")
+    pytest.importorskip("mne_icalabel")
+    pytest.importorskip("pyprep")
+    from recipe_methods.alpha import alpha_fit
+
+    class KeepAllEpochs:
+        def __init__(self, **settings):
+            pass
+
+        def fit_transform(self, epochs, return_log):
+            return epochs.copy(), SimpleNamespace(
+                bad_epochs=np.zeros(len(epochs), dtype=bool),
+                labels=np.zeros((len(epochs), len(epochs.ch_names))),
+                ch_names=epochs.ch_names)
+
+    monkeypatch.setattr(alpha_fit, "AutoReject", KeepAllEpochs)
+    raw = mne.io.RawArray(np.zeros((2, 7500)), mne.create_info(["P3", "P4"], 1000.0, "eeg"),
+                          verbose="ERROR")
+    events = np.array([[700, 0, 101], [2200, 0, 101], [4100, 0, 102]])
+    samples = ((700, "left"), (2200, "left"), (4100, "right"))
+    sources = [{"run": "one.vhdr", "source_event_row": index, "native_sample_0based": sample,
+                "cue": cue, "speaker_arrangement": 1, "anticipation_ms": 1500,
+                "input_eligible": True}
+               for index, (sample, cue) in enumerate(samples, 1)]
+    epochs, counts = alpha_fit.retain_trials(raw, events, sources, tmp_path)
+    np.testing.assert_array_equal(epochs.events, events[1:])
+    assert counts == {"left": 1, "right": 1}
+    with (tmp_path / "trial-audit.tsv").open(encoding="utf-8-sig", newline="") as stream:
+        audit = list(csv.DictReader(stream, delimiter="\t"))
+    assert audit[0]["reason"] == "insufficient_morlet_support"
+    assert [entry["retained"] for entry in audit] == ["False", "True", "True"]
+    with np.load(tmp_path / "autoreject.npz", allow_pickle=False) as saved:
+        np.testing.assert_array_equal(saved["bad_epochs"], [False, False, False])
+        np.testing.assert_array_equal(saved["full_morlet_support"], [False, True, True])
