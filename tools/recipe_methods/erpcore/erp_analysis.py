@@ -110,7 +110,7 @@ def analyze(raw, task, approved, out):
             np.testing.assert_array_equal(expected_times,times)
         per.append(result)
         arrays.append(waveforms)
-        (out / f'{subject}-audit.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
+        (out / f'{subject}-audit.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n', encoding="utf-8")
         print(subject, result['plus_count'],result['minus_count'],result['retention_passed'],flush=True)
 
     yes=np.asarray([d['retention_passed'] for d in per],dtype=bool)
@@ -144,5 +144,5 @@ def analyze(raw, task, approved, out):
              'cluster_threshold':threshold,'cluster_seed':42,'reference_computed':True,
              'scope':'Raw ERP waveforms, retained source event rows and group inference.',
              'model_calls':0}
-    (out/'REFERENCE.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
+    (out/'REFERENCE.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n', encoding="utf-8")
     print(summary,flush=True)

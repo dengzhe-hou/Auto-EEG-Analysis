@@ -1,5 +1,9 @@
 """Load the recorded EO and EC acquisition blocks with their original sample boundaries."""
 
+from contextlib import contextmanager
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
 import mne
 import numpy as np
 
@@ -16,23 +20,52 @@ def _verify_common_montage(raw, channels):
     return raw
 
 
+@contextmanager
+def lemon_header(signal):
+    """Resolve the published LEMON companion names without modifying the originals."""
+    signal = Path(signal).resolve()
+    lines = signal.read_text(encoding="utf-8-sig").splitlines()
+    suffixes = {"DataFile": ".eeg", "MarkerFile": ".vmrk"}
+    entries = {}
+    for index, line in enumerate(lines):
+        key, _, value = line.partition("=")
+        if key in suffixes:
+            entries[key] = (index, value.strip())
+    if entries.keys() != suffixes.keys():
+        raise ValueError(f"Expected data and marker references in {signal.name}")
+    if all((signal.parent / value).is_file() for _, value in entries.values()):
+        yield signal
+        return
+
+    companions = {key: signal.with_suffix(suffix) for key, suffix in suffixes.items()}
+    if not all(path.is_file() for path in companions.values()):
+        raise FileNotFoundError(f"Missing BrainVision data or marker companion for {signal.name}")
+    for key, path in companions.items():
+        lines[entries[key][0]] = f"{key}={path}"
+    with TemporaryDirectory(prefix="aea-lemon-") as directory:
+        working_header = Path(directory) / signal.name
+        working_header.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        yield working_header
+
+
 def lemon_blocks(case, states=("eyes_open", "eyes_closed")):
     """Keep the exact native endpoints so the selected state never straddles a boundary."""
     root = case["native_blocks"]
     rate = root["recording_rate_hz"]
     result = {state: [] for state in states}
-    for block in root["blocks"]:
-        if block["state"] not in result:
-            continue
-        start, stop = block["start_sample"], block["stop_sample_exclusive"]
-        assert 0 <= start < stop <= root["recording_samples"]
-        with mne.io.read_raw_brainvision(case["signal"], preload=False, verbose="ERROR") as raw:
-            assert raw.info["sfreq"] == rate and raw.n_times == root["recording_samples"]
-            _verify_common_montage(raw, case["channels"])
-            selected = raw.crop(tmin=start / rate, tmax=(stop - 1) / rate, include_tmax=True)
-            assert selected.n_times == stop - start
-            selected.load_data(verbose="ERROR")
-        result[block["state"]].append((selected, block))
+    with lemon_header(case["signal"]) as header:
+        for block in root["blocks"]:
+            if block["state"] not in result:
+                continue
+            start, stop = block["start_sample"], block["stop_sample_exclusive"]
+            assert 0 <= start < stop <= root["recording_samples"]
+            with mne.io.read_raw_brainvision(header, preload=False, verbose="ERROR") as raw:
+                assert raw.info["sfreq"] == rate and raw.n_times == root["recording_samples"]
+                _verify_common_montage(raw, case["channels"])
+                selected = raw.crop(tmin=start / rate, tmax=(stop - 1) / rate, include_tmax=True)
+                assert selected.n_times == stop - start
+                selected.load_data(verbose="ERROR")
+            result[block["state"]].append((selected, block))
     return result
 
 

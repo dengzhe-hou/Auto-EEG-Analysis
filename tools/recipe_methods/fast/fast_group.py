@@ -126,7 +126,7 @@ def assemble(people, participants, output):
     for person in people:
         subject = person["subject"]
         directory = participants / subject
-        result = json.loads((directory / "SUBJECT_REFERENCE.json").read_text(encoding="utf-8"))
+        result = json.loads((directory / "SUBJECT_REFERENCE.json").read_text(encoding="utf-8-sig"))
         if result["subject"] != subject:
             raise ValueError(f"Participant record does not match its source ID {subject}")
         if not result["eligible"]:

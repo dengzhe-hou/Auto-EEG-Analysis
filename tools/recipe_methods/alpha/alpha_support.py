@@ -33,7 +33,7 @@ def expanded_epochs(person, raw_root, previous, fit_directory, report):
         labels=log["labels"].copy()
     native_rows=[r for r in rows if r["input_eligible"]]
     kept_rows=[native_rows[int(i)] for i in chosen]
-    with (old/"trial-audit.tsv").open(encoding="utf-8",newline="") as stream:
+    with (old/"trial-audit.tsv").open(encoding="utf-8-sig",newline="") as stream:
         expected=[(r["run"],int(r["source_event_row"]),int(r["native_sample_0based"]),r["cue"])
                   for r in csv.DictReader(stream,delimiter="\t") if r["retained"]=="True"]
     actual=[(r["run"],int(r["source_event_row"]),int(r["native_sample_0based"]),r["cue"]) for r in kept_rows]

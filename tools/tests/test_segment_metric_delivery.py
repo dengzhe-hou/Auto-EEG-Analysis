@@ -96,7 +96,7 @@ def test_undefined_sampen_is_null_without_dropping_channels(tmp_path):
     plan["sample_entropy"]["r_fraction"] = 0.
     result, checked = run_plan(plan, raw, tmp_path)
     assert result["sampen_mean"] is None and checked["passed"]
-    assert json.loads((tmp_path / "result.json").read_text())["sampen_mean"] is None
+    assert json.loads((tmp_path / "result.json").read_text(encoding="utf-8-sig"))["sampen_mean"] is None
     with np.load(tmp_path / "analysis_evidence.npz") as evidence:
         assert np.isnan(evidence["channel_entropy"][0])
         assert np.isfinite(evidence["channel_entropy"][1])
@@ -124,7 +124,7 @@ def test_check_rejects_short_ranked_names_even_with_correct_evidence(variance_ra
     plan = approved("channel_variance", variance_raw.ch_names)
     result, _ = run_plan(plan, variance_raw, tmp_path)
     result["top_channels"] = ["F7", "Fp2", "Pz"]
-    (tmp_path / "result.json").write_text(json.dumps(result))
+    (tmp_path / "result.json").write_text(json.dumps(result), encoding="utf-8")
     checked = check_outputs(plan, tmp_path, raw_input=variance_raw)
     assert not checked["passed"]
     assert any(row["name"] == "derived.top_channels" and not row["passed"]

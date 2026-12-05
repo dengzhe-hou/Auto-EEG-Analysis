@@ -13,7 +13,7 @@ from ..delivery import read_json, write_json
 
 
 def check_trials(path, outcome):
-    with path.open(encoding="utf-8", newline="") as stream:
+    with path.open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     all_events = Counter(r["condition"] for r in rows)
     kept = Counter(r["condition"] for r in rows if r["retained"] == "True")

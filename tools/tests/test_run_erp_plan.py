@@ -164,7 +164,7 @@ def test_resume_rebuilds_incomplete_erp_derivative(tmp_path, plan, monkeypatch):
     result, check = entry.run_plan(plan, root, workspace, atol_uv=1e-9, resume=True)
     assert check['passed'] and result['status'] == 'computed'
     assert len(calls) == 1
-    assert (workspace / 'interrupted-derivatives/attempt-002' / relative).read_text() == header
+    assert (workspace / 'interrupted-derivatives/attempt-002' / relative).read_text(encoding="utf-8-sig") == header
     with np.load(workspace / 'analysis_evidence.npz', allow_pickle=False) as evidence:
         np.testing.assert_array_equal(entry.read_subject_erp(table, times_s=evidence['times_s']),
                                       evidence['roi_difference_uv'])
@@ -205,7 +205,7 @@ def test_resume_recovers_parts_of_a_saved_pair(
     assert len(calls) == expected_reads
     assert (workspace / archive / 'attempt-002' / retained_path).read_bytes() == partial
     assert (workspace / failed_path).is_file() and (workspace / retained_path).is_file()
-    assert json.loads((workspace / 'FINAL_SUBMISSION.md').read_text()) == result
+    assert json.loads((workspace / 'FINAL_SUBMISSION.md').read_text(encoding="utf-8-sig")) == result
 
 
 @pytest.mark.parametrize('filename', ['execution.json', 'FINAL_SUBMISSION.md'])
@@ -217,9 +217,9 @@ def test_resume_after_interrupted_journal_or_final_write(tmp_path, plan, monkeyp
 
     def interrupt(path, content, *args, **kwargs):
         if path.name == filename and participant.is_file() and path.is_relative_to(workspace):
-            write_text(path, content[:7], *args, **kwargs)
+            write_text(path, content[:7], *args, **kwargs, encoding="utf-8")
             raise KeyboardInterrupt('interrupted before publishing the file')
-        return write_text(path, content, *args, **kwargs)
+        return write_text(path, content, *args, **kwargs, encoding="utf-8")
 
     with monkeypatch.context() as stopped:
         stopped.setattr(Path, 'write_text', interrupt)
@@ -227,7 +227,7 @@ def test_resume_after_interrupted_journal_or_final_write(tmp_path, plan, monkeyp
             entry.run_plan(plan, root, workspace, atol_uv=1e-9)
 
     execution = workspace / 'execution.json'
-    journal = json.loads(execution.read_text(encoding='utf-8'))
+    journal = json.loads(execution.read_text(encoding='utf-8-sig'))
     assert journal['status'] == 'running'
     assert participant.is_file() and len(reads) == 1
     assert not (workspace / 'FINAL_SUBMISSION.md').exists()
@@ -242,8 +242,8 @@ def test_resume_after_interrupted_journal_or_final_write(tmp_path, plan, monkeyp
     monkeypatch.setattr(entry.os, 'kill', stopped_process)
     result, check = entry.run_plan(plan, root, workspace, atol_uv=1e-9, resume=True)
     assert check['passed'] and len(reads) == 1
-    assert json.loads(execution.read_text(encoding='utf-8'))['status'] == 'completed'
-    assert json.loads((workspace / 'FINAL_SUBMISSION.md').read_text(encoding='utf-8')) == result
+    assert json.loads(execution.read_text(encoding='utf-8-sig'))['status'] == 'completed'
+    assert json.loads((workspace / 'FINAL_SUBMISSION.md').read_text(encoding='utf-8-sig')) == result
     if receipt is not None:
         assert prior_check.read_bytes() == receipt
         assert (workspace / 'delivery-checks/check-002.json').is_file()
@@ -266,12 +266,12 @@ def test_resume_preserves_a_partial_final_file(tmp_path, plan, monkeypatch):
     result, check = entry.run_plan(plan, root, workspace, atol_uv=1e-9, resume=True)
     assert check['passed'] and len(reads) == 1
     archive = workspace / 'interrupted-outputs/attempt-002' / final.name
-    assert archive.read_text(encoding='utf-8') == '{\n'
-    assert json.loads(final.read_text(encoding='utf-8')) == result
+    assert archive.read_text(encoding='utf-8-sig') == '{\n'
+    assert json.loads(final.read_text(encoding='utf-8-sig')) == result
 
 
 def shift_waveform(path, offset, *, first_sample_only=False):
-    with path.open(encoding='utf-8', newline='') as stream:
+    with path.open(encoding='utf-8-sig', newline='') as stream:
         heading, *rows = csv.reader(stream, delimiter='\t')
     for row in rows[:1] if first_sample_only else rows:
         row[1] = repr(float(row[1]) + offset)
@@ -294,7 +294,7 @@ def test_runner_withholds_final_when_exported_waveform_disagrees(tmp_path, plan,
     monkeypatch.setattr(entry, 'finalize_delivery', alter_derivative)
     with pytest.raises(ValueError, match='Final delivery check failed'):
         entry.run_plan(plan, root, workspace, atol_uv=1e-9)
-    check = json.loads((workspace / 'delivery-checks/check-001.json').read_text(encoding='utf-8'))
+    check = json.loads((workspace / 'delivery-checks/check-001.json').read_text(encoding='utf-8-sig'))
     assert check['coverage']['derivative_waveforms'] == 'participant_samples'
     assert check['problems'] == ['sub-001 derivative waveform differs from saved ROI samples in uV']
     assert len(reads) == 1 and not (workspace / 'FINAL_SUBMISSION.md').exists()
@@ -354,7 +354,7 @@ def test_resume_reconciles_final_after_execution_record_was_interrupted(tmp_path
     final = workspace / 'FINAL_SUBMISSION.md'
     check_file = workspace / 'delivery-checks/check-001.json'
     journal = workspace / 'execution.json'
-    before = json.loads(journal.read_text(encoding='utf-8'))
+    before = json.loads(journal.read_text(encoding='utf-8-sig'))
     assert before['status'] == 'running'
     saved = final.read_bytes(), check_file.read_bytes()
 
@@ -363,7 +363,7 @@ def test_resume_reconciles_final_after_execution_record_was_interrupted(tmp_path
         entry.run_plan(plan, root, workspace, atol_uv=1e-9, resume=True)
     monkeypatch.setattr(entry, 'process_running', lambda pid: False)
     result, check = entry.run_plan(plan, root, workspace, atol_uv=1e-9, resume=True)
-    state = json.loads(journal.read_text(encoding='utf-8'))
+    state = json.loads(journal.read_text(encoding='utf-8-sig'))
     assert result == json.loads(saved[0]) and check == json.loads(saved[1])
     assert state['status'] == state['steps'][-1]['status'] == 'completed'
     assert state['reconciled_at'] and len(state['attempts']) == 1 and len(reads) == 1
@@ -407,8 +407,8 @@ def test_finalize_cli_retains_a_check_for_unreadable_json(tmp_path, plan, monkey
            '--plan', str(workspace / 'APPROVED_PLAN.json'), '--workspace', str(workspace), '--atol-uv', '1e-9']
     completed = subprocess.run(cmd, capture_output=True, text=True)
     assert completed.returncode == 1 and not completed.stderr, completed.stderr
-    checked = json.loads((workspace / 'delivery-checks/check-001.json').read_text(encoding='utf-8'))
+    checked = json.loads((workspace / 'delivery-checks/check-001.json').read_text(encoding='utf-8-sig'))
     assert checked == json.loads(completed.stdout) and not checked['passed']
     assert any(target in problem and 'unreadable' in problem for problem in checked['problems'])
     assert not (workspace / 'FINAL_SUBMISSION.md').exists()
-    assert invalid.read_text(encoding='utf-8') == '{\n'
+    assert invalid.read_text(encoding='utf-8-sig') == '{\n'

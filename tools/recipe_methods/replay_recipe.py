@@ -14,7 +14,7 @@ def main():
     args = parser.parse_args()
 
     plan = Path(__file__).resolve().with_name("approved-plan.json")
-    recipe = json.loads(plan.read_text(encoding="utf-8"))["recipe"]
+    recipe = json.loads(plan.read_text(encoding="utf-8-sig"))["recipe"]
     command = [sys.executable, "-m", "auto_eeg_analysis", "run-recipe", recipe,
                "--plan", str(plan), "--data", str(args.data), "--output", str(args.output)]
     return subprocess.run(command, check=False).returncode

@@ -191,9 +191,9 @@ def test_dominant_band_is_reported_and_checked_against_all_candidates(tmp_path):
     assert check_outputs(plan, tmp_path, final_result=result, report_text=report)["passed"]
     assert not check_outputs(plan, tmp_path, final_result=result,
                              report_text=report + "\nAlpha had the greatest power.")["passed"]
-    (tmp_path/"result.json").write_text(json.dumps(wrong))
+    (tmp_path/"result.json").write_text(json.dumps(wrong), encoding="utf-8")
     assert not check_outputs(plan, tmp_path, raw_input=raw, final_result=wrong)["passed"]
-    (tmp_path/"result.json").write_text(json.dumps({**result, "dominant_band":"alpha"}))
+    (tmp_path/"result.json").write_text(json.dumps({**result, "dominant_band":"alpha"}), encoding="utf-8")
     assert not check_outputs(plan, tmp_path, raw_input=raw)["passed"]
     write_outputs(result, {"channels":["Cz"]}, tmp_path)
     incomplete = check_outputs(plan, tmp_path, raw_input=raw)

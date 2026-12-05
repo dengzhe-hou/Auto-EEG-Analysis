@@ -100,7 +100,7 @@ def checked_person(item, folder, minimum, native_subject):
             expected[key] = (int(event["native_sample_0based"]), event["cue"], event["input_eligible"])
     counts = Counter()
     seen = set()
-    with (folder / "trial-audit.tsv").open(encoding="utf-8", newline="") as stream:
+    with (folder / "trial-audit.tsv").open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
             key = row["run"], int(row["source_event_row"])
             assert key not in seen

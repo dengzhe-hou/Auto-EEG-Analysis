@@ -130,7 +130,7 @@ def source_revision(root: Path) -> tuple[str, list[str] | None]:
             text=True).splitlines()
         return commit, dirty
     version_file = root / "tools/env/ARCHIVE_VERSION"
-    stamp = version_file.read_text(encoding="utf-8").strip()
+    stamp = version_file.read_text(encoding="utf-8-sig").strip()
     if not re.fullmatch(r"[a-f0-9]{40} \S+", stamp):
         raise ValueError(f"Missing the packaged AEA source revision in {version_file}")
     return stamp.split(maxsplit=1)[0], None

@@ -56,11 +56,11 @@ def test_cli_delivers_at_requested_populated_workspace_and_preserves_first_run(r
                '--plan', str(contract), '--input', str(source), '--output', str(workspace)]
     completed = subprocess.run(command, capture_output=True, text=True)
     assert completed.returncode == 0, completed.stderr
-    result = json.loads((workspace / 'result.json').read_text(encoding='utf-8'))
+    result = json.loads((workspace / 'result.json').read_text(encoding='utf-8-sig'))
     assert json.loads(completed.stdout) == result
-    assert json.loads((workspace / 'FINAL_SUBMISSION.md').read_text(encoding='utf-8')) == result
-    assert json.loads((workspace / 'SELF_CHECK.json').read_text(encoding='utf-8'))['passed']
-    assert json.loads((workspace / 'execution.json').read_text(encoding='utf-8'))['status'] == 'completed'
+    assert json.loads((workspace / 'FINAL_SUBMISSION.md').read_text(encoding='utf-8-sig')) == result
+    assert json.loads((workspace / 'SELF_CHECK.json').read_text(encoding='utf-8-sig'))['passed']
+    assert json.loads((workspace / 'execution.json').read_text(encoding='utf-8-sig'))['status'] == 'completed'
     with np.load(workspace / 'analysis_evidence.npz', allow_pickle=False) as arrays:
         assert arrays['channels'].tolist() == ['Cz', 'Pz']
     for relative, contents in original_files.items():

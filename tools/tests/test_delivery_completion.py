@@ -82,8 +82,8 @@ def test_missing_input_is_saved_without_substitution_or_numeric_invention(raw, t
     result, checked = runner.run_plan(p, raw, tmp_path)
     assert result['status'] == 'unavailable' and 'amplitude' not in result
     assert checked['passed']
-    assert json.loads((tmp_path / 'result.json').read_text()) == result
-    assert json.loads((tmp_path / 'FINAL_SUBMISSION.md').read_text()) == result
+    assert json.loads((tmp_path / 'result.json').read_text(encoding="utf-8-sig")) == result
+    assert json.loads((tmp_path / 'FINAL_SUBMISSION.md').read_text(encoding="utf-8-sig")) == result
     assert not checked['coverage']['approved_processing_recomputed']
     np.testing.assert_array_equal(raw.get_data(), before)
     write_outputs({'status': 'computed', 'explanation': 'Incorrectly substituted available input.'}, {}, tmp_path)
@@ -161,7 +161,7 @@ def test_before_after_notch_is_saved_and_checked_in_one_execution(raw, tmp_path)
     assert result['suppression_ratio'] == pytest.approx(expected, abs=1e-10)
     assert result['suppressed'] == (expected < .5)
     assert checked['passed'] and checked['coverage']['comparison_branches_recomputed'] == ['before', 'after']
-    assert json.loads((tmp_path / 'FINAL_SUBMISSION.md').read_text()) == result
+    assert json.loads((tmp_path / 'FINAL_SUBMISSION.md').read_text(encoding="utf-8-sig")) == result
     np.testing.assert_array_equal(raw.get_data(), before)
 
 
@@ -171,4 +171,4 @@ def test_failed_self_check_retains_data_but_never_writes_completed_submission(ra
         runner.run_plan(roi_plan(), raw, tmp_path)
     assert (tmp_path / 'result.json').exists() and (tmp_path / 'SELF_CHECK.json').exists()
     assert not (tmp_path / 'FINAL_SUBMISSION.md').exists()
-    assert json.loads((tmp_path / 'execution.json').read_text())['status'] == 'failed'
+    assert json.loads((tmp_path / 'execution.json').read_text(encoding="utf-8-sig"))['status'] == 'failed'

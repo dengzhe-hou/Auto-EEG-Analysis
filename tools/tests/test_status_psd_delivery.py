@@ -13,7 +13,6 @@ import mne
 import numpy as np
 import pytest
 from scipy.signal import welch
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -116,13 +115,14 @@ def test_psd_figure_draws_actual_complete_signal_and_checks_saved_plot_data(raw,
         arrays = {key: archive[key] for key in archive.files}
     np.testing.assert_allclose(arrays['plotted_psd'], psd[:, mask], rtol=1e-10, atol=1e-26)
     np.testing.assert_allclose(arrays['plotted_mean_psd'], expected_lines[-1], rtol=1e-10, atol=1e-26)
+    Image = pytest.importorskip('PIL.Image')
     image = Image.open(tmp_path / 'file_check/requested_psd.png')
     assert min(image.info['dpi']) >= 599
     assert np.asarray(image.convert('RGB')).std() > 1
     assert (tmp_path / 'file_check/requested_psd.pdf').read_bytes().startswith(b'%PDF')
     tree = ElementTree.parse(tmp_path / 'file_check/requested_psd.svg')
     assert any('Frequency (Hz)' in ''.join(node.itertext()) for node in tree.iter() if node.tag.endswith('text'))
-    assert json.loads((tmp_path / 'FINAL_SUBMISSION.md').read_text()) == result
+    assert json.loads((tmp_path / 'FINAL_SUBMISSION.md').read_text(encoding="utf-8-sig")) == result
     np.testing.assert_array_equal(raw.get_data(), original)
     arrays['plotted_psd'] *= 1e12
     write_outputs(result, arrays, tmp_path)
@@ -191,8 +191,8 @@ def test_plot_failure_retains_computed_psd_without_final_submission(raw, tmp_pat
         runner.run_plan(plot_plan(), raw, tmp_path)
     with np.load(tmp_path / 'analysis_evidence.npz', allow_pickle=False) as arrays:
         assert arrays['psd'].shape[0] == 2
-    assert json.loads((tmp_path / 'result.json').read_text())['status'] == 'incomplete'
-    assert json.loads((tmp_path / 'execution.json').read_text())['status'] == 'failed'
+    assert json.loads((tmp_path / 'result.json').read_text(encoding="utf-8-sig"))['status'] == 'incomplete'
+    assert json.loads((tmp_path / 'execution.json').read_text(encoding="utf-8-sig"))['status'] == 'failed'
     assert not (tmp_path / 'FINAL_SUBMISSION.md').exists()
 
 
@@ -201,7 +201,7 @@ def test_real_cli_and_archived_source_replay_export_identical_psd(raw, tmp_path)
     raw.save(source, overwrite=False, verbose=False)
     original = source.read_bytes()
     contract = tmp_path / 'PUBLIC_CONTRACT.json'
-    contract.write_text(json.dumps(plot_plan()))
+    contract.write_text(json.dumps(plot_plan()), encoding="utf-8")
     first, second = tmp_path / 'first', tmp_path / 'replay'
     for program, target in [(ROOT / 'tools/run_continuous_plan.py', first),
             (first / 'executed-source/tools/run_continuous_plan.py', second)]:
@@ -209,9 +209,9 @@ def test_real_cli_and_archived_source_replay_export_identical_psd(raw, tmp_path)
             '--input', str(source), '--output', str(target)], text=True, capture_output=True)
         assert completed.returncode == 0, completed.stderr
         assert (target / 'file_check/requested_psd.png').exists()
-        assert json.loads((target / 'SELF_CHECK.json').read_text())['passed']
+        assert json.loads((target / 'SELF_CHECK.json').read_text(encoding="utf-8-sig"))['passed']
     assert (first / 'executed-source/tools/examples/plot_style.py').read_bytes() == (ROOT / 'tools/examples/plot_style.py').read_bytes()
-    assert json.loads((first / 'result.json').read_text()) == json.loads((second / 'result.json').read_text())
+    assert json.loads((first / 'result.json').read_text(encoding="utf-8-sig")) == json.loads((second / 'result.json').read_text(encoding="utf-8-sig"))
     with np.load(first / 'analysis_evidence.npz') as a, np.load(second / 'analysis_evidence.npz') as b:
         assert a.files == b.files
         for key in a.files:

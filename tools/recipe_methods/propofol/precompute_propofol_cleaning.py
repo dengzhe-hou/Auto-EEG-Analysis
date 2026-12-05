@@ -38,7 +38,7 @@ def reapply_approved_cleaning(path, decisions, destination):
     """Recompute the cleaned signal from raw EEG and explicitly supplied decisions."""
     receipt_path = decisions / "CLEANING.json"
     ica_path = decisions / "cleaning-ica.fif"
-    report = json.loads(receipt_path.read_text(encoding="utf-8"))
+    report = json.loads(receipt_path.read_text(encoding="utf-8-sig"))
     raw, removed = load_state(path)
     if (Path(report["source"]).name != path.name
             or removed != report["removed_auxiliary_channels"]
@@ -108,7 +108,7 @@ def prepare_state(path, destination):
               "iclabel": {"backend": "onnx", "class_order": list(ICLABEL_CLASSES), "labels": labels,
                           "probabilities": probabilities.tolist(), "excluded": ica.exclude,
                           "rejection_policy": "Reject components with a top label of eye blink, muscle artifact or heart beat."}}
-    with (destination / "CLEANING.json").open("x") as stream:
+    with (destination / "CLEANING.json").open("x", encoding="utf-8") as stream:
         json.dump(report, stream, indent=2, allow_nan=False)
         stream.write("\n")
     return report

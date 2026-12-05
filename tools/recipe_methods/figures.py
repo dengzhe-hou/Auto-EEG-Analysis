@@ -99,7 +99,7 @@ def microstate_maps(evidence):
 def paired_metrics(source):
     import matplotlib.pyplot as plt
 
-    with Path(source).open(encoding="utf-8", newline="") as stream:
+    with Path(source).open(encoding="utf-8-sig", newline="") as stream:
         table = csv.DictReader(stream, delimiter="\t")
         rows = list(table)
         metrics = [name for name in table.fieldnames if name not in ("subject", "state")]

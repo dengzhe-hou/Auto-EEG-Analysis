@@ -298,7 +298,7 @@ def run_recipe(recipe, filename, data_root, work):
                "data_root": str(data_root), "plan": "approved-plan.json", "replay_script": relative(replay_script),
                "result": relative(result), "evidence": relative(evidence),
                "figures": [relative(path) for path in figures], "packages": versions}
-    citation = (ROOT / "recipes" / recipe / "citation.bib").read_text(encoding="utf-8")
+    citation = (ROOT / "recipes" / recipe / "citation.bib").read_text(encoding="utf-8-sig")
     (work / "citation.bib").write_text(citation, encoding="utf-8")
     report = ["# " + recipe, "", "The analysis used the " + plan["method"] + " workflow.",
               "Recorded result status is " + status + ".", "",

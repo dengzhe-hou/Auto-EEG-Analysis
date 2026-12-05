@@ -75,8 +75,11 @@ approved participant set in a real group analysis.
 - Resting workflows take `people` and `analysis_plan` with the actual
   channel labels, cleaning and analysis settings. For MPI LEMON provide the
   native sampling rate and recording sample count plus the actual start and
-  exclusive stop sample for each state block. For Mumtaz provide the native
-  EO and EC recording paths, sampling rates and sample counts. For microstates,
+  exclusive stop sample for each state block. Keep the published BrainVision
+  header, waveform and marker files together. When the LEMON header uses older
+  acquisition names, the runner uses the published companion files with the
+  same stem as the header. For Mumtaz provide the native EO and EC recording
+  paths, sampling rates and sample counts. For microstates,
   the approved calibration file or recording comes from outside the analysis
   participants. A raw calibration recording has the same MPI LEMON fields as
   one person and uses the plan's explicit GFP and clustering settings.

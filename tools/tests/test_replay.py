@@ -137,7 +137,7 @@ def test_captures_packaged_source_without_git(tmp_path, monkeypatch):
     project = tmp_path / "study"
     analysis = project / "analysis"
     analysis.mkdir(parents=True)
-    (analysis / "run.json").write_text(json.dumps({"commands": [["{python}", "-c", "pass"]]}))
+    (analysis / "run.json").write_text(json.dumps({"commands": [["{python}", "-c", "pass"]]}), encoding="utf-8")
     data = tmp_path / "data"
     data.mkdir()
     bundle = tmp_path / "bundle"
@@ -151,6 +151,6 @@ def test_captures_packaged_source_without_git(tmp_path, monkeypatch):
 
     monkeypatch.setattr(replay.subprocess, "check_output", fail_if_git)
     replay.capture(project, data, bundle)
-    record = json.loads((bundle / "capture.json").read_text(encoding="utf-8"))
+    record = json.loads((bundle / "capture.json").read_text(encoding="utf-8-sig"))
     assert record["aea_commit"] == revision
     assert record["aea_modified_files"] is None
