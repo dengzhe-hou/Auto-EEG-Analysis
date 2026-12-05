@@ -1,5 +1,5 @@
 """Installable AEA resources. Scientific helpers live in the initialized project."""
 
 __version__ = "0.3.5"
-SOURCE_COMMIT = "3a6c66285b32447790602c123279ea9c0b2517b6"
-SOURCE_DATE = "2026-11-19T00:11:41+09:00"
+SOURCE_COMMIT = "42c3ac16ff1ea0c0e74cb833599559e1038aa626"
+SOURCE_DATE = "2026-12-06T04:12:42+09:00"
