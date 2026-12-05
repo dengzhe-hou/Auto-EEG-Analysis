@@ -1,0 +1,81 @@
+{
+  "recipe": "alpha-attention-cueing",
+  "method": "spatial-attention",
+  "case": "my-spatial-attention",
+  "people": [
+    {
+      "subject": "sub-001",
+      "runs": [
+        {
+          "signal": "sub-001/ses-001/eeg/sub-001_ses-001_task-listening_run1_eeg.vhdr",
+          "companion_files": [
+            "sub-001/ses-001/eeg/sub-001_ses-001_task-listening_run1_events.tsv",
+            "sub-001/ses-001/eeg/sub-001_ses-001_task-listening_run1_trialinfo.mat"
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "sub-002",
+      "runs": [
+        {
+          "signal": "sub-002/ses-001/eeg/sub-002_ses-001_task-listening_run1_eeg.vhdr",
+          "companion_files": [
+            "sub-002/ses-001/eeg/sub-002_ses-001_task-listening_run1_events.tsv",
+            "sub-002/ses-001/eeg/sub-002_ses-001_task-listening_run1_trialinfo.mat"
+          ]
+        }
+      ]
+    }
+  ],
+  "minimum_retained_per_side": 80,
+  "group_test": {
+    "cluster_forming_alpha": 0.05,
+    "seed": 42,
+    "permutations_requested": 5000,
+    "alpha_attention": {
+      "primary": {
+        "frequency_hz": [
+          8,
+          13
+        ],
+        "time_s": [
+          0.4,
+          0.8
+        ],
+        "tail": 1,
+        "alpha": 0.05,
+        "measure": "ipsilateral minus contralateral log10 power ratio",
+        "left": [
+          "P3",
+          "P7",
+          "PO7",
+          "O1"
+        ],
+        "right": [
+          "P4",
+          "P8",
+          "PO8",
+          "O2"
+        ]
+      },
+      "secondary": {
+        "bands_hz": [
+          [
+            4,
+            7
+          ],
+          [
+            15,
+            25
+          ]
+        ],
+        "tail": 0,
+        "alpha": 0.05,
+        "gated_by_primary": true,
+        "joint_cluster_maximum": true,
+        "connect_across_bands": false
+      }
+    }
+  }
+}

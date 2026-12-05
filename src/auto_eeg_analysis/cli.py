@@ -3,6 +3,8 @@ import argparse
 from pathlib import Path
 import runpy
 import shutil
+import subprocess
+import sys
 
 from . import SOURCE_COMMIT, __version__
 
@@ -35,9 +37,19 @@ def main(argv=None):
     init = commands.add_parser("init", help="Copy resources to a new or empty project directory.")
     init.add_argument("directory", type=Path)
     init.add_argument("--agent", choices=("codex", "claude", "both"), help="Create project-local skill links using the existing installer.")
+    run = commands.add_parser("run-recipe", help="Run an installed recipe from an approved plan")
+    run.add_argument("recipe", help="Slug from the installed recipe library")
+    run.add_argument("--plan", type=Path, required=True)
+    run.add_argument("--data", type=Path, required=True)
+    run.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     if args.command == "path":
         print(resource_root())
+    elif args.command == "run-recipe":
+        entry = resource_root() / "tools" / "run_recipe.py"
+        return subprocess.call([sys.executable, "-B", str(entry), args.recipe,
+                                "--plan", str(args.plan), "--data", str(args.data),
+                                "--output", str(args.output)])
     else:
         try:
             target, created, unchanged = initialize(args.directory, args.agent)

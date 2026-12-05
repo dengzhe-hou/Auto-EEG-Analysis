@@ -1,5 +1,15 @@
 # Versions and changes
 
+## Python package 0.3.5 candidate
+
+- Run the ten documented recipe routes from approved plans with the installed CLI.
+  Deliver the data-derived results, figures, reproducibility receipt and a replay script.
+- Retain trial and channel identity in ERP outputs and recover interrupted writes
+  after checking the existing artifacts.
+- Check saved continuous spectra and EEG exports against the executed analysis.
+- Reapply explicitly approved propofol cleaning decisions to the original EEG
+  when supplied for a recording. The default fits cleaning from raw EEG.
+
 ## Python package 0.3.4
 
 - Verify source event samples and read back exported EEG metadata in BIDS workflows.

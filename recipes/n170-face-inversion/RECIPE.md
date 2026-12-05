@@ -13,6 +13,8 @@ status: experimental
 
 # Recipe: N170 face-inversion effect
 
+[Run the installed method](../../docs/RECIPES_CLI.md#methods) with the [example plan](plan.example.json).
+
 The N170 is a negative-going ERP component peaking around 150–200 ms post-stimulus over right lateral occipito-temporal sites (P8/PO8/P10), preferentially elicited by faces compared to other object categories. Inverting the face delays and amplifies the N170 — the **face inversion effect** — taken as evidence for configural face processing. This recipe tests both effects: (a) face vs object N170, and (b) inverted vs upright N170 amplitude.
 
 ## What this recipe needs
@@ -133,3 +135,8 @@ used Bonferroni correction (α = 0.0167).
 
 - **v0.1.0** (2026-05) — initial release. Three claims.
 - **v0.1.1** (2026-06-19) — corrected a false validation claim: the recipe was never validated against `mne.datasets.kiloword` (a reading-ERP set that cannot run a face paradigm). Status remains `experimental`; "Expected output" relabeled as literature predictions pending a real face/inversion dataset.
+
+
+## Checking submitted results
+
+Build the eligibility table from the actual trial counts and the outcome of the required cleaning for every source participant. Use roster_from_cleaning in eeg-erp/scripts/measurements.py to identify missing cleaning decisions before group analysis. Retain each exclusion reason and use the eligible IDs consistently for participant outputs and the group tests. Record a pre-epoch ICA stop with the participant ID and observed reason. A one-component stop at the fixed variance setting has no post-cleaning trial or waveform result. Check that the group result lists the included participants.

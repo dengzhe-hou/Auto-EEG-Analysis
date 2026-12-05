@@ -22,6 +22,8 @@ distilled_from:
 
 # Recipe: EEG Complexity for Arousal / Anesthetic-Depth Tracking
 
+[Run the installed method](../../docs/RECIPES_CLI.md#methods) with the [example plan](plan.example.json).
+
 > Signal complexity falls as the brain becomes less responsive: Lempel–Ziv complexity, sample/permutation entropy, and the aperiodic slope all **decrease** from wakefulness → sedation → deep anesthesia, and **increase** again on emergence. This recipe computes a panel of complexity measures over sliding windows of a continuous recording and tracks them against state labels — the canonical use case for the new `eeg-complexity` skill. The built-in validity check is **eyes-open > eyes-closed** complexity in awake subjects; if that ordering is absent, fix the pipeline before trusting any anesthesia contrast.
 
 This is a **state-tracking** recipe: continuous data, no per-trial markers. "Conditions" are time segments (state labels) rather than stimulus events.

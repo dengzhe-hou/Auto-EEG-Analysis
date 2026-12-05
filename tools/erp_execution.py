@@ -8,15 +8,18 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 from pathlib import Path
 import re
 import sys
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'skills/eeg-epoch/scripts'))
 from erp import epoch_sample_times, mean_roi_amplitude
-from check_erp_outputs import check_outputs
+from check_erp_outputs import inspect_outputs, read_json_object
+from replay import write_json
 
 TASK_CONTRASTS = {'P3': 'rareminusfrequent', 'N170': 'facesminuscars',
                   'N400': 'unrelatedminusrelated', 'ERN': 'errorminuscorrect'}
@@ -132,9 +135,13 @@ def save_subject_state(directory, subject, epochs, *, plan, plus, minus):
         state['difference_uv'] = (epochs[plus].average(picks=epochs.ch_names).data
                                  - epochs[minus].average(picks=epochs.ch_names).data) * 1e6
         state['roi_amplitude_uv'] = np.asarray(measured['roi_amplitude_uv'])
-    # The existence check above preserves prior files on both MNE 1.8 and newer MNE.
-    mne.io.write_info(info_path, epochs.info)
-    np.savez(path, **state)
+    with TemporaryDirectory(prefix=".participant-", dir=directory) as staging:
+        staged_info = Path(staging) / info_path.name
+        staged_state = Path(staging) / path.name
+        mne.io.write_info(staged_info, epochs.info)
+        np.savez(staged_state, **state)
+        os.link(staged_info, info_path)
+        os.link(staged_state, path)
     return path
 
 
@@ -192,6 +199,7 @@ def load_group_state(directory, *, plan):
                               'group_mean_uv': float(np.mean(amplitudes))},
             'evidence': {'subjects': np.asarray(included), 'roi_amplitudes_uv': np.asarray(amplitudes),
                          'times_s': times, 'grand_roi_difference_uv': roi_waves.mean(axis=0),
+                         'participant_roi_differences_uv': roi_waves,
                          'amplitude_unit': np.asarray('uV'), 'sfreq_hz': np.asarray(info['sfreq'])}}
 
 
@@ -205,28 +213,27 @@ def finalize_delivery(plan, workspace, *, atol_uv):
     final = workspace / 'FINAL_SUBMISSION.md'
     if final.exists():
         raise FileExistsError('Final submission already exists; preserve the first delivery')
-    report = check_outputs(plan, workspace, atol_uv=atol_uv)
+    result, report = inspect_outputs(plan, workspace, atol_uv=atol_uv)
     if supports_input_check(plan):
-        preflight = workspace / 'ERP_INPUTS.json'
-        if not preflight.is_file():
+        try:
+            metadata = read_json_object(workspace / 'ERP_INPUTS.json')
+        except FileNotFoundError:
             report['problems'].append('Run ERP CORE preflight and save ERP_INPUTS.json before delivery')
-        elif (workspace / 'result.json').is_file():
-            metadata = json.loads(preflight.read_text(encoding="utf-8-sig"))
-            result = json.loads((workspace / 'result.json').read_text(encoding="utf-8-sig"))
-            if metadata['plan'] != plan:
+        except (OSError, ValueError) as exc:
+            report['problems'].append(f'ERP_INPUTS.json is unreadable: {exc}')
+        else:
+            if metadata.get('plan') != plan:
                 report['problems'].append('Input check belongs to a different approved plan')
-            if result.get('dataset_version') != metadata['dataset_version']:
+            if result and (not metadata.get('dataset_version')
+                           or result.get('dataset_version') != metadata['dataset_version']):
                 report['problems'].append('dataset_version differs from the actual CHANGES version line')
     report['passed'] = not report['problems']
     attempts = workspace / 'delivery-checks'
     attempts.mkdir(parents=True, exist_ok=True)
     record = attempts / f'check-{len(list(attempts.glob("check-*.json"))) + 1:03d}.json'
-    with record.open('x', encoding='utf-8') as stream:
-        stream.write(json.dumps(report, indent=2) + '\n')
+    write_json(record, report, exclusive=True)
     if report['passed']:
-        result = json.loads((workspace / 'result.json').read_text(encoding="utf-8-sig"))
-        with final.open('x', encoding='utf-8') as stream:
-            stream.write(json.dumps(result, indent=2, allow_nan=False) + '\n')
+        write_json(final, result, exclusive=True, allow_nan=False)
     return report
 
 
@@ -246,8 +253,7 @@ def main():
     if args.command == 'preflight':
         report = inspect_inputs(plan, args.dataset_root)
         args.workspace.mkdir(parents=True, exist_ok=True)
-        with (args.workspace / 'ERP_INPUTS.json').open('x', encoding='utf-8') as stream:
-            stream.write(json.dumps(report, indent=2) + '\n')
+        write_json(args.workspace / 'ERP_INPUTS.json', report, exclusive=True)
         print(json.dumps({k: v for k, v in report.items() if k != 'plan'}, indent=2))
         return 0
     report = finalize_delivery(plan, args.workspace, atol_uv=args.atol_uv)

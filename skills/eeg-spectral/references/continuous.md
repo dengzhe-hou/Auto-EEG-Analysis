@@ -2,6 +2,12 @@
 
 Use the approved channels, processing order and interval. Signals are in V,
 PSD in V²/Hz. Every Welch setting comes from the plan; no study defaults apply.
+Record the segment length and window function, the peak-search band and rule,
+and the treatment of absent peaks with an alpha-peak result. If the request
+leaves these open, use the approved study protocol or a method it explicitly
+delegates to the analyst, and report the settings used. If a required choice
+remains unresolved, identify it before interpreting the peak. Keep any
+sensitivity comparison separately labelled with the settings for each run.
 Keep a channel axis even for one channel. Integrate numerator and denominator
 on the same grid when relative power is requested. Use the approved aggregation:
 the mean of channel-wise ratios and the ratio of mean powers differ. Absolute
@@ -45,7 +51,9 @@ Save actual channel names, frequencies and PSD. Label fractions, percentages
 and percentage points; convert once. Use the task's total band and aggregation.
 Save arrays actually used in plots. Do not squeeze single-channel PSD arrays.
 
-The retained frequency axis must cover both bounds of every requested band.
+Keep every consecutive Welch bin across the retained range and cover both
+bounds of every requested band. Use a cropped contiguous axis if appropriate.
+Keep the computational grid when thinning markers for display.
 `band_bins`, `integrated_power` and `maximum_bin_peak` reject partial coverage;
 retain the full axis when a later summary needs wider support. Integration still
 uses the approved selected bins and boundary convention, without interpolation.
@@ -86,6 +94,15 @@ Do not choose the definition by whichever agrees with a benchmark answer or
 the question's leading assertion. Preserve tied maxima until a reporting rule
 is resolved. The [complete runner](../../../docs/PRELOADED_SKILLS.md#execute-and-check-a-complete-continuous-plan)
 saves this definition and checks the derived outputs against the actual PSD.
+
+When asked whether one band dominates, compute every candidate band defined
+in the approved plan. State the winning band and the powers that support it,
+even when it contradicts the question. Use the computed `dominant_result` for
+the final answer. The bounded runner builds its explanation with
+`dominant_band_explanation` and returns the same text in the saved result and
+final JSON. The checker also accepts a direct equivalent conclusion such as
+“The beta band has the greatest measured power” when beta is the computed
+winner. A Markdown code fence around the JSON is also accepted.
 
 ## Maximum-bin alpha peak
 

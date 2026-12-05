@@ -17,15 +17,21 @@ import shutil
 import socket
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def write_json(path: Path, value: dict) -> None:
-    # Status readers must see a complete record while commands are running.
-    temporary = path.with_name(path.name + ".tmp")
-    temporary.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
-    temporary.replace(path)
+def write_json(path: Path, value: dict, *, exclusive=False, allow_nan=True) -> None:
+    """Publish a complete JSON record, optionally keeping the first version."""
+    content = json.dumps(value, indent=2, allow_nan=allow_nan) + "\n"
+    with TemporaryDirectory(prefix=f".{path.name}-", dir=path.parent) as staging:
+        temporary = Path(staging) / path.name
+        temporary.write_text(content, encoding="utf-8")
+        if exclusive:
+            os.link(temporary, path)
+        else:
+            temporary.replace(path)
 
 
 def process_running(pid: int) -> bool:
@@ -114,6 +120,22 @@ def environment_yaml(installed: dict[str, str]) -> str:
             + "".join(f"      - {name}=={version}\n" for name, version in installed.items()))
 
 
+def source_revision(root: Path) -> tuple[str, list[str] | None]:
+    """Identify the checkout or a packaged resource tree."""
+    if (root / ".git").exists():
+        commit = subprocess.check_output(
+            ["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+        dirty = subprocess.check_output(
+            ["git", "-C", str(root), "status", "--porcelain", "--untracked-files=no"],
+            text=True).splitlines()
+        return commit, dirty
+    version_file = root / "tools/env/ARCHIVE_VERSION"
+    stamp = version_file.read_text(encoding="utf-8").strip()
+    if not re.fullmatch(r"[a-f0-9]{40} \S+", stamp):
+        raise ValueError(f"Missing the packaged AEA source revision in {version_file}")
+    return stamp.split(maxsplit=1)[0], None
+
+
 def capture(project: Path, data: Path, bundle: Path) -> None:
     project, data, bundle = project.resolve(), data.resolve(), bundle.resolve()
     analysis = project / "analysis"
@@ -126,11 +148,7 @@ def capture(project: Path, data: Path, bundle: Path) -> None:
         raise FileExistsError(f"Choose a new bundle directory: {bundle}")
     installed = packages()
     env_yaml = environment_yaml(installed)
-    commit = subprocess.check_output(
-        ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
-    dirty = subprocess.check_output(
-        ["git", "-C", str(ROOT), "status", "--porcelain", "--untracked-files=no"],
-        text=True).splitlines()
+    commit, dirty = source_revision(ROOT)
     bundle.mkdir(parents=True)
     shutil.copytree(analysis, bundle / "analysis", ignore=shutil.ignore_patterns("__pycache__"))
     for name in ("ANALYSIS_PLAN.md", "DATASET_BRIEF.md", "ENVIRONMENT.json"):

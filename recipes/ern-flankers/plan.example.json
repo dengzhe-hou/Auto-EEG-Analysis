@@ -1,0 +1,6 @@
+{
+  "recipe": "ern-flankers",
+  "method": "erp-core",
+  "analysis_plan": "approved-ERN.json",
+  "internal_atol_uv": 1e-09
+}

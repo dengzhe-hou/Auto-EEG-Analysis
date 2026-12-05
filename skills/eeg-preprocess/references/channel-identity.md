@@ -47,7 +47,12 @@ reference_check = channel_checks['apply_average_reference'](
 # Include reference_check in this subject's preprocess_summary.json.
 ```
 
-For channel ranking or channel-averaged features, call `check_eeg_channels` with
+For a variance ranking, the continuous-plan runner reads `eeg_channels` and
+`channel_mapping_source` from the approved plan. Its saved
+`analysis_metadata.ranking_channel_check` identifies the selected rows and
+the channels omitted from the original recording. For a calculation on the
+original Raw with explicit picks, pass those picks to `check_eeg_channels`.
+For channel ranking or channel-averaged features on a picked Raw, call `check_eeg_channels` with
 the same named arguments (except `projection`) on the data object that will be
 used in the computation, then use its `eeg_channels` as the picks. This catches
 auxiliary signals left in the actual EEG set; checking a separate cleaned copy

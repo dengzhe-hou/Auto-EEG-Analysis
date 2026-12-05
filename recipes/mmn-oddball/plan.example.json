@@ -1,0 +1,61 @@
+{
+  "recipe": "mmn-oddball",
+  "method": "erp-core-mmn",
+  "case": "my-mmn",
+  "people": [
+    {
+      "subject": "sub-001",
+      "runs": [
+        {
+          "signal": "sub-001/ses-MMN/eeg/sub-001_ses-MMN_task-MMN_eeg.set",
+          "companion_files": [
+            "sub-001/ses-MMN/eeg/sub-001_ses-MMN_task-MMN_events.tsv"
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "sub-002",
+      "runs": [
+        {
+          "signal": "sub-002/ses-MMN/eeg/sub-002_ses-MMN_task-MMN_eeg.set",
+          "companion_files": [
+            "sub-002/ses-MMN/eeg/sub-002_ses-MMN_task-MMN_events.tsv"
+          ]
+        }
+      ]
+    }
+  ],
+  "analysis_plan": {
+    "profile": {
+      "task": "MMN",
+      "loader": "mmn_markers",
+      "roi": [
+        "Fz",
+        "FCz",
+        "Cz"
+      ],
+      "window": [
+        0.1,
+        0.25
+      ],
+      "epoch": [
+        -0.2,
+        0.5
+      ],
+      "retained_minima": [
+        50,
+        150
+      ],
+      "contrast": "deviant minus standard",
+      "tail": -1,
+      "cutoff_hz": 30.0,
+      "events_function": "mmn_events"
+    },
+    "baseline_s": [
+      -0.2,
+      0.0
+    ],
+    "epoch_reject_peak_to_peak_uv": 100
+  }
+}

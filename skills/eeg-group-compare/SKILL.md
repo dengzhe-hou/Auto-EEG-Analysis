@@ -111,3 +111,8 @@ Read this section in [the detailed procedure](references/procedure.md).
 - Outputs: `group-stage/*.json`, `group-stage/*.npz`, `group-stage/BACKEND_RESOLUTION.md`, `FINDINGS.md`
 - Related: `eeg-stats` (single per-claim within-subject cluster test; this skill is the between/mixed/factorial superset), `eeg-behavior` (group-level EEG–behavior correlation and covariate sources), `eeg-figure` (renders grand-average CI plots, cluster-masked maps, and forest plots from the tables here)
 - Next: `eeg-methods-text` reads `group-stage/*.json` for the COBIDAS paragraph; `eeg-audit` verifies the second-level tests match the frozen plan and that effect-size CIs are reported.
+
+
+## Checking submitted results
+
+For two participant-level condition arrays, paired_window_contrasts joins IDs and returns the within-participant B-minus-A means and group mean for the approved channels and time window. See scripts/statistics.py.

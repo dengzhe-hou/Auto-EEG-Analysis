@@ -75,6 +75,10 @@ does not. Preserve full channel identities and their declared row order.
 
 Before average reference or ranking, apply the channel checker on the actual
 data used, using independently documented channel roles and the approved set.
+For a scalp variance ranking from EDF, BDF, REC or CNT, populate `eeg_channels`
+and `channel_mapping_source` from the recording documentation. Supply the actual
+ordered subset as `analysis_channels`. The continuous runner checks the rows
+used in the computation and checks the saved channel list before delivery.
 Do not include EOG, ECG, standalone mastoids or unresolved auxiliaries. An EEG
 derivation with a mastoid reference suffix remains a scalp derivation.
 
@@ -83,6 +87,13 @@ For requests restricted to processed-data interpretation, read
 A missing source and a supported calculation with limited inference require
 different reports; a code-interface error is neither scientific conclusion.
 
+For a named electrode, keep the requested site and its actual recording
+label. If the site is absent, report it as unavailable. A measurement on a
+different site needs an explicit fallback in the approved plan. If an ROI is
+specified only by an anatomical name, record its approved electrode list
+before computing. Apply a bad-channel exclusion only under the study's stated
+rule, and retain the reason and the actual contributors.
+
 For EDF export, save in the requested directory with the exact filename,
 channel labels, sampling rate and sample count. EDF quantization is separate
 from the analysis's signal units; preserve the floating point array as evidence
@@ -90,7 +101,8 @@ when the approved output contract requests it.
 
 Use `export_checked_edf(processed, path, analysis_channels=..., sfreq=...,
 n_samples=...)` with the approved output requirements. It selects that subset,
-writes the EDF, then reopens it to check actual labels, rate and sample count.
+writes the EDF, then reopens it to check labels, rate, sample count and every
+channel's samples against the prepared data at the EDF's quantization precision.
 Do not replace an analysis subset with every scalp channel or add label prefixes.
 
 ## Population global field power
@@ -216,5 +228,9 @@ machine-readable final answer; placeholder expressions such as `{value}` are
 not computed JSON numbers. Construct explanations from the same actual metadata
 and use the saved explanation in the final answer to avoid stale channel counts.
 Save the requested result file even when the supported outcome is a limitation.
-EDF checks reopen the actual file; provide `output_sfreq_hz` and
-`output_n_samples` when the original input is not available for recomputation.
+For a limited-inference plan, describe why the processed data cannot establish
+the requested conclusion. Supply the final Markdown with `--report` to also check
+claim phrases that appear around its JSON object.
+Pass the original EEG to check each exported sample against the approved
+processing. When only the EDF is available, supply `output_sfreq_hz` and
+`output_n_samples` for the header checks.

@@ -20,8 +20,24 @@ def prepare_packet(root, selections):
         "settings come from that task and its approved plan, not an example. "
         "Record procedures/helpers actually used and any explicit adaptations. "
         "Complete input delivery is distinct from correct execution. Run the "
-        "public artifact self-check before final delivery; external numerical "
-        "verification remains separate.\n\n")
+        "public artifact self-check before final delivery. For supported continuous "
+        "plans, use tools/run_continuous_plan.py, including explicit missing-input "
+        "checks, processed-data inference limits, ROI power contrasts and before/after "
+        "power comparisons, explicit sample_entropy and channel_variance routes, "
+        "and PSD figure export when psd_plot is explicit. SampEn uses the existing "
+        "eeg-complexity/scripts/sample_entropy.py counter rather than an improvised "
+        "template loop. Check ranking rows against the documented scalp EEG list and retain full labels. "
+        "Use the checked EDF export and personalized-alpha entry for approved plans. "
+        "For band dominance, name the computed winner across all approved bands. "
+        "Keep exact electrode requests and use only explicitly approved substitutes. "
+        "The plot entry saves actual plotted arrays and PNG/SVG/PDF outputs. "
+        "Use the task's required delivery directory and read its "
+        "actual FINAL_SUBMISSION.md only after a successful execution. An unavailable "
+        "input still needs a saved result.json. A failed execution or failed self-check "
+        "does not create a completed delivery. Otherwise pass the unchanged "
+        "raw_input when checking an explicit continuous pipeline and inspect the "
+        "recomputation coverage. An empty operations list authorizes no filtering. "
+        "External numerical verification remains separate.\n\n")
     packet = header + "\n\n".join(packets)
     return packet, {"selections": receipts, "packet_characters": len(packet),
                     "execution_condition": "preloaded_procedures",

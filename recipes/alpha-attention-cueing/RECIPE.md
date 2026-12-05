@@ -14,6 +14,8 @@ status: experimental
 
 # Recipe: Alpha attention cueing — anticipatory desynchronization
 
+[Run the installed method](../../docs/RECIPES_CLI.md#methods) with the [example plan](plan.example.json).
+
 When a spatial cue directs attention to one hemifield, alpha-band (8–13 Hz) power **decreases** over the contralateral occipito-parietal cortex (the attended side) and stays elevated or increases ipsilaterally (the ignored side). This recipe tests the canonical contralateral vs ipsilateral alpha lateralization in the cue-target interval and produces TFR + topography figures suitable for attention-paper publication.
 
 This recipe matches the **TCSI attention** paradigm closely and is the workhorse for the user's TCSI follow-up work.
@@ -126,3 +128,8 @@ hierarchically (primary C1; secondary C2/C3 conditional on C1).
 ## Changelog
 
 - **v0.1.0** (2026-05) — initial release. Validated against TCSI 64-ch dataset (Hou et al. 2025).
+
+
+## Checking submitted results
+
+Finish and save the primary alpha cluster test even if no clusters pass. Use its saved significant cluster indices to decide whether to run the planned joint theta and beta test. Write the statistic, cluster probabilities and decision for each test that ran.

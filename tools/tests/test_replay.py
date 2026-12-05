@@ -7,6 +7,8 @@ import sys
 
 import pytest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 SPEC = importlib.util.spec_from_file_location("aea_replay", Path(__file__).parents[1] / "replay.py")
 replay = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(replay)
@@ -97,11 +99,15 @@ def test_receipt_rejects_missing_reproduction_source(tmp_path, monkeypatch, caps
 
 
 @pytest.mark.parametrize("source", ["reproduce", "bundle"])
-def test_receipt_records_explicit_reproduction_source(study, monkeypatch, source):
+@pytest.mark.parametrize("seed", [None, "ICA=17"])
+def test_receipt_records_explicit_reproduction_source(study, monkeypatch, source, seed):
     project, _, bundle = study
     command = "python analysis/pipeline.py --condition 'auditory left'\npython analysis/report.py"
     value = command if source == "reproduce" else str(bundle)
-    monkeypatch.setattr(sys, "argv", ["gen_receipt.py", "--project", str(project), f"--{source}", value])
+    command_line = ["gen_receipt.py", "--project", str(project), f"--{source}", value]
+    if seed:
+        command_line.extend(["--seed", seed])
+    monkeypatch.setattr(sys, "argv", command_line)
     monkeypatch.setattr(receipt, "pkg_version", lambda _: "test")
     receipt.main()
     result = (project / "report-stage" / "REPRO_RECEIPT.md").read_text(encoding="utf-8-sig")
@@ -113,3 +119,38 @@ def test_receipt_records_explicit_reproduction_source(study, monkeypatch, source
         saved = json.loads((bundle / "capture.json").read_text(encoding="utf-8-sig"))
         assert f"# Captured AEA commit: {saved['aea_commit']}" in result
     assert "tools/run_case_study.py" not in result
+    assert "| ICA | 42 |" not in result and "| cluster permutation | 42 |" not in result
+    if seed:
+        assert "| ICA | 17 |" in result
+        assert "Seeds were unspecified" not in result
+    else:
+        assert "Seeds were unspecified" in result
+        assert "| ICA |" not in result
+
+
+def test_captures_packaged_source_without_git(tmp_path, monkeypatch):
+    root = tmp_path / "initialized-aea"
+    version_file = root / "tools/env/ARCHIVE_VERSION"
+    version_file.parent.mkdir(parents=True)
+    revision = "a1b2c3d4" * 5
+    version_file.write_text(revision + " 2026-12-03T00:00:00Z\n", encoding="utf-8")
+    project = tmp_path / "study"
+    analysis = project / "analysis"
+    analysis.mkdir(parents=True)
+    (analysis / "run.json").write_text(json.dumps({"commands": [["{python}", "-c", "pass"]]}))
+    data = tmp_path / "data"
+    data.mkdir()
+    bundle = tmp_path / "bundle"
+    monkeypatch.setattr(replay, "ROOT", root)
+    monkeypatch.setattr(replay, "environment_yaml", lambda _: "name: test\n")
+    real_check_output = replay.subprocess.check_output
+
+    def fail_if_git(args, **kwargs):
+        assert args[0] != "git"
+        return real_check_output(args, **kwargs)
+
+    monkeypatch.setattr(replay.subprocess, "check_output", fail_if_git)
+    replay.capture(project, data, bundle)
+    record = json.loads((bundle / "capture.json").read_text(encoding="utf-8"))
+    assert record["aea_commit"] == revision
+    assert record["aea_modified_files"] is None

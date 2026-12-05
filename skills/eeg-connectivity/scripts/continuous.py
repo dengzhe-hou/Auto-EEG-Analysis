@@ -55,3 +55,18 @@ def hemisphere_difference(matrix, channels, *, homologous_pairs):
             raise ValueError("Within-hemisphere comparison needs two channels per side")
         means.append(float(np.mean([matrix[i, j] for k, i in enumerate(selected) for j in selected[k + 1:]])))
     return means[0] - means[1]
+
+
+def ranked_interval_changes(first_plv, second_plv, channels):
+    """Rank upper-triangle pairs by absolute change, keeping signed interval-two-minus-one values."""
+    names = list(channels)
+    first, second = np.asarray(first_plv), np.asarray(second_plv)
+    if first.shape != (len(names), len(names)) or second.shape != first.shape:
+        raise ValueError("Both PLV matrices must use the declared channel list")
+    i, j = np.triu_indices(len(names), 1)
+    changes = (second - first)[i, j]
+    if not np.isfinite(changes).all():
+        raise ValueError("Undefined pairwise change requires the plan's missing-value decision")
+    rank = np.argsort(-np.abs(changes), kind="stable")
+    return {"ranked_pairs": [[names[i[k]], names[j[k]]] for k in rank],
+            "delta_second_minus_first": changes[rank].tolist()}

@@ -18,9 +18,10 @@ import hashlib
 import importlib
 import platform
 import shlex
-import subprocess
 from datetime import datetime
 from pathlib import Path
+
+from replay import source_revision
 
 
 def sha256(path: Path) -> str:
@@ -51,7 +52,6 @@ def main():
 
     project = Path(args.project)
     name = project.name
-    git_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
 
     hashes = {}
     for ext in ("*.fif", "*.png", "*.svg", "*.h5", "*.json"):
@@ -62,7 +62,6 @@ def main():
         if p.exists():
             hashes[str(p)] = sha256(p)
 
-    seeds = args.seed or ["ICA=42", "cluster permutation=42"]
     claims = args.claim or ["see ANALYSIS_PLAN.md"]
     reproduce = args.reproduce
     setup = ["conda env create -f environment.yml && conda activate aeais",
@@ -94,6 +93,9 @@ def main():
             + " --out " + shlex.quote(str(project / "results" / "replay"))
         )
 
+    else:
+        git_sha, _ = source_revision(Path(__file__).resolve().parents[1])
+
     lines = [
         f"# REPRO_RECEIPT — {name}",
         "",
@@ -109,12 +111,14 @@ def main():
         f"- NumPy: {versions['numpy']}  ·  SciPy: {versions['scipy']}",
         "",
         "## RNG seeds",
-        "| Stage | Seed |",
-        "|-------|------|",
     ]
-    for s in seeds:
-        stage, _, val = s.partition("=")
-        lines.append(f"| {stage} | {val or 'n/a'} |")
+    if args.seed:
+        lines.extend(["| Stage | Seed |", "|-------|------|"])
+        for seed in args.seed:
+            stage, _, value = seed.partition("=")
+            lines.append(f"| {stage} | {value or 'n/a'} |")
+    else:
+        lines.append("Seeds were unspecified for this receipt.")
     lines += ["", "## Claims", *[f"- {c}" for c in claims], "",
               "## File hashes (SHA256 prefix)", "| File | Hash |", "|------|------|"]
     for path, h in sorted(hashes.items()):

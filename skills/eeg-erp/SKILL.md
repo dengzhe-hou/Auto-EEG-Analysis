@@ -114,3 +114,8 @@ Read this section in [the detailed procedure](references/procedure.md).
 - Inputs: `ANALYSIS_PLAN.md`, `epoch-stage/`, `ENVIRONMENT.json`, `channel_mapping.json`
 - Outputs: `erp-stage/*-ave.fif`, `erp-stage/grand_average/`, `erp-stage/component_measures.csv`, `erp-stage/peak_table.csv`, `erp-stage/ERP_PLAN.json`, `erp-stage/BACKEND_RESOLUTION.md`, `FINDINGS.md`
 - Next: `eeg-stats` reads evoked files and the per-subject metric arrays from this stage — hand it Route-A subject values (paired t-test / `mne.stats.f_mway_rm` for factorial designs) or the per-subject arrays for Route-B cluster permutation ('when'/'where'). `eeg-figure` reads grand averages and the mean±SEM band for plots. `eeg-audit` verifies measurements and trial counts match the plan. For topographic segmentation of evoked data (ERP microstates), see `eeg-microstate` (polarity-aware, all-timepoints mode — distinct from resting defaults).
+
+
+## Checking submitted results
+
+Use count_trials_by_condition on the source trial audit before combining target sides for a lateralized waveform. Use the planned order, for example count_trials_by_condition(rows, conditions=("left", "right")) maps left and right to the A and B output fields, respectively. The default pair is A and B. For group eligibility, roster_from_cleaning requires the observed cleaning decision for each participant who meets the source trial threshold. See scripts/measurements.py.

@@ -31,7 +31,14 @@ After a timeout, inspect the recorded process and saved state first. If the
 process has stopped, repeat the same command with `--resume`. It reuses saved
 participant states and completed group statistics for that exact plan and
 source. It preserves failed attempts and refuses to overwrite a completed final
-delivery. Use a new directory for a changed source or scientific plan.
+delivery. The run records and final submission are published after each file
+has been fully written. A stopped run with a partial final submission can
+preserve and rebuild it when its recorded inputs and source still match.
+If the final submission and its passing check are already saved, resuming
+only updates the unfinished execution record. A Slurm job can resume on
+another node once accounting confirms that the recorded job stopped. A
+stopped process without a recorded Slurm job can resume on its original host.
+Use a new directory for a changed source or scientific plan.
 
 When the plan leaves the cluster seed unspecified, the entry retains MNE's
 unspecified seed and saves the actual NumPy random state in
@@ -140,8 +147,11 @@ python tools/check_erp_outputs.py --plan projects/my-study/APPROVED_PLAN.json --
 
 The example tolerance permits floating-point rounding when comparing a saved
 mean with its own evidence arrays. It is not a scientific acceptance tolerance
-against reference EEG results. Choose the internal precision for the actual
-serialization used and record it. A failed check returns a nonzero exit status,
+against reference EEG results. The check compares each exported ERP waveform
+with its saved ROI samples. Earlier group exports with only grand waveform and
+participant amplitudes are checked against those arrays and report that coverage.
+Choose the internal precision for the actual serialization used and record it.
+A failed check returns a nonzero exit status,
 writes SELF_CHECK.json and leaves computed artifacts untouched. A revised run
 uses a new directory. Without `--atol-uv`, the coverage reports arithmetic as
 not run. Unavailable external checks are also recorded as not run.
@@ -153,7 +163,8 @@ arithmetic tolerance after all actual outputs have been written.
 python tools/erp_execution.py finalize --plan APPROVED_PLAN.json --workspace NEW_RUN --atol-uv 1e-9
 ```
 
-It retains numbered reports in `delivery-checks`. A failed check returns a
+It retains numbered reports in `delivery-checks`. A failed check, including
+an unreadable result or derivative JSON file, records the problem, returns a
 nonzero status and creates no final submission. A successful check writes
 `FINAL_SUBMISSION.md` directly from the saved `result.json`. It never fills in
 missing answers, changes the scientific plan or overwrites a prior final file.

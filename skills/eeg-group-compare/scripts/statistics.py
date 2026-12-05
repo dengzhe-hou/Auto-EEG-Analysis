@@ -38,3 +38,24 @@ def tfce_p_map(statistic, clusters, p_values):
     if not occupied.all():
         raise ValueError("TFCE point masks do not cover the full statistic grid")
     return result
+
+
+def paired_window_contrasts(a, b, *, roi, window_s):
+    """Join condition arrays by ID and return one within-participant B-minus-A ROI mean in µV."""
+    import numpy as np
+    if not np.array_equal(a["times_s"], b["times_s"]) or not np.array_equal(a["channels"], b["channels"]):
+        raise ValueError("The conditions need a common time grid and channel order")
+    left, right = ({str(pid): i for i, pid in enumerate(x["subjects"])} for x in (a, b))
+    if len(left) != len(a["subjects"]) or len(right) != len(b["subjects"]):
+        raise ValueError("Each participant must appear once per condition")
+    ids = sorted(left.keys() & right.keys())
+    ch = [list(a["channels"]).index(name) for name in roi]
+    times = a["times_s"]
+    mask = (times >= window_s[0]) & (times <= window_s[1])
+    if not ids or not ch or not mask.any():
+        raise ValueError("No matched participants, channels or native samples in the requested ROI/window")
+    da = a["values_uV"][[left[p] for p in ids]][:,ch,:][:,:,mask]
+    db = b["values_uV"][[right[p] for p in ids]][:,ch,:][:,:,mask]
+    values = (db-da).mean(axis=(1,2))
+    return {"subjects": ids, "excluded_unmatched": sorted(left.keys() ^ right.keys()),
+            "n_paired": len(ids), "contrast_uV": values.tolist(), "mean_uV": float(values.mean())}

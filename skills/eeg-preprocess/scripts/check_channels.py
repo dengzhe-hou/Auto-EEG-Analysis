@@ -8,18 +8,26 @@ from __future__ import annotations
 import mne
 
 
-def check_eeg_channels(raw, *, expected_channels, channel_roles, mapping_source):
+def check_eeg_channels(raw, *, expected_channels, channel_roles, mapping_source, picks=None):
     """Return the checked, non-bad EEG set; raise before changing any samples.
 
     ``channel_roles`` maps labels to recording roles, with ``scalp_eeg`` for
     electrodes eligible for this analysis. Other values (e.g. ``eog``, ``ecg``,
     ``mastoid``, ``auxiliary``) are excluded. ``expected_channels`` is the
     approved analysis/reference set, after the planned handling of bad channels.
+    Pass the actual ordered picks for a subset calculation on the original Raw.
     """
     if not mapping_source.strip():
         raise ValueError("Provide the channel identity mapping source")
     indices = mne.pick_types(raw.info, meg=False, eeg=True, exclude="bads")
-    actual = [raw.ch_names[i] for i in indices]
+    available = [raw.ch_names[i] for i in indices]
+    actual = available if picks is None else list(picks)
+    if picks is not None:
+        invalid = [name for name in actual if name not in available]
+        if invalid:
+            raise ValueError(f"Selected channels are absent, marked bad or typed non-EEG: {invalid}")
+        if len(actual) != len(set(actual)):
+            raise ValueError("Actual channel picks contain duplicates")
     if not actual:
         raise ValueError("No non-bad EEG channels selected")
     unknown = [name for name in actual if name not in channel_roles]

@@ -13,6 +13,8 @@ dependencies:
   - pip:
       - mne[hdf5]>=1.7
       - mne-bids>=0.14
+      - edfio                 # EDF export and readback
+      - pybv>=0.7.3           # BrainVision BIDS export
       - mne-icalabel>=0.6
       - onnxruntime>=1.16     # required by mne-icalabel (ICLabel ONNX model)
       - autoreject>=0.4

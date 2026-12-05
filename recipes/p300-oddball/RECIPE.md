@@ -13,6 +13,8 @@ status: experimental
 
 # Recipe: P300 oddball (target vs standard)
 
+[Run the installed method](../../docs/RECIPES_CLI.md#methods) with the [example plan](plan.example.json).
+
 The P300 is a positive-going ERP component peaking 300–500 ms post-stimulus over centro-parietal sites (Cz/Pz/CPz), elicited by **rare/target** stimuli embedded in a stream of frequent/standard stimuli. P300 amplitude scales with attention allocated to the target; latency reflects stimulus evaluation time. This recipe tests the canonical target − standard amplitude difference (P3b) and produces topography + latency tables.
 
 ## What this recipe needs

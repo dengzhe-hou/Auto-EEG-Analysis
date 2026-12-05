@@ -4,10 +4,6 @@ import runpy
 
 import numpy as np
 
-_spectral = runpy.run_path(str(Path(__file__).resolve().parents[2] /
-                               'eeg-spectral/scripts/continuous.py'))
-
-
 def band_ratio(psd, freqs, *, numerator_band, denominator_bands, supported_band_hz,
                nyquist_hz, statistic):
     """Compute an approved band ratio only on represented, interpretable bands.
@@ -53,6 +49,8 @@ def band_ratio(psd, freqs, *, numerator_band, denominator_bands, supported_band_
         numerator = psd[:, masks[0]].mean(axis=-1)
         denominator = psd[:, denominator_mask].mean(axis=-1)
     else:
+        spectral_path = Path(__file__).resolve().parents[2] / 'eeg-spectral/scripts/continuous.py'
+        _spectral = runpy.run_path(str(spectral_path))
         numerator = _spectral['integrated_power'](psd, freqs, band=bands[0], upper_closed=True)
         denominator = sum(_spectral['integrated_power'](psd, freqs, band=b, upper_closed=True)
                           for b in bands[1:])
@@ -75,3 +73,34 @@ def qc_verdict(gates):
     if 'unavailable' in states or states == {'not_applicable'}:
         return 'incomplete'
     return 'warn' if 'warn' in states else 'pass'
+
+
+def amplitude_segments(raw, *, channels, channel_roles, start_s, stop_s, constant_min_s,
+                       jump_min_V, jump_min_s, bad_channel_percent_gt):
+    """Apply the specified native-time window and duration rules to first differences in volts."""
+    import numpy as np
+    rate = float(raw.info["sfreq"])
+    first, stop = round(start_s * rate), round(stop_s * rate)
+    if len(channels) != len(channel_roles) or not 0 <= first < stop <= raw.n_times or stop-first < 2:
+        raise ValueError("Check channel roles and the requested native recording window")
+    x = raw.get_data(picks=channels, start=first, stop=stop)
+    result = {"n_samples": x.shape[-1], "channels": list(channels), "channel_roles": list(channel_roles),
+              "constant_segments": [], "jump_segments": [], "bad_channel_candidates": []}
+    for name, role, signal in zip(channels, channel_roles, x):
+        if role != "eeg":
+            continue
+        change = np.diff(signal)
+        flagged = False
+        for field, mask, minimum in (("constant_segments", change == 0, constant_min_s),
+                                     ("jump_segments", abs(change) >= jump_min_V, jump_min_s)):
+            edges = np.flatnonzero(np.diff(np.r_[False, mask, False])).reshape(-1, 2)
+            total = 0
+            for start, end in edges:
+                duration = (end-start)/rate
+                if duration >= minimum:
+                    result[field].append({"channel":name, "onset":(first+start)/rate, "duration":duration})
+                    total += end-start
+            flagged |= 100*total/len(change) > bad_channel_percent_gt
+        if flagged:
+            result["bad_channel_candidates"].append(name)
+    return result

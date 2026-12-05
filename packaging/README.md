@@ -13,7 +13,7 @@ documentation. It does not install or configure a model client or an account.
 Use Python 3.10 or newer in an environment of your choice.
 
 ```sh
-python -m pip install auto-eeg-analysis==0.3.4
+python -m pip install auto-eeg-analysis==0.3.5
 aea-eeg init ./my-eeg-study --agent codex
 cd my-eeg-study
 ```
@@ -29,7 +29,7 @@ existing MNE environment, use the included `environment.yml` to create one,
 or install the analysis dependencies from the existing environment specification.
 
 ```sh
-python -m pip install 'auto-eeg-analysis[analysis]==0.3.4'
+python -m pip install 'auto-eeg-analysis[analysis]==0.3.5'
 ```
 
 Read `AGENT_GUIDE.md`, select procedures through `RESOURCE_INDEX.md`, and approve
@@ -37,13 +37,15 @@ the study-specific analysis plan. Start the separately installed coding client
 from the initialized project directory. `aea-eeg path` shows the installed
 resource directory.
 
+## Run a recipe
+
+After installing the analysis dependencies, execute a supported method with
+`aea-eeg run-recipe RECIPE --plan PLAN --data DATA --output RUN`. The bundled
+`docs/RECIPES_CLI.md` describes the input and output files for all ten recipes.
+
 ## Version and evidence
 
-This distribution uses published AEA source commit
-`62944027e4484b051614dc2f1bd397db97f5823c`. The package version identifies this
-distribution. Retained scientific validation records and plugin versions keep
-their original identifiers. Packaging checks do not extend the numerical
-validation coverage in `docs/CERTIFICATION_LEVELS.md`.
+Use `aea-eeg --version` to see the bundled AEA resource revision. Scientific validation records retain their original versions.
 
 The package contains no participant datasets, model credentials or archived model
 sessions. The Git repository remains the development source and the place for

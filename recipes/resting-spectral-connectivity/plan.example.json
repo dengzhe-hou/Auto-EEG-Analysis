@@ -1,0 +1,157 @@
+{
+  "recipe": "resting-spectral-connectivity",
+  "method": "resting-spectral",
+  "case": "my-resting-spectral",
+  "people": [
+    {
+      "subject": "sub-001",
+      "dataset": "Mumtaz",
+      "states": {
+        "eyes_open": {
+          "signal": "sub-001/eyes_open.edf",
+          "sample_count": 48000,
+          "rate_hz": 256
+        },
+        "eyes_closed": {
+          "signal": "sub-001/eyes_closed.edf",
+          "sample_count": 48000,
+          "rate_hz": 256
+        }
+      }
+    },
+    {
+      "subject": "sub-002",
+      "dataset": "Mumtaz",
+      "states": {
+        "eyes_open": {
+          "signal": "sub-002/eyes_open.edf",
+          "sample_count": 48000,
+          "rate_hz": 256
+        },
+        "eyes_closed": {
+          "signal": "sub-002/eyes_closed.edf",
+          "sample_count": 48000,
+          "rate_hz": 256
+        }
+      }
+    }
+  ],
+  "analysis_plan": {
+    "channels": [
+      "Fp1",
+      "F3",
+      "C3",
+      "P3",
+      "O1",
+      "F7",
+      "T3",
+      "T5",
+      "Fz",
+      "Fp2",
+      "F4",
+      "C4",
+      "P4",
+      "O2",
+      "F8",
+      "T4",
+      "T6",
+      "Cz",
+      "Pz"
+    ],
+    "cleaning": {
+      "resample_hz": null,
+      "minimum_rate_hz": 250,
+      "notch_hz": 50,
+      "seed": 42,
+      "analysis_hz": [
+        1,
+        45
+      ],
+      "bad_channel_detection": {
+        "method": "ransac",
+        "window_s": 2.0
+      },
+      "ica": {
+        "n_components": 15,
+        "fit_hz": [
+          1,
+          null
+        ],
+        "max_iter": "auto",
+        "auto_exclude_labels": [
+          "eye blink",
+          "muscle artifact",
+          "heart beat"
+        ],
+        "minimum_probability": 0.0
+      }
+    },
+    "analysis": {
+      "welch": {
+        "segment_seconds": 2.0,
+        "overlap_fraction": 0.5,
+        "window": "hann",
+        "min_hz": 1,
+        "max_hz": 45
+      },
+      "bands_hz": [
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          13,
+          30
+        ],
+        [
+          30,
+          45
+        ]
+      ],
+      "aperiodic": {
+        "peak_width_limits": [
+          1,
+          8
+        ],
+        "fit_hz": [
+          1,
+          40
+        ]
+      },
+      "iaf_hz": [
+        7,
+        13
+      ],
+      "posterior_channels": [
+        "P3",
+        "O1",
+        "P4",
+        "O2",
+        "Pz"
+      ],
+      "min_clean_seconds": 120,
+      "connectivity_estimator": "wpli2_debiased via multitaper"
+    },
+    "statistics": {
+      "contrast": "eyes_closed minus eyes_open",
+      "cluster_band_hz": [
+        8,
+        13
+      ],
+      "cluster_tail": 0,
+      "permutations_requested": 5000,
+      "seed": 42,
+      "cluster_forming_alpha": 0.05,
+      "fdr_alpha": 0.05,
+      "fdr_family": "all upper-triangle edges across five bands"
+    }
+  }
+}

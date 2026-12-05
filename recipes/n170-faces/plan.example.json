@@ -1,0 +1,6 @@
+{
+  "recipe": "n170-faces",
+  "method": "erp-core",
+  "analysis_plan": "approved-N170.json",
+  "internal_atol_uv": 1e-09
+}

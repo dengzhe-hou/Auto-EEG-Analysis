@@ -15,6 +15,9 @@ import sys
 
 import numpy as np
 
+from replay import write_json
+from write_erp_derivatives import read_subject_erp, subject_erp_path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'skills/eeg-epoch/scripts'))
 from erp import epoch_sample_times
 
@@ -73,20 +76,63 @@ def arithmetic_checks(plan, result, arrays, *, atol_uv):
     return problems
 
 
+def derivative_arithmetic_checks(plan, result, arrays, waveforms, *, atol_uv):
+    """Compare exported waveforms against their independently saved evidence arrays."""
+    if plan['request_kind'] != 'group':
+        subject = result['subject']
+        problems = []
+        expected = np.asarray(arrays['roi_difference_uv'], dtype=float)
+        if not np.allclose(waveforms[subject], expected, rtol=0, atol=atol_uv):
+            problems.append(f'{subject} derivative waveform differs from saved ROI samples in uV')
+        return problems, 'participant_samples'
+
+    problems = []
+    subjects = result['subjects_included']
+    delivered = np.asarray([waveforms[subject] for subject in subjects])
+    grand = np.asarray(arrays['grand_roi_difference_uv'], dtype=float)
+    if not np.allclose(delivered.mean(axis=0), grand, rtol=0, atol=atol_uv):
+        problems.append('Mean of derivative waveforms differs from saved group ROI samples in uV')
+    start, stop = plan['analysis']['window_s']
+    times = np.asarray(arrays['times_s'], dtype=float)
+    in_window = (times >= start) & (times <= stop)
+    amplitudes = np.asarray(arrays['roi_amplitudes_uv'], dtype=float)
+    if not np.allclose(delivered[:, in_window].mean(axis=1), amplitudes, rtol=0, atol=atol_uv):
+        problems.append('Derivative waveform means differ from saved participant ROI amplitudes in uV')
+
+    if 'participant_roi_differences_uv' not in arrays:
+        return problems, 'group_samples_and_participant_amplitudes'
+    reference = arrays['participant_roi_differences_uv']
+    if reference.shape != delivered.shape or reference.dtype.kind not in 'fiu' or not np.isfinite(reference).all():
+        problems.append('Saved participant ROI evidence must contain a finite waveform for each included participant')
+    else:
+        for subject, observed, expected in zip(subjects, delivered, reference, strict=True):
+            if not np.allclose(observed, expected, rtol=0, atol=atol_uv):
+                problems.append(f'{subject} derivative waveform differs from saved ROI samples in uV')
+    return problems, 'participant_samples'
+
+
+def read_json_object(path):
+    payload = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(payload, dict):
+        raise ValueError(f"{path.name} must contain an object")
+    return payload
+
+
 def check_outputs(plan, workspace, *, atol_uv=None):
+    return inspect_outputs(plan, workspace, atol_uv=atol_uv)[1]
+
+
+def inspect_outputs(plan, workspace, *, atol_uv=None):
+    """Return the result object checked by the delivery gate and its report."""
     workspace = Path(workspace)
     problems = []
-    path = workspace / "result.json"
-    result = {}
-    if path.is_file():
-        try:
-            result = json.loads(path.read_text(encoding="utf-8-sig"))
-        except json.JSONDecodeError as exc:
-            problems.append('result.json is unreadable: ' + str(exc))
-    else:
+    try:
+        result = read_json_object(workspace / "result.json")
+    except FileNotFoundError:
         problems.append("result.json is missing")
-    if not isinstance(result, dict):
-        problems.append('result.json must contain an object')
+        result = {}
+    except (OSError, ValueError) as exc:
+        problems.append(f"result.json is unreadable: {exc}")
         result = {}
     for key in plan["required_results"]:
         if key not in result:
@@ -134,25 +180,60 @@ def check_outputs(plan, workspace, *, atol_uv=None):
             problems.append('Cannot read analysis_evidence.npz: ' + str(exc))
     root = workspace / plan["derivatives"]["root"]
     description = root / "dataset_description.json"
-    if not description.is_file():
+    try:
+        value = read_json_object(description)
+    except FileNotFoundError:
         problems.append("derivative dataset_description.json is missing")
+    except (OSError, ValueError) as exc:
+        problems.append(f"derivative dataset_description.json is unreadable: {exc}")
     else:
-        value = json.loads(description.read_text(encoding="utf-8-sig"))
         if value.get("DatasetType") != "derivative":
             problems.append('derivative DatasetType must be "derivative"')
         if not value.get("SourceDatasets"):
             problems.append("derivative SourceDatasets is missing")
-    for subject in result.get("subjects_included", [result.get("subject")]):
-        if subject and not any(path.is_file() for path in (root / subject).rglob("*")):
+    task = plan.get('dataset', {}).get('bids_task_label')
+    contrast = plan['derivatives'].get('contrast_label')
+    explicit_waveform = task and contrast and result.get('status') == 'computed'
+    if explicit_waveform:
+        times = epoch_sample_times(epoch_s=plan['analysis']['epoch_s'], sfreq=plan['analysis']['resample_hz'])
+    subjects = result.get('subjects_included', [result.get('subject')])
+    waveforms = {}
+    for subject in subjects:
+        if not subject:
+            continue
+        if explicit_waveform:
+            path = subject_erp_path(root, subject=subject, task=task, contrast=contrast)
+            try:
+                waveforms[subject] = read_subject_erp(path, times_s=times)
+            except (OSError, ValueError) as exc:
+                problems.append(f"Incomplete ERP derivative for {subject}: {exc}")
+        elif task and result.get('status') == 'ineligible':
+            path = root / subject / 'eeg' / f'{subject}_desc-ineligible_erp.json'
+            try:
+                excluded = json.loads(path.read_text(encoding='utf-8-sig'))
+                keys = ('status', 'n_trials_plus', 'n_trials_minus')
+                if not isinstance(excluded, dict) or any(excluded.get(key) != result.get(key) for key in keys):
+                    raise ValueError('saved exclusion fields do not match result.json')
+            except (OSError, ValueError) as exc:
+                problems.append(f"Incomplete ERP exclusion for {subject}: {exc}")
+        elif not any(path.is_file() for path in (root / subject).rglob("*")):
             problems.append(f"no derivative files for {subject}")
     arithmetic_ran = atol_uv is not None and arrays is not None and result.get('status') == 'computed'
+    derivative_coverage = 'not_run'
     if arithmetic_ran:
-        problems.extend(arithmetic_checks(plan, result, arrays, atol_uv=atol_uv))
-    return {"passed": not problems, "problems": problems,
-            'coverage': {'structure': True, 'artifact_arithmetic_and_grid': arithmetic_ran,
-                         'raw_input': False, 'event_mapping': False, 'group_statistics': False},
-            'internal_arithmetic_atol_uv': atol_uv,
-            "scope": "Structure and artifact arithmetic only at the recorded coverage. Raw-input/event and independent numerical verification remain separate."}
+        arithmetic_problems = arithmetic_checks(plan, result, arrays, atol_uv=atol_uv)
+        problems.extend(arithmetic_problems)
+        if explicit_waveform and subjects and set(waveforms) == set(subjects) and not arithmetic_problems:
+            derivative_problems, derivative_coverage = derivative_arithmetic_checks(
+                plan, result, arrays, waveforms, atol_uv=atol_uv)
+            problems.extend(derivative_problems)
+    report = {"passed": not problems, "problems": problems,
+              'coverage': {'structure': True, 'artifact_arithmetic_and_grid': arithmetic_ran,
+                           'derivative_waveforms': derivative_coverage,
+                           'raw_input': False, 'event_mapping': False, 'group_statistics': False},
+              'internal_arithmetic_atol_uv': atol_uv,
+              "scope": "Structure and artifact arithmetic only at the recorded coverage. Raw-input/event and independent numerical verification remain separate."}
+    return result, report
 
 
 def main():
@@ -162,7 +243,7 @@ def main():
     parser.add_argument('--atol-uv', type=float, help='Explicit tolerance for internal result-to-evidence arithmetic, not reference accuracy')
     args = parser.parse_args()
     report = check_outputs(json.loads(args.plan.read_text(encoding="utf-8-sig")), args.workspace, atol_uv=args.atol_uv)
-    (args.workspace / "SELF_CHECK.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    write_json(args.workspace / "SELF_CHECK.json", report)
     print(json.dumps(report, indent=2))
     return 0 if report['passed'] else 1
 

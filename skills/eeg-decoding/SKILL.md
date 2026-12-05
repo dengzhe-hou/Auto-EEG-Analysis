@@ -139,3 +139,8 @@ Read this section in [the detailed procedure](references/procedure.md).
 - Inputs: `epoch-stage/`, `ANALYSIS_PLAN.md`
 - Outputs: `decoding-stage/*.json`, `decoding-stage/*.npz`, `figure-stage/`
 - Related: `eeg-erp` (univariate complement), `eeg-tfr` (time-frequency features for CSP), `eeg-stats` (cluster correction on decoding scores)
+
+
+## Checking submitted results
+
+For leave-one-participant-out evaluation with training-fold standardization, pooled_leave_one_participant_out returns trial-aligned held-out predictions and their pooled balanced accuracy. Supply the estimator and parameters from the approved plan. See scripts/validation.py.

@@ -1,6 +1,6 @@
 # AEA Recipe Library
 
-A **recipe** is a single Markdown file that completely specifies an EEG analysis for a published paradigm: what data shape it expects, how to preprocess, how to test, what figures to render, and which paper it derives from. Drop the recipe + your data into AEA, run one command, get a paper-ready figure + methods text + reproducibility receipt.
+A **recipe** is a single Markdown file that completely specifies an EEG analysis for a published paradigm: what data shape it expects, how to preprocess, how to test, what figures to render, and which paper it derives from. The installed runner accepts an approved plan and saves the analysis, figures and reproducibility receipt in one invocation.
 
 ## Why recipes
 
@@ -16,7 +16,12 @@ This is what HuggingFace did for models. EEG has never had it.
 
 ## Run a recipe
 
-First follow [Getting started](../docs/GETTING_STARTED.md) to create the Python environment, load the skills, and prepare a separate analysis project. Recipe commands are prompts to your coding assistant, not shell commands.
+Use [the command-line runner](../docs/RECIPES_CLI.md) to execute one of the
+installed methods from its approved plan.
+
+    aea-eeg run-recipe n400-semantic --plan recipe-run.json --data /path/to/raw --output run-001
+
+For the coding-agent workflow, first follow [Getting started](../docs/GETTING_STARTED.md) to create the Python environment, load the skills, and prepare a separate analysis project. Recipe commands are prompts to your coding assistant, not shell commands.
 
 For example, after loading the skills in Claude Code:
 
@@ -73,7 +78,7 @@ recipes/<recipe-name>/
 └── citation.bib    # references for the analysis
 ```
 
-The `ern-flankers` recipe also has [a regression test](ern-flankers/tests/test_ern_flankers.py). Historical validation scripts, figures, and result JSON files are linked from each recipe; they are not bundled into every recipe directory. Raw validation datasets are obtained separately. Current [worked examples](../docs/EXAMPLES.md) include executable case and replay helpers.
+The `ern-flankers` recipe also has [a regression test](https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/299c787/recipes/ern-flankers/tests/test_ern_flankers.py). Historical validation scripts, figures, and result JSON files are linked from each recipe; they are not bundled into every recipe directory. Raw validation datasets are obtained separately. Current [worked examples](../docs/EXAMPLES.md) include executable case and replay helpers.
 
 For new recipes, start from the [recipe template](_template/RECIPE.md). A contribution can add `validation/README.md` with dataset access instructions, `reference_figures/` with its reference outputs, and `tests/` with a numerical regression check. These are contribution assets, not directories present in every existing recipe.
 

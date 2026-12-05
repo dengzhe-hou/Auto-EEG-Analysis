@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import shutil
 import socket
+import subprocess
 import sys
 
 import mne
@@ -21,19 +22,21 @@ from scipy import stats
 
 from erp_execution import (inspect_inputs, erp_core_conditions, supports_input_check,
                            save_subject_state, load_group_state, finalize_delivery)
-from write_erp_derivatives import start_derivative, write_subject_erp
+from check_erp_outputs import read_json_object
+from replay import process_running, write_json
+from write_erp_derivatives import read_subject_erp, start_derivative, subject_erp_path, write_subject_erp
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'skills/eeg-epoch/scripts'))
 from erp import save_erp_outputs
 
 SOURCES = ['tools/run_erp_plan.py', 'tools/erp_execution.py',
-           'tools/check_erp_outputs.py', 'tools/write_erp_derivatives.py',
+           'tools/check_erp_outputs.py', 'tools/write_erp_derivatives.py', 'tools/replay.py',
            'skills/eeg-epoch/scripts/erp.py']
 
 
 def _write(path, value):
-    path.write_text(json.dumps(value, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+    write_json(path, value, allow_nan=False)
 
 
 def _validate(plan):
@@ -161,31 +164,99 @@ def _group_statistics(plan, state, workspace, replay_rng=None):
             'actual_cluster_arguments':actual}
 
 
+def preserve_incomplete_files(workspace, paths, attempt, *, stage):
+    archive = workspace / f'interrupted-{stage}' / f'attempt-{attempt:03d}'
+    for path in paths:
+        if path.is_file():
+            saved = archive / path.relative_to(workspace)
+            saved.parent.mkdir(parents=True, exist_ok=True)
+            path.rename(saved)
+
+
+def require_stopped_execution(execution):
+    """Only reuse the workspace after the recorded coordinator has stopped."""
+    if execution['status'] != 'running':
+        return
+    if execution['hostname'] == socket.gethostname():
+        if process_running(execution['coordinator_pid']):
+            raise RuntimeError('Recorded execution process is still running; do not start a duplicate')
+        return
+    job_id = execution.get('slurm_job_id')
+    if not job_id:
+        raise RuntimeError('Resume on the recorded host when there is no recorded Slurm job')
+    command = ['sacct', '-X', '-n', '-P', '-j', job_id, '-o', 'JobIDRaw,State%40']
+    try:
+        rows = subprocess.check_output(command, text=True, timeout=10).splitlines()
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise RuntimeError(f'Could not verify that Slurm job {job_id} stopped') from exc
+    states = []
+    for row in rows:
+        identifier, _, status = row.partition('|')
+        if identifier == job_id and status.strip():
+            states.append(status.split()[0])
+    terminal = {'BOOT_FAIL', 'CANCELLED', 'COMPLETED', 'DEADLINE', 'FAILED',
+                'NODE_FAIL', 'OUT_OF_MEMORY', 'PREEMPTED', 'REVOKED', 'TIMEOUT'}
+    if len(states) != 1 or states[0] not in terminal:
+        detail = ', '.join(states) or 'no accounting record'
+        raise RuntimeError(f'Slurm job {job_id} is not confirmed stopped ({detail})')
+
+
+def complete_execution(path, execution, finished_at):
+    execution['steps'][-1].update(status='completed', finished_at=finished_at)
+    execution['attempts'][-1]['finished_at'] = finished_at
+    execution.pop('error', None)
+    execution.update(status='completed', finished_at=finished_at)
+    _write(path, execution)
+
+
 def run_plan(plan, dataset_root, workspace, *, atol_uv, resume=False, replay_rng=None):
     _validate(plan)
     workspace = Path(workspace); workspace.mkdir(parents=True, exist_ok=True)
     execution_path = workspace / 'execution.json'
     now = lambda: datetime.now(timezone.utc).isoformat()
-    if (workspace / 'FINAL_SUBMISSION.md').exists():
-        raise FileExistsError('Completed delivery exists; preserve it and use a new workspace')
+    final = workspace / 'FINAL_SUBMISSION.md'
+    incomplete_final = False
+    retained_final = None
+    if final.exists():
+        try:
+            supplied = json.loads(final.read_text(encoding="utf-8-sig"))
+        except json.JSONDecodeError as exc:
+            if not resume or not execution_path.is_file():
+                raise ValueError('Incomplete final submission; resume its recorded execution') from exc
+            incomplete_final = True
+        else:
+            saved_result = workspace / 'result.json'
+            if not saved_result.is_file() or supplied != read_json_object(saved_result):
+                raise ValueError('Final submission differs from the saved result; preserve this run')
+            if not resume or not execution_path.is_file():
+                raise FileExistsError('Completed delivery exists; preserve it and use a new workspace')
+            retained_final = supplied
     if execution_path.exists():
-        execution = json.loads(execution_path.read_text(encoding="utf-8-sig"))
+        try:
+            execution = json.loads(execution_path.read_text(encoding="utf-8-sig"))
+        except json.JSONDecodeError as exc:
+            raise ValueError('Incomplete execution.json; preserve this run and start a new workspace') from exc
         if not resume:
             raise FileExistsError('Execution exists; inspect it and explicitly resume only a stopped run')
+        if retained_final is not None and execution['status'] == 'completed':
+            raise FileExistsError('Completed delivery exists; preserve it and use a new workspace')
         if execution['plan'] != plan or execution['dataset_root'] != str(Path(dataset_root).resolve()):
             raise ValueError('Resume requires the same plan and input root')
-        if execution['status'] == 'running':
-            if execution['hostname'] != socket.gethostname():
-                raise RuntimeError('Inspect the recorded running host before resuming')
-            try:
-                os.kill(execution['coordinator_pid'], 0)
-            except ProcessLookupError:
-                pass
-            else:
-                raise RuntimeError('Recorded execution process is still running; do not start a duplicate')
+        require_stopped_execution(execution)
         for relative in SOURCES:
-            if (workspace/'executed-source'/relative).read_bytes() != (ROOT/relative).read_bytes():
+            saved = workspace / 'executed-source' / relative
+            if not saved.is_file() or saved.read_bytes() != (ROOT / relative).read_bytes():
                 raise ValueError('Executing source changed; retain this attempt and use a new workspace')
+        if retained_final is not None:
+            checks = (workspace / 'delivery-checks').glob('check-*.json')
+            latest = max(checks, key=lambda path: int(path.stem.removeprefix('check-')), default=None)
+            check = read_json_object(latest) if latest else {}
+            if check.get('passed') is not True or execution['steps'][-1]['name'] != 'final_delivery_check':
+                raise ValueError('Saved final submission has no passing delivery record for this execution')
+            execution['reconciled_at'] = now()
+            finished_at = datetime.fromtimestamp(final.stat().st_mtime, timezone.utc).isoformat()
+            complete_execution(execution_path, execution, finished_at)
+            return retained_final, check
     else:
         if any((workspace/name).exists() for name in ('result.json','analysis_evidence.npz','participant-state')):
             raise FileExistsError('Prior artifacts exist without this execution record')
@@ -202,8 +273,11 @@ def run_plan(plan, dataset_root, workspace, *, atol_uv, resume=False, replay_rng
                        'skills/eeg-group-compare/references/procedure.md':['Phase A participant array','Phase C planned cluster test'],
                        'skills/eeg-stats/references/procedure.md':['Phase C per-claim execution']},
             'plan_overrides':'Explicit no-ICA/no-rejection plan, fixed mean ROI and window, full 30-channel cluster search, requested tests only. No recipe defaults, SME, effect-size CI or additional tests added.'})
-    execution.update(status='running',hostname=socket.gethostname(),coordinator_pid=os.getpid())
-    execution['attempts'].append({'started_at':now(),'argv':sys.argv.copy(),'resume':resume})
+    slurm_job_id = os.environ.get('SLURM_JOB_ID')
+    execution.update(status='running', hostname=socket.gethostname(), coordinator_pid=os.getpid(),
+                     slurm_job_id=slurm_job_id)
+    execution['attempts'].append({'started_at':now(),'argv':sys.argv.copy(),'resume':resume,
+                                  'slurm_job_id':slurm_job_id})
     _write(execution_path,execution)
     def start(name):
         execution['steps'].append({'name':name,'status':'running','started_at':now()})
@@ -219,15 +293,21 @@ def run_plan(plan, dataset_root, workspace, *, atol_uv, resume=False, replay_rng
             raise ValueError('Existing input check differs from actual current metadata')
         if not inputs.exists(): _write(inputs,metadata)
         done()
-        states = workspace/'participant-state'
+        states = workspace / 'participant-state'
+        attempt = len(execution['attempts'])
         for subject in plan['subjects']:
-            start('participant:'+subject)
-            if (states/f'{subject}.npz').exists():
-                if not resume: raise FileExistsError('Participant state already exists')
+            start('participant:' + subject)
+            files = [states / f'{subject}.npz', states / f'{subject}-info.fif']
+            present = [path for path in files if path.exists()]
+            if present and not resume:
+                raise FileExistsError('Participant state already exists')
+            if present == files:
                 execution['steps'][-1]['reused_saved_state'] = True
             else:
-                operations=[]; execution['steps'][-1]['operations'] = operations
-                _participant(plan,metadata,subject,states,operations)
+                preserve_incomplete_files(workspace, present, attempt, stage='participant-state')
+                operations = []
+                execution['steps'][-1]['operations'] = operations
+                _participant(plan, metadata, subject, states, operations)
             done()
         result={'status':'computed','component':plan['component'],'dataset_doi':plan['dataset']['doi'],
                 'dataset_version':metadata['dataset_version'],
@@ -263,28 +343,52 @@ def run_plan(plan, dataset_root, workspace, *, atol_uv, resume=False, replay_rng
             start_derivative(derivative,pipeline='AEA approved ERP entry',source_doi=plan['dataset']['doi'],source_version=metadata['dataset_version'])
         if result['status']=='ineligible':
             folder=derivative/result['subject']/'eeg';folder.mkdir(parents=True,exist_ok=True)
-            path=folder/f"{result['subject']}_desc-ineligible_erp.json"
-            if not path.exists():_write(path,{k:result[k] for k in ('status','n_trials_plus','n_trials_minus','explanation')})
+            path = folder / f"{result['subject']}_desc-ineligible_erp.json"
+            exclusion = {k: result[k] for k in ('status', 'n_trials_plus', 'n_trials_minus', 'explanation')}
+            if path.exists() and resume:
+                try:
+                    saved = json.loads(path.read_text(encoding="utf-8-sig"))
+                except ValueError:
+                    saved = None
+                if saved != exclusion:
+                    preserve_incomplete_files(workspace, [path], attempt, stage='derivatives')
+            if not path.exists():
+                _write(path, exclusion)
         else:
-            for i,subject in enumerate(state['result_fields']['subjects_included']):
-                task=plan['dataset']['bids_task_label'];contrast=plan['derivatives']['contrast_label']
-                path=derivative/subject/'eeg'/f'{subject}_task-{task}_desc-{contrast}_erp.tsv'
-                if path.exists():
-                    if not resume:raise FileExistsError(f'Prior derivative exists: {path}')
-                    continue
-                wave=state['differences_uv'][i,[state['channels'].index(x) for x in plan['analysis']['roi']]].mean(axis=0)
-                write_subject_erp(derivative,subject=subject,task=task,contrast=contrast,times_s=evidence['times_s'],values_uv=wave)
+            task = plan['dataset']['bids_task_label']
+            contrast = plan['derivatives']['contrast_label']
+            times = evidence['times_s']
+            waves = state['evidence']['participant_roi_differences_uv']
+            for subject, wave in zip(state['result_fields']['subjects_included'], waves, strict=True):
+                path = subject_erp_path(derivative, subject=subject, task=task, contrast=contrast)
+                sidecar = path.with_suffix('.json')
+                if path.exists() or sidecar.exists():
+                    if not resume:
+                        raise FileExistsError(f'Prior derivative exists: {path}')
+                    try:
+                        saved = read_subject_erp(path, times_s=times)
+                    except (FileNotFoundError, ValueError):
+                        saved = None
+                    if saved is not None and np.array_equal(saved, wave):
+                        continue
+                    preserve_incomplete_files(workspace, [path, sidecar], attempt, stage='derivatives')
+                write_subject_erp(derivative, subject=subject, task=task, contrast=contrast,
+                                  times_s=times, values_uv=wave)
         done()
         start('save_outputs')
-        paths=[workspace/'result.json',workspace/'analysis_evidence.npz']
-        if not any(p.exists() for p in paths):save_erp_outputs(workspace,result=result,evidence=evidence)
-        elif not (resume and all(p.exists() for p in paths)):
-            raise FileExistsError('Partial first output retained; use a new directory and the saved state')
+        paths = [workspace / 'result.json', workspace / 'analysis_evidence.npz']
+        present = [path for path in paths if path.exists()]
+        if present and not resume:
+            raise FileExistsError('Prior outputs exist; preserve them and use a new workspace')
+        if present != paths:
+            preserve_incomplete_files(workspace, present, attempt, stage='outputs')
+            save_erp_outputs(workspace, result=result, evidence=evidence)
         done();start('final_delivery_check')
+        if incomplete_final:
+            preserve_incomplete_files(workspace, [final], attempt, stage='outputs')
         check=finalize_delivery(plan,workspace,atol_uv=atol_uv)
         if not check['passed']:raise ValueError('Final delivery check failed; inspect the retained numbered check')
-        done();execution.update(status='completed',finished_at=now());execution['attempts'][-1]['finished_at']=now()
-        _write(execution_path,execution)
+        complete_execution(execution_path, execution, now())
         return json.loads((workspace/'result.json').read_text(encoding="utf-8-sig")),check
     except Exception as exc:
         execution.update(status='failed',error={'type':type(exc).__name__,'message':str(exc)},finished_at=now())

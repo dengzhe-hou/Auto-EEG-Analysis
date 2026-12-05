@@ -1,0 +1,104 @@
+{
+  "recipe": "n170-face-inversion",
+  "method": "fast",
+  "case": "my-face-inversion",
+  "people": [
+    {
+      "subject": "sub-001",
+      "runs": [
+        {
+          "signal": "sub-001/eeg/sub-001_task-FAST_run-01_eeg.bdf"
+        }
+      ]
+    },
+    {
+      "subject": "sub-002",
+      "runs": [
+        {
+          "signal": "sub-002/eeg/sub-002_task-FAST_run-01_eeg.bdf"
+        }
+      ]
+    }
+  ],
+  "preprocessing": {
+    "event_codes": {
+      "face_upright": 21,
+      "face_inverted": 22,
+      "object_upright": 31,
+      "object_inverted": 32
+    },
+    "analysis_filter_hz": [
+      0.1,
+      30.0
+    ],
+    "eeg_reference": "average",
+    "epoch_s": [
+      -0.2,
+      0.6
+    ],
+    "baseline_s": [
+      -0.2,
+      0.0
+    ],
+    "min_trials_each": 60,
+    "ica": {
+      "fit_filter_hz": [
+        1.0,
+        100.0
+      ],
+      "variance": 0.99,
+      "method": "infomax",
+      "extended": true,
+      "seed": 42,
+      "iclabel_exclude": [
+        "channel noise",
+        "eye blink",
+        "heart beat",
+        "line noise",
+        "muscle artifact"
+      ],
+      "iclabel_backend": "onnx"
+    },
+    "autoreject": {
+      "random_state": 42,
+      "n_jobs": 1
+    }
+  },
+  "group_test": {
+    "cluster_forming_alpha": 0.05,
+    "seed": 42,
+    "permutations_requested": 5000,
+    "fast_inversion": {
+      "window_s": [
+        [
+          0.13,
+          0.2
+        ],
+        [
+          0.15,
+          0.25
+        ],
+        [
+          0.15,
+          0.25
+        ]
+      ],
+      "tail": [
+        0,
+        0,
+        0
+      ],
+      "family_alpha": 0.05,
+      "claims": 3,
+      "latency": {
+        "time_s": [
+          0.15,
+          0.25
+        ],
+        "metric": "negative peak time",
+        "use": "descriptive"
+      },
+      "minimum_trials_per_condition": 60
+    }
+  }
+}

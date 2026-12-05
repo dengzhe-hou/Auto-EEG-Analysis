@@ -25,9 +25,60 @@ request. This proves delivery, not reading, adoption or numerical correctness.
 An evaluation using preloaded procedures is a different condition from asking
 the model to discover resources itself; label and report it separately.
 
+## Sample entropy and channel variance
+
+Transcribe the approved task into one explicit route. These examples encode
+specific conventions and do not authorize adopting them for a different task.
+Retain the ordered `operations` and original `analysis_channels` names.
+
+```json
+"sample_entropy": {
+  "m": 2, "r_fraction": 0.2, "closed": true,
+  "template_positions": "shared_N_minus_m",
+  "aggregation": "mean", "result_field": "sampen_mean"
+}
+```
+
+This route calls `skills/eeg-complexity/scripts/sample_entropy.py`. Both
+embedding dimensions use the same N-m starting positions, with self-pairs
+excluded. It saves `segment`, `channels`, `channel_entropy` and pair counts.
+Supply `numeric_tolerance.signal` in V and `numeric_tolerance.result` for
+dimensionless entropy. An undefined channel estimate remains NaN in the
+evidence and makes the mean null. No channel is silently dropped.
+The self-check recomputes channel entropy and the aggregate from the saved
+segment, and checks the segment against unchanged input when supplied.
+
+For a packet including this task's relevant procedure and actual counter,
+select the explicit reference and helper.
+
+```json
+[{"skill": "eeg-complexity",
+  "section": "Sample & Approximate entropy (SampEn / ApEn)",
+  "references": ["references/sample-entropy.md"],
+  "scripts": ["scripts/sample_entropy.py"]}]
+```
+
+```json
+"channel_variance": {
+  "ddof": 0, "top_k": 5, "ranking": "value_desc_label_asc",
+  "result_field": "top5_channels"
+}
+```
+
+This route saves `processed`, `variance` and `channels`, and sorts by descending
+population variance with full channel labels as the tie-breaker. Do not strip
+`EEG ` or reference suffixes from the input labels. Supply
+`numeric_tolerance.signal` in V and `numeric_tolerance.variance` in V².
+The self-check checks both the variance array and the ranked result labels.
+For either route, list its saved arrays in `required_evidence` and its result
+field in `required_results`. A generic unused `welch` entry does not turn these
+explicit time-domain routes into a spectral analysis. No filtering or
+resampling is added beyond the approved ordered operations.
+
 ## Execute and check a complete continuous plan
 
-For an already resolved MNE GFP, Welch/band-power or multiband Hilbert request,
+For an already resolved MNE GFP, Welch/band-power, multiband Hilbert,
+sample-entropy or channel-variance request,
 use the shared executable path after retaining its approved source instructions:
 
 ```bash
@@ -42,9 +93,37 @@ checks; a failed check raises after preserving artifacts. There are no model
 calls, automatic plan changes or automatic repairs. A missing consequential
 choice remains unresolved; the runner supplies no scientific defaults.
 
-Use an empty output directory for each execution. The runner refuses existing
-outputs, saves `APPROVED_PLAN.json`, records the input's actual channel types,
-rate and dimensions in `execution.json`, and copies the six Python source files
+A requested EDF uses the plan's ordered operations and channel selection.
+The runner reopens the EDF, checks the electrode order, sample count and rate,
+and compares every sample with the processed source. Each channel has its own
+quantization step, calculated from the EDF header. An approved maximum-bin personalized-alpha
+plan also saves each channel's peak and relative power. A dominance request
+reports the leading band and all candidate powers from the saved spectrum.
+The runner generates this explanation for both the result file and final report.
+For a manually written explanation, state which band had the highest measured
+power. The public check accepts equivalent supported phrasings.
+When the plan limits inference, the report also states what the processed signal
+can support and why any requested brain-state conclusion is unresolved.
+
+For an explicitly named site, preserve the public request in
+`requested_channel` or `requested_channels` and the exact file labels in
+`analysis_channels`. An absent site produces an unavailable result. If the
+study permits a specific alternative, put the requested name and the actual
+alternative label in `channel_substitutions` in the approved plan. The agent
+reports the site actually measured.
+
+Choose the exact directory required for the delivery. It may already contain
+inputs, `PUBLIC_CONTRACT.json`, environment records or the AEA library. The
+runner preserves those files and refuses to replace any of its prior artifacts,
+including a partial or failed execution. Existing `execution.json`,
+`APPROVED_PLAN.json`, `executed-source/`, `result.json`, `analysis_evidence.npz`,
+`SELF_CHECK.json` or `FINAL_SUBMISSION.md` require a new run directory.
+If the task requires `/workspace/result.json`, pass `--output /workspace`
+and read `/workspace/FINAL_SUBMISSION.md` for the final reply. A self-check
+in a different subdirectory does not establish delivery at the requested path.
+
+The runner saves `APPROVED_PLAN.json`, records the input's actual channel types,
+rate and dimensions in `execution.json`, and copies the actual source files
 it uses into `executed-source/` with their relative layout. These are small code
 copies, not copies of the raw EEG. The execution record includes the coordinator
 PID and stage progress; `tools/replay.py status --out analysis-output` inspects
@@ -67,10 +146,83 @@ This repeats the numerical script without a model call. For in-memory input,
 retain the original source or its study-approved synthetic generation script;
 the metadata record is not a substitute for the input samples.
 
+The same entry checks explicitly missing inputs before computing. An empty
+analysis selection, a `null` unresolved channel mapping, an absent requested
+channel, an empty requested ROI or a `requested_interval_s` outside the actual
+recording produces a saved `unavailable` result with its reason. It does not
+drop missing channels or shorten the requested interval. An invalid interval
+with stop at or before start remains a plan error.
+Ordered crop and resampling steps are also checked against their actual buffer
+lengths, including a crop without a separate `requested_interval_s` field.
+The checker accepts `unavailable` only when a missing-input fact is established.
+If that fact requires recording metadata, pass the unchanged `raw_input` or
+`--raw-input`; a bare status and explanation cannot establish unavailability.
+
+For a requested PSD figure, add `psd_plot` with the explicitly requested
+`frequency_range_hz`, for example `{"frequency_range_hz": [0, 60]}`, and the
+exact requested PNG `output_filename`. Processing and Welch settings remain
+in the approved plan. The entry plots every actual channel spectrum and its
+arithmetic channel mean in V²/Hz on a logarithmic vertical axis. It saves
+`plotted_freqs`, `plotted_psd` and `plotted_mean_psd` with the calculation arrays,
+then exports the named PNG plus editable SVG and vector PDF with the same stem.
+It reuses `tools/examples/plot_style.py`, requires the existing Arial/Helvetica
+font setup described in [figure setup](EXAMPLES.md#prepare-the-figure-fonts),
+and retains that style source for replay. Existing requested PNG/SVG/PDF files
+are protected from overwrite. Calculation arrays are retained if plotting
+fails, and a failed plot or self-check produces no completed submission.
+
+With an explicit `interpretation_scope`, the runner retains the approved
+processing and PSD with `limited_inference`. It does not calculate an
+unsupported brain-state classification. The documented processed notch-peak
+question retains its separate `computed` status. Input unavailability takes
+precedence when the source needed for either question is absent.
+
+For a researcher-approved mean-channel relative-power ROI contrast, provide
+`roi_channels` and an explicit `roi_power_contrast` object. The following is
+an example of resolved settings, not defaults for another study.
+
+```json
+{
+  "plus_roi": "frontal", "minus_roi": "occipital",
+  "band": {"band": [8, 13], "upper_closed": true},
+  "total_band": {"band": [0.5, 45], "upper_closed": true},
+  "scale": 100, "difference_result": "alpha_ratio_diff",
+  "equal_below": 0.5, "label_result": "stronger_region",
+  "plus_label": "frontal", "minus_label": "occipital", "equal_label": "equal"
+}
+```
+
+For a researcher-approved before/after band-power ratio, provide complete
+ordered `comparison_branches` and explicit `power_comparison` settings. Both
+branches start from the unchanged input. The runner retains their actual PSDs,
+and the checker recomputes both branches from the original signal. For example,
+with already approved branches named `before` and `after`, the settings are
+
+```json
+{
+  "before_branch": "before", "after_branch": "after",
+  "before_psd_key": "psd_before", "after_psd_key": "psd_after",
+  "band": {"band": [49, 51], "upper_closed": true},
+  "aggregation": "mean_channel_power",
+  "ratio_result": "suppression_ratio", "decision_result": "suppressed",
+  "below_threshold": 0.5
+}
+```
+
+Neither integration bounds nor an available FIR parameter table authorize an
+extra filter. `operations: []` remains an unfiltered selection. The runner
+passes the unchanged input and actual final JSON to its checker. A standalone
+structural check without source recomputation does not check that processing.
+A failed check preserves the data and failure record without creating
+`FINAL_SUBMISSION.md`. Always save `result.json`, including missing-input and
+inference-limited outcomes, before using its actual JSON in a final reply.
+
 Use exactly one of these documented analysis routes:
 
 | Route | Resolved plan entries |
 | --- | --- |
+| Sample entropy | `operations`, `sample_entropy`; signal and dimensionless result tolerances |
+| Channel variance | `operations`, `channel_variance`; signal and variance tolerances |
 | GFP | `operations`, `gfp_peaks`, `evidence_interval_s`; signal and time tolerances |
 | Welch and band power | `operations`, `welch`, optional `band_power`; PSD/grid and requested result tolerances |
 | Hilbert PLV or ordinary wPLI | `hilbert_bands`, requested `connectivity_summaries` / `hemisphere_contrasts`; matrix and requested result tolerances |
@@ -114,8 +266,11 @@ To check the actual final message, including prose around its JSON, separately:
 python tools/check_analysis_outputs.py --plan APPROVED_PLAN.json --workspace analysis-output --raw-input recording.edf --report analysis-output/FINAL_SUBMISSION.md --output analysis-output/DELIVERY_CHECK.json
 ```
 
-Preserve `coverage`: structural success alone does not establish approved
-processing. The runner's checks share AEA numerical helpers and are not an
+For a requested bounded PSD figure, the checker reads the PNG, SVG and PDF.
+It re-renders the checked spectrum with the same AEA renderer and verifies the
+actual exports against it. Use `tools/plot_psd.py` when assembling a bounded
+delivery from saved data. The comparison ignores internal SVG IDs and save dates.
+Preserve `coverage` when recording which calculations and outputs were checked. The runner's checks share AEA numerical helpers and are not an
 independent certification or evidence of an agent-level reliability improvement.
 The previously documented primitives remain available for other approved work.
 
@@ -251,13 +406,16 @@ The function returns individual peaks, actual centers and per-channel ratios.
 An optional `personalized_alpha` plan object can contain those settings plus
 `mean_peak_result` and `mean_percent_result`, naming the result fields that
 should contain the mean peak and mean channel relative power percentage.
-The public checker then recomputes those two quantities from the saved PSD.
+Keep every Welch bin between the retained limits, including both required band
+bounds. The public checker uses this axis to recompute both quantities from the
+saved PSD. Passing the source EEG also checks the PSD against the approved plan.
 
 For EDF output, `export_checked_edf` takes the prepared Raw, output path,
 approved `analysis_channels`, `sfreq` and `n_samples`. It selects that subset
-and reopens the written file. The public checker also reopens an EDF; without
-`raw_input`, declare `output_sfreq_hz` and `output_n_samples` to check the rate
-and sample count as well as channel identities.
+and compares its samples with the file after export. Pass the original EEG as
+`raw_input` to repeat the waveform check against the plan. With just the EDF,
+`output_sfreq_hz` and `output_n_samples` support a header check of channel
+identities, sample count and rate.
 
 `coverage` reports whether original-input processing and personalized power
 were actually recomputed. These checks can detect extra processing, repeated
@@ -304,6 +462,34 @@ its processing evidence. An above-Nyquist band after resampling or a removed
 band cannot be recovered by relabelling residual power. Apply these meanings
 to the approved question, without changing its scientific choices. See the
 preprocessing reference's `Result status and inference limits` section.
+
+An explicitly empty `analysis_channels` selection requires `unavailable`.
+It does not authorize replacing the requested region with other channels.
+When the approved plan records `interpretation_scope`, respect the requested
+post-processing question. A removed or above-Nyquist band requires
+`limited_inference`, with processed evidence and no brain-state classification.
+For the documented `transformation.notch_hz` residual-peak question, use
+`computed`, describe only the processed peak, and do not infer the original
+peak strength or a before-after reduction. The checker validates these explicit
+plan constraints without benchmark reference answers. This does not validate
+arbitrary interpretation prose or infer constraints missing from a plan.
+
+For an approved ratio of summed band powers, specify the actual bounds in
+`band_power.bands`, including `upper_closed` separately for each band. Use
+absolute power with `aggregation` set to `mean_channel_power` and
+`total_band` set to `null`. Equal-weight means have the same ratio as sums
+over the same channels. Add explicit numerator/denominator mappings such as
+`"ratios": [{"numerator": "alpha", "denominator": "beta", "result_field": "abr"}]`.
+The runner computes the ratio and the checker recomputes it from the saved
+PSD using those bounds. A half-open task must set `upper_closed` to `false`
+for the affected bands. Ratios of summed powers differ from averages of
+channel-wise ratios, so retain the approved aggregation.
+
+For a continuous procedure outside the complete runner's supported outputs,
+pass the unchanged `raw_input` to `check_outputs` and inspect the actual
+coverage. This catches an added filter even when the reported scalar is
+consistent with the altered PSD. A structure-only pass does not establish
+agreement with the approved processing.
 
 ## Check derived numbers against the saved arrays
 

@@ -143,3 +143,8 @@ Read this section in [the detailed procedure](references/procedure.md).
 - Inputs: `ANALYSIS_PLAN.md`, `epoch-stage/`, `ENVIRONMENT.json`, `channel_mapping.json`, `source-stage/` (optional)
 - Outputs: `connectivity-stage/*.npz`, `connectivity-stage/*-graph_metrics.json`, `connectivity-stage/BACKEND_RESOLUTION.md`, `connectivity-stage/METRIC_SELECTION.md`, `FINDINGS.md`
 - Next: `eeg-stats` for statistical comparison of connectivity between conditions. `eeg-figure` for connectivity matrix plots and circle plots. `eeg-methods-text` for the connectivity paragraph.
+
+
+## Checking submitted results
+
+For a comparison of two PLV intervals, ranked_interval_changes returns signed changes ordered by magnitude and preserves channel order within each pair. See scripts/continuous.py.

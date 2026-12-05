@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "auto-eeg-analysis"
-version = "0.3.4"
+version = "0.3.5"
 description = "Reusable EEG analysis skills and study recipes for large language model agents"
 readme = "packaging/README.md"
 requires-python = ">=3.10"
@@ -29,6 +29,7 @@ Issues = "https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues"
 analysis = [
   "numpy", "scipy", "matplotlib", "pandas", "h5py",
   "mne[hdf5]>=1.7", "mne-bids>=0.14", "mne-icalabel>=0.6",
+  "edfio", "pybv>=0.7.3",
   "onnxruntime>=1.16", "autoreject>=0.4", "pycrostates>=0.5",
   "mne-connectivity>=0.7", "pyprep>=0.4", "mffpy", "eeglabio",
 ]

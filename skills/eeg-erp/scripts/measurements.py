@@ -61,3 +61,51 @@ def fractional_area_latency(signal, times, *, fraction, area_mode, polarity,
             "fraction": float(fraction), "area_mode": area_mode,
             "polarity": polarity, "crossing": crossing,
             "interpolation": interpolation, "integration": "trapezoid"}
+
+
+def count_trials_by_condition(trial_audit, *, conditions=("A", "B")):
+    """Count two planned conditions in their supplied order, preserving the A/B output fields."""
+    if isinstance(conditions, str) or len(conditions) != 2:
+        raise ValueError("Supply the two source condition names in planned A, B order")
+    a, b = conditions
+    if a == b or any(not isinstance(name, str) or not name.strip() for name in (a, b)):
+        raise ValueError("Supply two distinct source condition names")
+    candidates = {a: 0, b: 0}
+    retained = {a: 0, b: 0}
+    used = set()
+    for row in trial_audit:
+        source_row = int(row["event_row"])
+        if source_row in used:
+            raise ValueError("Duplicate source trial in the audit")
+        used.add(source_row)
+        side = row["condition"]
+        if side not in candidates:
+            raise ValueError(f"Unexpected source condition {side!r} for the planned pair {a!r}, {b!r}")
+        candidates[side] += 1
+        retained[side] += int(row["decision"] == "retained")
+    return {"candidate_a": candidates[a], "candidate_b": candidates[b],
+            "retained_a": retained[a], "retained_b": retained[b]}
+
+
+def roster_from_cleaning(subjects, source_counts, cleaning_outcomes, *, conditions, minimum_per_condition):
+    """Carry source-trial eligibility and the observed cleaning outcome of each participant into the group roster."""
+    included, excluded = [], {}
+    subjects, conditions = list(subjects), list(conditions)
+    if len(set(subjects)) != len(subjects) or set(source_counts) != set(subjects) or not conditions:
+        raise ValueError("Supply all planned participants and the source counts of the required conditions")
+    for subject in subjects:
+        counts = [source_counts[subject][condition] for condition in conditions]
+        if min(counts) < minimum_per_condition:
+            excluded[subject] = f"Source trials below {minimum_per_condition} per condition"
+            continue
+        outcome = cleaning_outcomes.get(subject)
+        if not isinstance(outcome, dict) or type(outcome.get("eligible")) is not bool:
+            raise ValueError(f"Finish the required cleaning and record its outcome for {subject}")
+        if outcome["eligible"]:
+            included.append(subject)
+        else:
+            reason = outcome.get("reason")
+            if not isinstance(reason, str) or not reason.strip():
+                raise ValueError(f"Record the observed cleaning failure for {subject}")
+            excluded[subject] = reason
+    return {"included": included, "excluded": excluded}

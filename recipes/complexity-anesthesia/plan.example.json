@@ -1,0 +1,29 @@
+{
+  "recipe": "complexity-anesthesia",
+  "method": "propofol",
+  "case": "my-paired-anesthesia",
+  "people": [
+    {
+      "subject": "sub-001",
+      "states": {
+        "awake": {
+          "raw": "sub-001/awake_eeg.vhdr"
+        },
+        "sedated": {
+          "raw": "sub-001/sedated_eeg.vhdr"
+        }
+      }
+    },
+    {
+      "subject": "sub-002",
+      "states": {
+        "awake": {
+          "raw": "sub-002/awake_eeg.vhdr"
+        },
+        "sedated": {
+          "raw": "sub-002/sedated_eeg.vhdr"
+        }
+      }
+    }
+  ]
+}

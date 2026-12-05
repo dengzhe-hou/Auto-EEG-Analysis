@@ -5,7 +5,7 @@
 Use Python 3.10 or newer in your existing analysis environment.
 
 ```sh
-python -m pip install auto-eeg-analysis==0.3.4
+python -m pip install auto-eeg-analysis
 aea-eeg init ./my-eeg-study --agent codex
 cd my-eeg-study
 ```
@@ -19,7 +19,10 @@ The default package has no scientific runtime dependencies. Reuse an existing
 MNE environment. To create a new Conda environment from the copied specification,
 run `conda env create -f environment.yml` and `conda activate aeais` in the project.
 Alternatively install the existing analysis dependency set with
-`python -m pip install 'auto-eeg-analysis[analysis]==0.3.4'`.
+`python -m pip install 'auto-eeg-analysis[analysis]'`.
+
+For [one-command recipes](RECIPES_CLI.md), install the analysis dependencies and run
+`aea-eeg run-recipe` with your approved plan.
 
 Read `AGENT_GUIDE.md` and approve a study-specific plan before computation.
 The package version is separate from retained validation and plugin versions.

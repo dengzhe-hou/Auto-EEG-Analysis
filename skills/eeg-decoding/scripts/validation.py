@@ -162,3 +162,21 @@ def permutation_scores(estimator, X, y, splits, *, scoring, n_permutations,
     null = np.asarray(null)
     p_values = (1 + np.sum(null >= observed, axis=0)) / (n_permutations + 1)
     return observed, null, p_values
+
+
+def pooled_leave_one_participant_out(features, labels, groups, *, estimator):
+    """Scale within each training fold and score the pool of held-out trial predictions."""
+    from sklearn.base import clone
+    from sklearn.metrics import balanced_accuracy_score
+    from sklearn.model_selection import LeaveOneGroupOut
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    x, y, subject = np.asarray(features), np.asarray(labels), np.asarray(groups)
+    splits, _ = cv_splits(x, y, splitter=LeaveOneGroupOut(), groups=subject)
+    predictions = np.empty_like(y)
+    for train, test in splits:
+        model = make_pipeline(StandardScaler(), clone(estimator))
+        model.fit(x[train], y[train])
+        predictions[test] = model.predict(x[test])
+    return predictions, float(balanced_accuracy_score(y, predictions))

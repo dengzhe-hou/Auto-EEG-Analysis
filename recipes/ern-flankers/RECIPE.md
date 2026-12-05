@@ -19,6 +19,8 @@ license: CC-BY-4.0
 
 # Recipe: ERN + Conflict N2 + Frontal Theta (Flankers)
 
+[Run the installed method](../../docs/RECIPES_CLI.md#methods) with the [example plan](plan.example.json).
+
 The error-related negativity (ERN) is a negative-going ERP component peaking within 100 ms after an erroneous response at frontocentral sites (FCz/Cz). In the Eriksen Flankers task, incompatible trials have flankers pointing in the opposite direction to the target. This recipe tests stimulus-locked N2, response-locked compatibility, and frontal theta contrasts. Its C2 groups responses by stimulus compatibility, not by response correctness. The separate group ERN validation below uses the canonical error-minus-correct contrast.
 
 This recipe tests three effects:

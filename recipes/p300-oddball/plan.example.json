@@ -1,0 +1,6 @@
+{
+  "recipe": "p300-oddball",
+  "method": "erp-core",
+  "analysis_plan": "approved-P3.json",
+  "internal_atol_uv": 1e-09
+}

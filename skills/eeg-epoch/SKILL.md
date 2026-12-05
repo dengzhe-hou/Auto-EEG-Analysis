@@ -119,3 +119,8 @@ Read this section in [the detailed procedure](references/procedure.md).
 - **Outputs**: `epoch-stage/*-epo.fif`, `epoch-stage/*-reject-log.json`, `epoch-stage/EPOCH_PARAMS.json`, `epoch-stage/TRIAL_COUNT_TABLE.csv`, `epoch-stage/EXCLUSION_REPORT.md`
 - **Next**: `eeg-erp` averages epochs into ERPs. `eeg-tfr` computes time-frequency from epochs. `eeg-spectral` runs PSD/Welch on epochs (especially the fixed-length resting-state epochs from Phase B — match Welch `n_per_seg` to the epoch duration; see the resolution = 1/duration rule). `eeg-stats` uses trial counts for power analysis.
 - **Previous / handoff**: preprocessing or ICA according to the approved route. Save epoch-first fitting inputs as `*-preica-epo.fif`, retain ICA-cleaned epochs, and finalize `*-epo.fif` without overwriting the pre-ICA input.
+
+
+## Checking submitted results
+
+Use save_epoch_evidence to save the retained trial by channel by native time array together with the source event rows, samples and original condition names in the same order (for example, standard/deviant). For native, unfiltered EEG, call verify_saved_epoch_waveforms on the saved archive with the original raw recording, trial audit, ROI, acquisition reference, baseline and approved numerical tolerances. It checks every retained waveform against its source event. See scripts/erp.py.

@@ -117,14 +117,45 @@ def array_in_volts(data, *, input_unit):
     return np.asarray(data, dtype=float) * scales[input_unit]
 
 
-def check_edf(path, *, analysis_channels, sfreq=None, n_samples=None):
-    """Reopen an actual EDF; inspect its contents rather than its filename."""
+def _edf_waveform_matches(path, exported, reference, channels):
+    """Compare all samples in volts, allowing one digital step per EDF channel."""
+    import edfio
+    signals = edfio.read_edf(path, lazy_load_data=True).signals
+    units = {"V": 1., "mV": 1e-3, "uV": 1e-6, "nV": 1e-9}
+    limits = []
+    for signal in signals:
+        unit = signal.physical_dimension.strip().replace("µ", "u").replace("μ", "u")
+        if unit not in units:
+            raise ValueError(f"Expected a voltage unit for EDF channel {signal.label}, got {unit!r}")
+        scale = units[unit]
+        low, high = signal.physical_min * scale, signal.physical_max * scale
+        step = (high - low) / (signal.digital_max - signal.digital_min)
+        limits.append(abs(step) + 4 * np.finfo(float).eps * max(abs(low), abs(high)))
+    limits = np.asarray(limits)[:, None]
+    block = max(1, int(30 * exported.info["sfreq"]))
+    for start in range(0, exported.n_times, block):
+        stop = min(start + block, exported.n_times)
+        original = reference.get_data(picks=channels, start=start, stop=stop)
+        saved = exported.get_data(picks=channels, start=start, stop=stop)
+        if not np.all(np.abs(saved - original) <= limits):
+            return False
+    return True
+
+
+def check_edf(path, *, analysis_channels, sfreq=None, n_samples=None, reference=None):
+    """Reopen an EDF and compare its signals when the prepared reference is supplied."""
     with mne.io.read_raw_edf(path, preload=False, verbose=False) as exported:
         checks = {"edf.channels": exported.ch_names == list(analysis_channels)}
         if sfreq is not None:
             checks["edf.sfreq"] = bool(np.isclose(exported.info["sfreq"], sfreq, rtol=0, atol=1e-9))
         if n_samples is not None:
             checks["edf.n_samples"] = exported.n_times == n_samples
+        if reference is not None:
+            aligned = (all(checks.values()) and exported.n_times == reference.n_times
+                       and np.isclose(exported.info["sfreq"], reference.info["sfreq"], rtol=0, atol=1e-9)
+                       and all(name in reference.ch_names for name in analysis_channels))
+            checks["edf.waveform"] = bool(aligned and _edf_waveform_matches(
+                path, exported, reference, list(analysis_channels)))
     return checks
 
 
@@ -132,7 +163,7 @@ def export_checked_edf(raw, path, *, analysis_channels, sfreq, n_samples, overwr
     """Export the requested subset and verify its declared output dimensions.
 
     sfreq and n_samples are approved output requirements, not values inferred
-    from the file just written. Signal quantization is not checked here.
+    from the file just written. Compare all exported samples at the file's quantization precision.
     """
     selected = raw.copy().pick(list(analysis_channels))
     selected.reorder_channels(list(analysis_channels))
@@ -141,7 +172,8 @@ def export_checked_edf(raw, path, *, analysis_channels, sfreq, n_samples, overwr
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     selected.export(path, fmt="edf", overwrite=overwrite, verbose=False)
-    checks = check_edf(path, analysis_channels=analysis_channels, sfreq=sfreq, n_samples=n_samples)
+    checks = check_edf(path, analysis_channels=analysis_channels, sfreq=sfreq,
+                       n_samples=n_samples, reference=selected)
     if not all(checks.values()):
         raise ValueError(f"Exported EDF differs from the approved output: {checks}")
     return checks

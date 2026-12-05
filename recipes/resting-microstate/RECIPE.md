@@ -22,6 +22,8 @@ distilled_from:
 
 # Recipe: Resting-State EEG Microstates (A–D)
 
+[Run the installed method](../../docs/RECIPES_CLI.md#methods) with the [example plan](plan.example.json).
+
 > Resting-state scalp EEG is not random: the topography of the instantaneous electric field stays quasi-stable for ~60–120 ms ("microstates"), then jumps to a new configuration. Four canonical maps (A, B, C, D) explain ~70% of the global variance across healthy adults. This recipe clusters the GFP-peak topographies into these maps, back-fits them to the continuous recording, and reports the four clinically used temporal parameters per map. It is the standard resting-state biomarker pipeline used in schizophrenia, dementia, and developmental studies.
 
 This recipe produces **descriptive per-subject (and group) microstate parameters** — it is not a condition-contrast recipe. If you have two groups (e.g., patients vs controls) or two states (eyes-closed vs eyes-open), the parameter tables feed `eeg-stats` for a between-condition comparison.
@@ -180,3 +182,8 @@ were obtained by a second-level clustering of per-subject maps.
 
 ## Changelog
 - **v0.1.0** (2026-06-18) — initial release; distilled from the 茗创科技 microstate course modules. Not yet server-validated.
+
+
+## Checking submitted results
+
+Match the estimated maps to the supplied calibration template. Carry that order through map labels, state sequences and both transition-matrix axes. Save a processing status for each participant and state using the individual analysis result.

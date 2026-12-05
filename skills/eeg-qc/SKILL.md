@@ -118,3 +118,8 @@ Read this section in [the detailed procedure](references/procedure.md).
 - **Runs before analysis**: `eeg-qc` consumes the cleaning stages and gates the data *before* `eeg-erp`/`eeg-tfr`/`eeg-spectral`/`eeg-stats` invest compute on it.
 - **Upstream stages it measures**: `eeg-preprocess` (channel interpolation, line noise, reference), `eeg-ica` (variance/components removed, residual EMG), `eeg-epoch` (`drop_log`, rejection rates, AutoReject). A `fail` routes back to the offending one.
 - **Related**: `eeg-spectral` (shares the PSD/line-noise/EMG-ratio and SNR conventions; QC must not interpret above the LP cutoff), `eeg-complexity` (Hurst/DFA and the `H ≈ (β−1)/2` link to the 1/f slope), `eeg-report` (the *results* HTML report — `eeg-qc` is the complementary *quality* report, same `mne.Report` builder), `eeg-audit` (consumes `QC_GATES.json` and `GROUP_QC.csv` to verify quality gates and exclusions were reported per COBIDAS).
+
+
+## Checking submitted results
+
+For planned amplitude QC on a native recording window, amplitude_segments takes the channel roles, window, jump and duration thresholds from the approved plan. See scripts/spectral.py.

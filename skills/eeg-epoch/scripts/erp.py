@@ -5,6 +5,8 @@ selected here. Dataset-specific event coding is loaded separately when needed.
 """
 from pathlib import Path
 import json
+import os
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
@@ -70,5 +72,70 @@ def save_erp_outputs(workspace, *, result, evidence):
     if any(path.exists() for path in paths):
         raise FileExistsError("ERP outputs already exist; choose a new run directory")
     serialized = json.dumps(result, indent=2, allow_nan=False) + '\n'
-    np.savez(paths[1], **evidence)
-    paths[0].write_text(serialized, encoding='utf-8')
+    with TemporaryDirectory(prefix=".erp-output-", dir=workspace) as staging:
+        staged_result, staged_evidence = [Path(staging) / path.name for path in paths]
+        np.savez(staged_evidence, **evidence)
+        staged_result.write_text(serialized, encoding='utf-8')
+        os.link(staged_evidence, paths[1])
+        os.link(staged_result, paths[0])
+
+
+def save_epoch_evidence(path, *, retained_signal_uV, times_s, channels, trial_audit):
+    """Write native epochs in trial/channel/time order, aligned row-for-row with the retention audit."""
+    kept = [row for row in trial_audit if row["decision"] == "retained"]
+    signal = np.asarray(retained_signal_uV)
+    grid = np.asarray(times_s)
+    names = list(channels)
+    if grid.ndim != 1 or signal.shape != (len(kept), len(names), len(grid)):
+        raise ValueError("Epoch evidence must contain one trial × channel × time matrix with retained trials only")
+    row_ids = [int(row["event_row"]) for row in kept]
+    if len(set(row_ids)) != len(kept):
+        raise ValueError("Keep a unique source event row for each retained epoch")
+    if any(not isinstance(row["condition"], str) or not row["condition"].strip() for row in kept):
+        raise ValueError("Keep the source condition name for each retained epoch")
+    np.savez_compressed(path, times_s=grid, signal_uV=signal, channels=np.asarray(names, dtype=str),
+                        event_row=np.asarray(row_ids, dtype=int),
+                        sample=np.asarray([int(row["sample"]) for row in kept], dtype=int),
+                        condition=np.asarray([row["condition"] for row in kept], dtype=str))
+
+
+def verify_saved_epoch_waveforms(path, raw, *, trial_audit, channels, epoch_s, baseline_s, atol_uv, rtol, time_atol_s=0.0, time_rtol=0.0):
+    """Verify every submitted native epoch against its source recording, in the approved ROI and units.
+
+    This entry applies to unfiltered EEG in the original reference. Pass the thresholds
+    from the approved comparison. It reads an existing archive and returns the number of verified trials.
+    """
+    grid = epoch_sample_times(epoch_s=epoch_s, sfreq=raw.info["sfreq"])
+    offset = int(round(epoch_s[0] * raw.info["sfreq"]))
+    baseline = None if baseline_s is None else (grid >= baseline_s[0]) & (grid <= baseline_s[1])
+    if baseline is not None and not baseline.any():
+        raise ValueError("The approved baseline contains no native samples")
+    kept = [row for row in trial_audit if row["decision"] == "retained"]
+    rows = [int(row["event_row"]) for row in kept]
+    if len(rows) != len(set(rows)):
+        raise ValueError("Repeated source event row among retained epochs")
+    with np.load(path, allow_pickle=False) as saved:
+        if (saved["channels"].tolist() != list(channels) or saved["times_s"].shape != grid.shape
+                or not np.allclose(saved["times_s"], grid, atol=time_atol_s, rtol=time_rtol)):
+            raise ValueError("Saved channels or native sample times differ from the plan")
+        expected_keys = {"event_row": rows, "sample": [int(row["sample"]) for row in kept],
+                         "condition": [row["condition"] for row in kept]}
+        for key, expected in expected_keys.items():
+            if saved[key].tolist() != expected:
+                raise ValueError(f"Saved {key} differs from the retained trial audit")
+        values = saved["signal_uV"]
+        if values.shape != (len(kept), len(channels), len(grid)):
+            raise ValueError("Saved waveform shape differs from the retained trial, channel or sample count")
+        for idx, row in enumerate(kept):
+            start = int(row["sample"]) + offset
+            if start < 0 or start + len(grid) > raw.n_times:
+                raise ValueError(f"Source event row {rows[idx]} falls outside the native epoch bounds")
+            native = raw.get_data(picks=list(channels), start=start, stop=start + len(grid)) * 1e6
+            if baseline is not None:
+                native -= native[:, baseline].mean(axis=1, keepdims=True)
+            matches = np.isclose(values[idx], native, atol=atol_uv, rtol=rtol)
+            if not matches.all():
+                channel_idx, sample_idx = np.argwhere(~matches)[0]
+                raise ValueError(f"Waveform differs from source event row {rows[idx]}, channel "
+                                 f"{channels[channel_idx]}, native sample {start + sample_idx}")
+    return len(kept)

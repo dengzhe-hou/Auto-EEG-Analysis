@@ -19,6 +19,8 @@ license: CC-BY-4.0
 
 # Recipe: N400 semantic priming (unrelated − related)
 
+[Run the installed method](../../docs/RECIPES_CLI.md#methods) with the [example plan](plan.example.json).
+
 > The N400 is a centro-parietal negativity peaking ~300–500 ms that is **larger (more negative)
 > for words that are semantically UNRELATED** to their context than for related/expected words
 > (Kutas & Hillyard 1980). It indexes the ease of semantic access/integration and is a workhorse

@@ -19,6 +19,8 @@ license: CC-BY-4.0
 
 # Recipe: Auditory Mismatch Negativity (MMN)
 
+[Run the installed method](../../docs/RECIPES_CLI.md#methods) with the [example plan](plan.example.json).
+
 > The MMN is a pre-attentive, frontocentral negativity peaking ~100–250 ms after a rare
 > "deviant" sound embedded in a stream of repeated "standards" — it indexes the brain's
 > automatic detection of a change against a sensory-memory regularity (Näätänen 2007). It is

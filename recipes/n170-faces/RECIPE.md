@@ -19,6 +19,8 @@ license: CC-BY-4.0
 
 # Recipe: N170 Face Selectivity
 
+[Run the installed method](../../docs/RECIPES_CLI.md#methods) with the [example plan](plan.example.json).
+
 > The N170 is a negative ERP component peaking ~130–200 ms at lateral occipito-temporal
 > electrodes that is **larger (more negative) for faces than for non-face images**
 > (objects, cars, or scrambled faces). It is the canonical electrophysiological index of
@@ -137,3 +139,8 @@ occipito-temporal channels, 130–200 ms.
 
 ## Changelog
 - **v0.1.0** (2026-06-20) — initial release; validated end-to-end on OpenNeuro ds000117 (group).
+
+
+## Checking submitted results
+
+Build the eligibility table from the actual trial counts and the outcome of the required cleaning for every source participant. Use roster_from_cleaning in eeg-erp/scripts/measurements.py to identify missing cleaning decisions before group analysis. Retain each exclusion reason and use the eligible IDs consistently for participant outputs and the group tests. Record a pre-epoch ICA stop with the participant ID and observed reason. A one-component stop at the fixed variance setting has no post-cleaning trial or waveform result. Check that the group result lists the included participants.

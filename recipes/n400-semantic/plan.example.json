@@ -1,0 +1,6 @@
+{
+  "recipe": "n400-semantic",
+  "method": "erp-core",
+  "analysis_plan": "approved-N400.json",
+  "internal_atol_uv": 1e-09
+}
