@@ -215,11 +215,11 @@ def test_resume_after_interrupted_journal_or_final_write(tmp_path, plan, monkeyp
     participant = workspace / 'participant-state/sub-001.npz'
     write_text = Path.write_text
 
-    def interrupt(path, content, *args, **kwargs):
+    def interrupt(path, content, encoding="utf-8", errors=None, newline=None):
         if path.name == filename and participant.is_file() and path.is_relative_to(workspace):
-            write_text(path, content[:7], *args, **kwargs, encoding="utf-8")
+            write_text(path, content[:7], encoding=encoding, errors=errors, newline=newline)
             raise KeyboardInterrupt('interrupted before publishing the file')
-        return write_text(path, content, *args, **kwargs, encoding="utf-8")
+        return write_text(path, content, encoding=encoding, errors=errors, newline=newline)
 
     with monkeypatch.context() as stopped:
         stopped.setattr(Path, 'write_text', interrupt)
