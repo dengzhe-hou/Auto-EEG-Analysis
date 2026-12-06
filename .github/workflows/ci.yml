@@ -36,6 +36,13 @@ jobs:
           path: ~/mne_data
           key: mne-sample-data-v1
 
+      - name: Install Arial for figure tests
+        run: |
+          sudo apt-get update -qq
+          printf '%s\n' 'ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true' \
+            | sudo debconf-set-selections
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ttf-mscorefonts-installer
+
       - name: Set up aeais environment
         uses: mamba-org/setup-micromamba@v2
         with:
@@ -44,7 +51,9 @@ jobs:
           cache-downloads: true
 
       - name: Environment capability probe
-        run: micromamba run -n aeais bash tools/env/check_env.sh
+        run: |
+          micromamba run -n aeais bash tools/env/check_env.sh
+          micromamba run -n aeais python -c "import sys; sys.path.insert(0, 'tools/examples'); from plot_style import figure_style; print(figure_style()['font.sans-serif'][0])"
 
       - name: Numerical regression tests
         # tools/tests: deterministic sample-data baseline (runs every CI).
