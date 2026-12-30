@@ -116,3 +116,112 @@ def paired_metrics(source):
         ax.plot((0, 1), pairs.mean(axis=0), marker="o", markersize=3, color=CONDITION_A, linewidth=1.1)
         ax.set(xticks=(0, 1), xticklabels=("Awake", "Sedated"), ylabel=labels[metric], xlim=(-.25, 1.25))
     return figure
+
+
+def sleep_stage_summary(evidence):
+    """Draw stage PSDs, representative hypnogram, LOSO confusion matrix, and C1-C4 paired contrasts."""
+    import matplotlib.pyplot as plt
+
+    stage_colors = {
+        "W": "#D55E00",
+        "N1": "#E69F00",
+        "N2": "#0072B2",
+        "N3": "#009E73",
+        "REM": "#CC79A7",
+    }
+    hyp_order = {"W": 4, "REM": 3, "N1": 2, "N2": 1, "N3": 0}
+
+    with np.load(evidence, allow_pickle=False) as saved:
+        stages = [str(s) for s in saved["stages"].tolist()]
+        freqs = saved["freqs_hz"]
+        psd_stack = saved["stage_psd_primary_v2_per_hz"]
+        rep_subject = str(saved["rep_subject"])
+        rep_times_h = (saved["rep_times_s"] - saved["rep_times_s"][0]) / 3600.0
+        rep_stages = saved["rep_stages"]
+        cm = saved["loso_confusion"]
+        macro_f1 = float(saved["loso_macro_f1"])
+        kappa = float(saved["loso_kappa"])
+        contrasts = [
+            ("C1_delta_N3_minus_REM", "REM", "N3", "Rel. delta (0.5–4 Hz)"),
+            ("C2_sigma_N2_minus_REM", "REM", "N2", "Rel. sigma (11–16 Hz)"),
+            ("C3_aperiodic_N3_minus_W", "W", "N3", "1/f exponent (30–45 Hz)"),
+            ("C4_spindle_density_N2_minus_REM", "REM", "N2", "Spindles / min"),
+        ]
+        pairs_by_id = {cid: (saved[f"{cid}__b"], saved[f"{cid}__a"]) for cid, *_ in contrasts}
+
+    figure = plt.figure(figsize=(7.2, 4.5), layout="constrained")
+    grid = figure.add_gridspec(2, 12)
+
+    # (a) Grand-mean Welch PSD by sleep stage.
+    ax_psd = figure.add_subplot(grid[0, 0:5])
+    fmask = (freqs >= 0.5) & (freqs <= 45.0)
+    for idx, stage in enumerate(stages):
+        valid = psd_stack[:, idx, :]
+        valid = valid[np.all(np.isfinite(valid), axis=1)]
+        if len(valid) == 0:
+            continue
+        ax_psd.semilogy(
+            freqs[fmask], valid.mean(axis=0)[fmask],
+            color=stage_colors[stage], linewidth=1.1, label=stage,
+        )
+    ax_psd.axvspan(0.5, 4.0, color="#e8f5e9", alpha=0.7, zorder=-1)
+    ax_psd.axvspan(11.0, 16.0, color="#e3f2fd", alpha=0.7, zorder=-1)
+    ax_psd.axvspan(30.0, 45.0, color=WINDOW, alpha=0.6, zorder=-1)
+    ax_psd.set(
+        xlabel="Frequency (Hz)",
+        ylabel="PSD (V²/Hz)",
+        title=f"a  Stage PSD (N={psd_stack.shape[0]})",
+        xlim=(0.5, 45.0),
+    )
+    ax_psd.legend(frameon=False, fontsize=6, ncol=2, loc="upper right")
+
+    # (b) Representative overnight hypnogram.
+    ax_hyp = figure.add_subplot(grid[0, 5:9])
+    y_hyp = np.asarray([hyp_order[stages[int(s)]] for s in rep_stages], dtype=float)
+    ax_hyp.step(rep_times_h, y_hyp, where="post", color=CONDITION_A, linewidth=0.9)
+    rem_mask = np.asarray([stages[int(s)] == "REM" for s in rep_stages], dtype=bool)
+    if np.any(rem_mask):
+        ax_hyp.scatter(rep_times_h[rem_mask], y_hyp[rem_mask], s=4, color=stage_colors["REM"], zorder=3)
+    ax_hyp.set(
+        xlabel="Elapsed time (h)",
+        yticks=(0, 1, 2, 3, 4),
+        yticklabels=("N3", "N2", "N1", "REM", "W"),
+        ylim=(-0.4, 4.4),
+        title=f"b  Hypnogram ({rep_subject})",
+    )
+
+    # (c) LOSO 5-stage row-normalized confusion matrix (or stage counts for N=1).
+    ax_cm = figure.add_subplot(grid[0, 9:12])
+    row_sums = cm.sum(axis=1, keepdims=True)
+    if int(cm.sum()) > 0:
+        norm_cm = np.divide(cm, np.maximum(row_sums, 1), dtype=float) * 100.0
+        ax_cm.imshow(norm_cm, cmap="Blues", vmin=0.0, vmax=100.0, aspect="auto")
+        for r in range(len(stages)):
+            for c in range(len(stages)):
+                val = norm_cm[r, c]
+                color = "white" if val >= 55.0 else "#222222"
+                ax_cm.text(c, r, f"{val:.0f}", ha="center", va="center", fontsize=5.5, color=color)
+        ax_cm.set(
+            xticks=range(len(stages)), xticklabels=stages,
+            yticks=range(len(stages)), yticklabels=stages,
+            xlabel="Predicted", ylabel="Scored",
+            title=f"c  LOSO (F1={macro_f1:.2f}, κ={kappa:.2f})",
+        )
+    else:
+        counts = [int(np.sum(rep_stages == i)) for i in range(len(stages))]
+        ax_cm.bar(stages, counts, color=[stage_colors[s] for s in stages])
+        ax_cm.set(xlabel="Stage", ylabel="Epochs", title="c  Stage epoch counts")
+
+    # (d-g) Paired within-subject contrasts C1-C4 in physical units.
+    panel_tags = ("d  C1 Delta", "e  C2 Sigma", "f  C3 1/f slope", "g  C4 Spindles")
+    for idx, ((cid, label_b, label_a, ylabel), tag) in enumerate(zip(contrasts, panel_tags, strict=True)):
+        ax = figure.add_subplot(grid[1, 3 * idx:3 * (idx + 1)])
+        vals_b, vals_a = pairs_by_id[cid]
+        if len(vals_a) > 0:
+            pairs = np.column_stack([vals_b, vals_a])
+            for row in pairs:
+                ax.plot((0, 1), row, marker="o", markersize=2.0, color="#9cb7c9", linewidth=0.7)
+            ax.plot((0, 1), pairs.mean(axis=0), marker="o", markersize=3.2, color=CONDITION_A, linewidth=1.3)
+        ax.set(xticks=(0, 1), xticklabels=(label_b, label_a), ylabel=ylabel, xlim=(-0.25, 1.25), title=tag)
+
+    return figure

@@ -10,7 +10,7 @@
 
 </div>
 
-AEAはコーディングエージェント向けの **22の解析スキルと10のレシピ** を提供します。研究者が科学的な計画を承認し、エージェントが手順を読んで利用者の環境でコードを実行します。スクリプト、結果、図、レビュー記録を保存します。
+AEAはコーディングエージェント向けの **22の解析スキルと11のレシピ** を提供します。研究者が科学的な計画を承認し、エージェントが手順を読んで利用者の環境でコードを実行します。スクリプト、結果、図、レビュー記録を保存します。
 
 [クイックスタート](#quickstart) · [ライブラリを見る](#library) · [検証範囲](#validation) · [貢献する](#contributing)
 
@@ -57,7 +57,7 @@ EEGLABの拡張マネージャーでAEA 0.1.3を導入するか、MATLABツー�
 <a id="library"></a>
 ## ライブラリを見る
 
-### 10 レシピ
+### 11 レシピ
 
 | レシピ | 解析 | Status |
 | --- | --- | --- |
@@ -71,6 +71,7 @@ EEGLABの拡張マネージャーでAEA 0.1.3を導入するか、MATLABツー�
 | [resting-microstate](recipes/resting-microstate/RECIPE.md) | 安静時のマイクロステートマップと動態 | 検証済み |
 | [resting-spectral-connectivity](recipes/resting-spectral-connectivity/RECIPE.md) | パワースペクトル、非周期成分のフィット、結合性 | 検証済み |
 | [complexity-anesthesia](recipes/complexity-anesthesia/RECIPE.md) | 連続信号の複雑性とエントロピー | 検証済み 覚醒状態を確認済み。ここでは麻酔状態は未検証 |
+| [sleep-stage-spectral](recipes/sleep-stage-spectral/RECIPE.md) | 睡眠段階スペクトル、1/f勾配、紡錘波、LOSO判定 | 検証済み PhysioNet Sleep-EDF 第1夜（N=10） |
 
 レシピの状態と検証は、各ソースに記録された設定に適用されます。 [レシピ一覧](recipes/README.md)
 

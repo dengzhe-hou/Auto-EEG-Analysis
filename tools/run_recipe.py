@@ -25,6 +25,7 @@ METHODS = {
     "p300-oddball": ("erp-core",),
     "resting-microstate": ("resting-microstate",),
     "resting-spectral-connectivity": ("resting-spectral",),
+    "sleep-stage-spectral": ("sleep-edf",),
 }
 
 
@@ -259,6 +260,14 @@ def resting(plan, root, work):
     return work / "result.json", evidence, partial(microstate_maps if microstate else spectra, evidence)
 
 
+def sleep_edf(plan, root, work):
+    from recipe_methods.figures import sleep_stage_summary
+    from recipe_methods.sleep.pipeline import run_group
+
+    result, evidence = run_group(plan, root, work)
+    return result, evidence, partial(sleep_stage_summary, evidence)
+
+
 def run_recipe(recipe, filename, data_root, work):
     import matplotlib
     matplotlib.use("Agg")
@@ -273,7 +282,7 @@ def run_recipe(recipe, filename, data_root, work):
     write_json(work / "approved-plan.json", plan)
     handlers = {"erp-core": erp_core, "erp-core-mmn": erp_core_mmn, "pursue-mmn": pursue_mmn,
                 "fast": fast, "spatial-attention": spatial_attention, "propofol": propofol,
-                "resting-microstate": resting, "resting-spectral": resting}
+                "resting-microstate": resting, "resting-spectral": resting, "sleep-edf": sleep_edf}
     result, evidence, draw = handlers[plan["method"]](plan, data_root, work)
     summary = read_json(result)
     if not evidence.is_file() or evidence.stat().st_size == 0:

@@ -10,7 +10,7 @@
 
 </div>
 
-AEA 提供面向编程助手的 **22 个分析技能和 10 个工作流配方**。研究者批准科学方案，助手读取流程并在本机环境执行代码，保留脚本、结果、图与审阅记录。
+AEA 提供面向编程助手的 **22 个分析技能和 11 个工作流配方**。研究者批准科学方案，助手读取流程并在本机环境执行代码，保留脚本、结果、图与审阅记录。
 
 [快速开始](#quickstart) · [浏览资源库](#library) · [验证范围](#validation) · [参与贡献](#contributing)
 
@@ -57,7 +57,7 @@ Claude Code → `--agent claude`, `claude`, `/eeg-recipe n400-semantic --data .`
 <a id="library"></a>
 ## 浏览资源库
 
-### 10 配方
+### 11 配方
 
 | 配方 | 分析 | Status |
 | --- | --- | --- |
@@ -71,6 +71,7 @@ Claude Code → `--agent claude`, `claude`, `/eeg-recipe n400-semantic --data .`
 | [resting-microstate](recipes/resting-microstate/RECIPE.md) | 静息态微状态图与动态 | 已验证 |
 | [resting-spectral-connectivity](recipes/resting-spectral-connectivity/RECIPE.md) | 功率谱、非周期成分拟合、连接性 | 已验证 |
 | [complexity-anesthesia](recipes/complexity-anesthesia/RECIPE.md) | 连续信号的复杂度与熵 | 已验证 已检查清醒状态；此处尚未测试麻醉状态 |
+| [sleep-stage-spectral](recipes/sleep-stage-spectral/RECIPE.md) | 睡眠分期谱、1/f 斜率、纺锤波与 LOSO 分期 | 已验证 PhysioNet Sleep-EDF 首夜（N=10） |
 
 配方状态与验证适用于各源码文件记录的具体配置。 [配方完整目录](recipes/README.md)
 

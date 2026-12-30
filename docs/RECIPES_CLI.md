@@ -32,6 +32,7 @@ frequencies require approval for your study.
 | [P300 oddball](../recipes/p300-oddball/RECIPE.md) | `erp-core` | ERP CORE visual target versus standard. Pass the approved ERP CORE P3 analysis plan. |
 | [Resting microstates](../recipes/resting-microstate/RECIPE.md) | `resting-microstate` | MPI LEMON eye-closure blocks and an independent `calibration_template` or `calibration_recording`. Computes backfit labels, temporal parameters, and transitions. |
 | [Resting spectra and connectivity](../recipes/resting-spectral-connectivity/RECIPE.md) | `resting-spectral` | MPI LEMON BrainVision blocks or Mumtaz pairs of native EDFs. Computes Welch spectra, aperiodic exponents, debiased wPLI and the approved group inference. |
+| [Sleep macro- and micro-architecture](../recipes/sleep-stage-spectral/RECIPE.md) | `sleep-edf` | Overnight polysomnography EDF/BDF/FIF recordings with R&K or AASM hypnogram annotations (`.edf` or `.tsv`). Computes AASM macro-architecture, Hann-windowed Welch stage spectra, 30–45 Hz aperiodic exponents, NREM sleep-spindle detection, BH-FDR paired contrasts and leak-free LOSO 5-stage classification. |
 
 The installed methods execute the workflows in this table. Other formats
 and contrasts can use the matching procedures through `eeg-recipe`. The
@@ -86,6 +87,13 @@ approved participant set in a real group analysis.
   the approved calibration file or recording comes from outside the analysis
   participants. A raw calibration recording has the same MPI LEMON fields as
   one person and uses the plan's explicit GFP and clustering settings.
+- `sleep-edf` takes `people` (each specifying `subject`, `psg`, and optional
+  `hypnogram`) and `analysis_plan` with `channels`, `primary_channel`, optional
+  `posterior_channel`, preprocessing filter cutoffs, 30 s epoching and outer
+  wake trimming (`trim_wake_min`), Hann-windowed Welch spectral and 30–45 Hz
+  aperiodic settings, spindle-detection thresholds, and LOSO LDA shrinkage
+  parameters. It runs on core dependencies only (`mne`, `numpy`, `scipy`,
+  `matplotlib`).
 
 SpecParam is also required by the full resting spectral method. Read
 [installation](PACKAGES.md) for scientific dependencies and [figure fonts](EXAMPLES.md#prepare-the-figure-fonts) for export. Real raw data and
