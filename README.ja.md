@@ -6,7 +6,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語**
 
-[Website](https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.ja.html) · [ドキュメント](docs/GETTING_STARTED.md) · [PyPI package](https://pypi.org/project/auto-eeg-analysis/0.3.4/) · [EEGLAB 0.1.3](docs/EEGLAB.md) · [Zenodo](https://doi.org/10.5281/zenodo.24012489)
+[Website](https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.ja.html) · [ドキュメント](docs/GETTING_STARTED.md) · [PyPI package](https://pypi.org/project/auto-eeg-analysis/0.3.4/) · [EEGLAB 0.1.3](docs/EEGLAB.md) · [Zenodo](https://doi.org/10.5281/zenodo.25829722)
 
 </div>
 
@@ -90,7 +90,7 @@ EEGLABの拡張マネージャーでAEA 0.1.3を導入するか、MATLABツー�
 
 主なバックエンドはMNE-Pythonです。EEGLABとFieldTripは独立した比較と一部の代替経路を提供します。認証は検証範囲に記録された出力と設定に適用されます。
 
-[検証範囲](docs/CERTIFICATION_LEVELS.md) · [Benchmark](https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/995f53d42cc74205b164e8711d4b289b8c2ad3a1/docs/BENCHMARK.md) · [研究資料アーカイブ](https://doi.org/10.5281/zenodo.24012489) · [再実行の手順](docs/REPLAY.md)
+[検証範囲](docs/CERTIFICATION_LEVELS.md) · [Benchmark](https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/995f53d42cc74205b164e8711d4b289b8c2ad3a1/docs/BENCHMARK.md) · [研究資料アーカイブ](https://doi.org/10.5281/zenodo.25829722) · [再実行の手順](docs/REPLAY.md)
 
 <a id="contributing"></a>
 ## 貢献する
@@ -101,7 +101,7 @@ EEGLABの拡張マネージャーでAEA 0.1.3を導入するか、MATLABツー�
 
 ## 利用したバージョンを引用
 
-AEAのソフトウェア版またはコミットと、元の手法・データセットを引用してください。Zenodoは2026年11月6日に固定したリソースと検証記録のアーカイブです。
+AEAのソフトウェア版またはコミットと、元の手法・データセットを引用してください。論文「Reusable skills for EEG analysis with AI agents」に対応する新しいZenodo記録（版1.0.0）には、保存済みのセッション別結果、一部の集計統計量、再集計スクリプトが含まれます。EEG信号、評価に用いたソフトウェアのスナップショット、元の計画、生成プログラム、初回の提出物は含まれません。完全なアーカイブはまだ公開されていません。旧記録（10.5281/zenodo.24012489）のダウンロードは制限されています。
 
 [ソフトウェアの引用情報](CITATION.cff) · [パッケージとバージョン](docs/PACKAGES.md#public-versions-and-archives)
 

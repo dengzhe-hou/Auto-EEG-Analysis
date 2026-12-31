@@ -31,12 +31,12 @@ keywords:
 license: MIT
 references:
   - type: data
-    title: "Reusable skills for electroencephalography analysis with large language model agents (resources and validation records)"
+    title: 'Session outcomes and recount scripts for "Reusable skills for EEG analysis with AI agents"'
     authors:
       - family-names: Hou
         given-names: Dengzhe
         affiliation: Tohoku University
-    doi: "10.5281/zenodo.24012489"
-    url: "https://zenodo.org/records/24012489"
-    version: "2026-11-06"
-    date-released: 2026-11-07
+    doi: "10.5281/zenodo.25829722"
+    url: "https://zenodo.org/records/25829722"
+    version: "1.0.0"
+    date-released: 2026-12-31
