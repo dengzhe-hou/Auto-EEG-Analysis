@@ -8,3 +8,6 @@ numerical values are retained from the
 The tests check the measured ERP agreement, backend metadata, observed t-maps,
 cluster partitions and both threshold modes. Certification coverage is described
 in [the coverage record](../../../../docs/CERTIFICATION_LEVELS.md).
+
+The data are derived from ERP CORE and shared under CC BY-SA 4.0. See
+[data attribution and licenses](../../../../docs/DATA_LICENSES.md).

@@ -107,4 +107,4 @@ MNE-Python 是主要后端。EEGLAB 和 FieldTrip 提供独立比较与部分替
 
 详细使用教程维护英文版本，欢迎提交其他语言的社区教程。
 
-[MIT](LICENSE) · Recipe metadata CC BY 4.0 · Built on [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)
+[MIT](LICENSE) · Recipe metadata CC BY 4.0 · [ERP CORE-derived data CC BY-SA 4.0](docs/DATA_LICENSES.md) · Built on [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)

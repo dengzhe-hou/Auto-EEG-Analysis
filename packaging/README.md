@@ -54,7 +54,8 @@ contributions and support.
 ## License and citation
 
 Code and skills use the repository's MIT license. Study recipes use CC BY 4.0
-as stated in `recipes/README.md`. Preserve the recipe citations and original
+as stated in `recipes/README.md`. Result files derived from ERP CORE use
+CC BY-SA 4.0 as listed in `docs/DATA_LICENSES.md`. Preserve the recipe citations and original
 license notices. `CITATION.cff` retains the source repository's citation metadata.
 
 [Project](https://github.com/dengzhe-hou/Auto-EEG-Analysis) ·

@@ -107,4 +107,4 @@ Cite AEA with the software version or commit, and cite the original methods and 
 
 Detailed usage guides are maintained in English. Community tutorials in other languages are welcome.
 
-[MIT](LICENSE) · Recipe metadata CC BY 4.0 · Built on [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)
+[MIT](LICENSE) · Recipe metadata CC BY 4.0 · [ERP CORE-derived data CC BY-SA 4.0](docs/DATA_LICENSES.md) · Built on [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)

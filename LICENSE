@@ -26,3 +26,7 @@ Note on recipes: each recipe under recipes/<name>/RECIPE.md may carry its own
 license declaration in the YAML frontmatter (typically CC-BY-4.0 to encourage
 reuse). The MIT license above governs the AEA code, skills, templates, and
 tools; recipes follow their own declared licenses.
+
+Note on data: result files and figures derived from ERP CORE are shared under
+CC BY-SA 4.0 with attribution to the ERP CORE authors, not under the MIT
+license. docs/DATA_LICENSES.md lists the files, sources and changes.
