@@ -84,15 +84,15 @@ For new recipes, start from the [recipe template](_template/RECIPE.md). A contri
 
 ## Contributing a recipe
 
-See [`CONTRIBUTING.md`](../CONTRIBUTING.md). Short version:
+See [`CONTRIBUTING.md`](../CONTRIBUTING.md) for the full three-stage workflow (**Propose, Build, Review**) and AI tool rules. Short version:
 
-1. Fork the repo.
-2. Copy `recipes/_template/` to `recipes/<your-paradigm-name>/`.
-3. Fill in `RECIPE.md`. Cite the paper.
-4. Validate against ≥1 publicly available dataset.
-5. Open a PR with the dataset, parameters, execution command, numerical results, and test outcome. Reviewers check the cited method, the completed run, and the declared numerical expectations.
+1. Optionally open a short proposal issue describing the paradigm, public dataset and licence, and planned contrasts before writing code (required for any future `v1.0` manuscript call).
+2. Fork the repo, copy `recipes/_template/` to `recipes/<your-paradigm-name>/`, and set status to `experimental`.
+3. Fill in `RECIPE.md` and `citation.bib` with verified references and dataset licence details.
+4. Validate against at least one publicly available dataset without committing raw participant data, and add regression tests under `tests/`.
+5. Open a PR with **Allow edits by maintainers** enabled, attaching the proposal link, parameters, execution command, numerical results, test outcomes, and AI tool disclosure. Maintainers upgrade a recipe to `validated` only after independent reproduction and review.
 
-Significant contributors, including contributors of major recipes, are invited as co-authors on the AEA paper; see the [contribution guide](../CONTRIBUTING.md#recognition).
+Merged recipes ship on the `v0.4.x` community track and are credited in the recipe `contributors` field, the Git history, the release notes, and `CITATION.cff` at release. The `v0.3.x` track is frozen for the current *Scientific Data* manuscript, and academic paper authorship is handled separately and is not conferred automatically by merging a PR; see [Authorship, credit, and recognition](../CONTRIBUTING.md#authorship-credit-and-recognition).
 
 ## Recipes and project analysis plans
 
