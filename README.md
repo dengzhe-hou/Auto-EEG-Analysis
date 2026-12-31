@@ -6,7 +6,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-[Website](https://dengzhe-hou.github.io/Auto-EEG-Analysis/) · [Documentation](docs/GETTING_STARTED.md) · [PyPI package](https://pypi.org/project/auto-eeg-analysis/0.3.4/) · [EEGLAB 0.1.3](docs/EEGLAB.md) · [Zenodo](https://doi.org/10.5281/zenodo.24012489)
+[Website](https://dengzhe-hou.github.io/Auto-EEG-Analysis/) · [Documentation](docs/GETTING_STARTED.md) · [PyPI package](https://pypi.org/project/auto-eeg-analysis/0.3.4/) · [EEGLAB 0.1.3](docs/EEGLAB.md) · [Zenodo](https://doi.org/10.5281/zenodo.25829722)
 
 </div>
 
@@ -90,7 +90,7 @@ Recipe status and validation apply to the configurations recorded in each source
 
 MNE-Python is the primary backend. EEGLAB and FieldTrip supply independent comparisons and selected alternative routes. Certification applies to the outputs and configurations in the coverage record.
 
-[Validation coverage](docs/CERTIFICATION_LEVELS.md) · [Benchmark](https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/995f53d42cc74205b164e8711d4b289b8c2ad3a1/docs/BENCHMARK.md) · [Research archive](https://doi.org/10.5281/zenodo.24012489) · [Replay instructions](docs/REPLAY.md)
+[Validation coverage](docs/CERTIFICATION_LEVELS.md) · [Benchmark](https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/995f53d42cc74205b164e8711d4b289b8c2ad3a1/docs/BENCHMARK.md) · [Research archive](https://doi.org/10.5281/zenodo.25829722) · [Replay instructions](docs/REPLAY.md)
 
 <a id="contributing"></a>
 ## Contribute
@@ -101,7 +101,7 @@ Contribute a recipe, improve a skill, share a tutorial, or report a first run. S
 
 ## Cite the version you use
 
-Cite AEA with the software version or commit, and cite the original methods and datasets. The Zenodo record is the frozen 6 November 2026 resource and validation archive.
+Cite AEA with the software version or commit, and cite the original methods and datasets. For the paper "Reusable skills for EEG analysis with AI agents", the Zenodo record (version 1.0.0) contains saved session outcomes, selected aggregate statistics and recount scripts. It does not include EEG signals, the tested software snapshot, original plans, generated programs or first deliveries. The complete archive is not yet public. Downloads from the older record (10.5281/zenodo.24012489) are restricted.
 
 [Software citation](CITATION.cff) · [Packages and versions](docs/PACKAGES.md#public-versions-and-archives)
 
