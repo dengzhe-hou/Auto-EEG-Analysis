@@ -2,9 +2,9 @@ cff-version: 1.2.0
 title: "Automated EEG Analysis (AEA)"
 message: >
   Cite AEA and record the software version or commit used. Also cite the source
-  papers declared by the recipes you use. The referenced Zenodo dataset preserves
-  resources and validation records frozen on 6 November 2026 and is separate
-  from the current software packages.
+  papers declared by the recipes you use. The referenced Zenodo dataset contains
+  saved session outcomes, selected aggregate statistics and recount scripts,
+  version 1.0.0, and is separate from the current software packages.
 type: software
 authors:
   - family-names: Hou

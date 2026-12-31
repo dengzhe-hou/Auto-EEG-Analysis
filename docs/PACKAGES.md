@@ -64,7 +64,7 @@ Use the linked GitHub release for the tested `.mltbx` installer.
 | [MATLAB toolbox](https://github.com/dengzhe-hou/Auto-EEG-Analysis/releases/tag/eeglab-v0.1.3-preview) | `0.1.3 preview` | `.mltbx` containing the adapter and resource library, with installation helpers. |
 | [File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/185187-aea-for-matlab-and-eeglab) | GitHub `main` source | Source download and a link to the tested `.mltbx`. Its listing version can advance separately from the binary preview. |
 | [Session outcomes and recount scripts](https://doi.org/10.5281/zenodo.25829722) | `1.0.0`, 31 December 2026 | Saved session outcomes, selected aggregate statistics and recount scripts for *Reusable skills for EEG analysis with AI agents*. No EEG signals, tested software snapshot, original plans, generated programs or first deliveries; the complete archive is not yet public. |
-| [Zenodo](https://doi.org/10.5281/zenodo.24012489) | Snapshot `2026-11-06`, published 7 November 2026 | Frozen resources and validation records for the 600-session study and retained ERP evaluations. |
+| [Older Zenodo archive](https://doi.org/10.5281/zenodo.24012489) | Snapshot `2026-11-06`, published 7 November 2026 | Frozen resources and validation records for the 600-session study and retained ERP evaluations; downloads restricted. |
 | [Website](https://dengzhe-hou.github.io/Auto-EEG-Analysis/) | GitHub Pages from `docs/` | Current usage guidance and links to these releases and archives. |
 
 FieldTrip accepted the directory entry in [PR #968](https://github.com/fieldtrip/website/pull/968). The [MNE directory request](https://github.com/mne-tools/mne-python/pull/14504) remains open as of 7 November 2026.
@@ -79,9 +79,9 @@ see [validation coverage](CERTIFICATION_LEVELS.md).
 Use [CITATION.cff](https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CITATION.cff)
 for the software and record the actual release or source commit. Cite
 [10.5281/zenodo.25829722](https://doi.org/10.5281/zenodo.25829722), version 1.0.0,
-when using the saved results and recount scripts. Historically,
-[10.5281/zenodo.24012489](https://doi.org/10.5281/zenodo.24012489) when using that fixed resource and validation
-archive. The [all-version DOI](https://doi.org/10.5281/zenodo.24012488) identifies
+when using the saved results and recount scripts. Cite the older record,
+[10.5281/zenodo.24012489](https://doi.org/10.5281/zenodo.24012489), only when referring
+to that fixed resource and validation archive; its downloads are restricted. The [all-version DOI](https://doi.org/10.5281/zenodo.24012488) identifies
 the archive series. Recipe source papers and original datasets retain their own
 citation requirements.
 

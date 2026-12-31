@@ -101,7 +101,7 @@ MNE-Python 是主要后端。EEGLAB 和 FieldTrip 提供独立比较与部分替
 
 ## 引用实际使用的版本
 
-引用 AEA 时记录软件版本或提交，同时引用原始方法和数据集。论文“Reusable skills for EEG analysis with AI agents”对应的新 Zenodo 记录（版本 1.0.0）仅包含已存逐场结果、部分汇总统计和重计脚本，不含脑电信号、受测软件快照、原始方案、生成程序和首次交付。完整档案尚未公开。旧记录（10.5281/zenodo.24012489）的下载受限。
+引用 AEA 时记录软件版本或提交，同时引用原始方法和数据集。论文“Reusable skills for EEG analysis with AI agents”对应的Zenodo 记录（版本 1.0.0）仅包含已存逐场结果、部分汇总统计和重计脚本，不含脑电信号、受测软件快照、原始方案、生成程序和首次交付。完整档案尚未公开。旧记录（10.5281/zenodo.24012489）的下载受限。
 
 [软件引用信息](CITATION.cff) · [安装包与版本](docs/PACKAGES.md#public-versions-and-archives)
 

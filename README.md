@@ -101,7 +101,7 @@ Contribute a recipe, improve a skill, share a tutorial, or report a first run. S
 
 ## Cite the version you use
 
-Cite AEA with the software version or commit, and cite the original methods and datasets. For the paper "Reusable skills for EEG analysis with AI agents", the new Zenodo record (version 1.0.0) contains saved session outcomes, selected aggregate statistics and recount scripts. It does not include EEG signals, the tested software snapshot, original plans, generated programs or first deliveries. The complete archive is not yet public. Downloads from the older record (10.5281/zenodo.24012489) are restricted.
+Cite AEA with the software version or commit, and cite the original methods and datasets. For the paper "Reusable skills for EEG analysis with AI agents", the Zenodo record (version 1.0.0) contains saved session outcomes, selected aggregate statistics and recount scripts. It does not include EEG signals, the tested software snapshot, original plans, generated programs or first deliveries. The complete archive is not yet public. Downloads from the older record (10.5281/zenodo.24012489) are restricted.
 
 [Software citation](CITATION.cff) · [Packages and versions](docs/PACKAGES.md#public-versions-and-archives)
 
