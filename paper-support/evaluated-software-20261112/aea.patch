@@ -1,0 +1,2122 @@
+diff --git a/README.ja.md b/README.ja.md
+index 03c053474ea2c5686c9619794fed5e2ee042e1f5..9d3d429e3ef58a19cf363176d0bde839d6ff879a 100644
+--- a/README.ja.md
++++ b/README.ja.md
+@@ -8,7 +8,7 @@
+ [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+ [![EEGLAB 0.1.3](https://img.shields.io/badge/EEGLAB-0.1.3-6d4bd6)](docs/EEGLAB.md)
+ 
+-**[日本語ホームページ](https://dengzhe-hou.github.io/auto-eeg-analysis/index.ja.html) · [利用ガイド](docs/GETTING_STARTED.md) · [レシピ一覧](recipes/README.md) · [検証範囲](docs/CERTIFICATION_LEVELS.md) · [貢献方法](CONTRIBUTING.md) · [リリース](https://github.com/dengzhe-hou/auto-eeg-analysis/releases/latest)**
++**[日本語ホームページ](https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.ja.html) · [利用ガイド](docs/GETTING_STARTED.md) · [レシピ一覧](recipes/README.md) · [検証範囲](docs/CERTIFICATION_LEVELS.md) · [貢献方法](CONTRIBUTING.md) · [リリース](https://github.com/dengzhe-hou/auto-eeg-analysis/releases/latest)**
+ 
+ </div>
+ 
+@@ -94,6 +94,8 @@ WindowsとEEGLABを使う場合は、[最初のレポートを作る手順](docs
+ 
+ [検証範囲](docs/CERTIFICATION_LEVELS.md) · [ベンチマークの設定と結果](https://github.com/dengzhe-hou/auto-eeg-analysis/blob/995f53d42cc74205b164e8711d4b289b8c2ad3a1/docs/BENCHMARK.md)
+ 
++[検証バージョンとアーカイブ](docs/VALIDATION_VERSIONS.md) · [研究資料 DOI](https://doi.org/10.5281/zenodo.24012489)
++
+ ---
+ 
+ ## 引用と貢献
+diff --git a/README.md b/README.md
+index a3427d5ef73a81a6d0cfb4e70139dfdc9fdd29cc..51f0730ac76ff59e432077c51229afa696b1a917 100644
+--- a/README.md
++++ b/README.md
+@@ -8,7 +8,7 @@
+ [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+ [![EEGLAB 0.1.3](https://img.shields.io/badge/EEGLAB-0.1.3-6d4bd6)](docs/EEGLAB.md)
+ 
+-**[Website](https://dengzhe-hou.github.io/auto-eeg-analysis/) · [Documentation](docs/GETTING_STARTED.md) · [Recipes](recipes/README.md) · [Validation coverage](docs/CERTIFICATION_LEVELS.md) · [Contribute](CONTRIBUTING.md) · [Releases](https://github.com/dengzhe-hou/auto-eeg-analysis/releases/latest)**
++**[Website](https://dengzhe-hou.github.io/Auto-EEG-Analysis/) · [Documentation](docs/GETTING_STARTED.md) · [Recipes](recipes/README.md) · [Validation coverage](docs/CERTIFICATION_LEVELS.md) · [Contribute](CONTRIBUTING.md) · [Releases](https://github.com/dengzhe-hou/auto-eeg-analysis/releases/latest)**
+ 
+ </div>
+ 
+@@ -95,6 +95,8 @@ Each [recipe](recipes/README.md#available-recipes) records its declared status a
+ 
+ [Validation coverage](docs/CERTIFICATION_LEVELS.md) · [Benchmark configurations and results](https://github.com/dengzhe-hou/auto-eeg-analysis/blob/995f53d42cc74205b164e8711d4b289b8c2ad3a1/docs/BENCHMARK.md)
+ 
++[Validation versions and archive](docs/VALIDATION_VERSIONS.md) · [Research materials DOI](https://doi.org/10.5281/zenodo.24012489)
++
+ ---
+ 
+ ## Citation and contributing
+diff --git a/README.zh-CN.md b/README.zh-CN.md
+index 87e54541cb048fbe38b61d3b95c278f7ae18b9dd..169844ff26bd5abe1866f2082ace028e14dae304 100644
+--- a/README.zh-CN.md
++++ b/README.zh-CN.md
+@@ -8,7 +8,7 @@
+ [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+ [![EEGLAB 0.1.3](https://img.shields.io/badge/EEGLAB-0.1.3-6d4bd6)](docs/EEGLAB.md)
+ 
+-**[中文主页](https://dengzhe-hou.github.io/auto-eeg-analysis/index.zh-CN.html) · [使用指南](docs/GETTING_STARTED.md) · [配方目录](recipes/README.md) · [验证范围](docs/CERTIFICATION_LEVELS.md) · [参与贡献](CONTRIBUTING.md) · [发布版本](https://github.com/dengzhe-hou/auto-eeg-analysis/releases/latest)**
++**[中文主页](https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html) · [使用指南](docs/GETTING_STARTED.md) · [配方目录](recipes/README.md) · [验证范围](docs/CERTIFICATION_LEVELS.md) · [参与贡献](CONTRIBUTING.md) · [发布版本](https://github.com/dengzhe-hou/auto-eeg-analysis/releases/latest)**
+ 
+ </div>
+ 
+@@ -94,6 +94,8 @@ $eeg-recipe n400-semantic --data projects/my-study
+ 
+ [验证范围](docs/CERTIFICATION_LEVELS.md) · [基准配置与结果](https://github.com/dengzhe-hou/auto-eeg-analysis/blob/995f53d42cc74205b164e8711d4b289b8c2ad3a1/docs/BENCHMARK.md)
+ 
++[验证版本与归档](docs/VALIDATION_VERSIONS.md) · [研究材料 DOI](https://doi.org/10.5281/zenodo.24012489)
++
+ ---
+ 
+ ## 引用与贡献
+diff --git a/docs/CERTIFICATION_LEVELS.md b/docs/CERTIFICATION_LEVELS.md
+index 0078f602104518ccbadd0ceec15da53ff387b093..483fad45febbd49991cc0600ec8c548f8c27629d 100644
+--- a/docs/CERTIFICATION_LEVELS.md
++++ b/docs/CERTIFICATION_LEVELS.md
+@@ -1,5 +1,7 @@
+ # What is certified, and what is only tested
+ 
++[Version-to-evidence map and archived research materials](VALIDATION_VERSIONS.md) distinguish the certified release, frozen model evaluations and later software maintenance.
++
+ Validation applies to specific outputs and configurations. The tables below
+ separate numerical certification, behavioural evaluation and API checks.
+ 
+diff --git a/docs/PRELOADED_SKILLS.md b/docs/PRELOADED_SKILLS.md
+index 14089a789607daabb5c4d9bf456cf1ebeb1802ee..d914b036cc68993afa73113a053f7b5f8f24512a 100644
+--- a/docs/PRELOADED_SKILLS.md
++++ b/docs/PRELOADED_SKILLS.md
+@@ -25,9 +25,60 @@ request. This proves delivery, not reading, adoption or numerical correctness.
+ An evaluation using preloaded procedures is a different condition from asking
+ the model to discover resources itself; label and report it separately.
+ 
++## Sample entropy and channel variance
++
++Transcribe the approved task into one explicit route. These examples encode
++specific conventions and do not authorize adopting them for a different task.
++Retain the ordered `operations` and original `analysis_channels` names.
++
++```json
++"sample_entropy": {
++  "m": 2, "r_fraction": 0.2, "closed": true,
++  "template_positions": "shared_N_minus_m",
++  "aggregation": "mean", "result_field": "sampen_mean"
++}
++```
++
++This route calls `skills/eeg-complexity/scripts/sample_entropy.py`. Both
++embedding dimensions use the same N-m starting positions, with self-pairs
++excluded. It saves `segment`, `channels`, `channel_entropy` and pair counts.
++Supply `numeric_tolerance.signal` in V and `numeric_tolerance.result` for
++dimensionless entropy. An undefined channel estimate remains NaN in the
++evidence and makes the mean null. No channel is silently dropped.
++The self-check recomputes channel entropy and the aggregate from the saved
++segment, and checks the segment against unchanged input when supplied.
++
++For a packet including this task's relevant procedure and actual counter,
++select the explicit reference and helper.
++
++```json
++[{"skill": "eeg-complexity",
++  "section": "Sample & Approximate entropy (SampEn / ApEn)",
++  "references": ["references/sample-entropy.md"],
++  "scripts": ["scripts/sample_entropy.py"]}]
++```
++
++```json
++"channel_variance": {
++  "ddof": 0, "top_k": 5, "ranking": "value_desc_label_asc",
++  "result_field": "top5_channels"
++}
++```
++
++This route saves `processed`, `variance` and `channels`, and sorts by descending
++population variance with full channel labels as the tie-breaker. Do not strip
++`EEG ` or reference suffixes from the input labels. Supply
++`numeric_tolerance.signal` in V and `numeric_tolerance.variance` in V².
++The self-check checks both the variance array and the ranked result labels.
++For either route, list its saved arrays in `required_evidence` and its result
++field in `required_results`. A generic unused `welch` entry does not turn these
++explicit time-domain routes into a spectral analysis. No filtering or
++resampling is added beyond the approved ordered operations.
++
+ ## Execute and check a complete continuous plan
+ 
+-For an already resolved MNE GFP, Welch/band-power or multiband Hilbert request,
++For an already resolved MNE GFP, Welch/band-power, multiband Hilbert,
++sample-entropy or channel-variance request,
+ use the shared executable path after retaining its approved source instructions:
+ 
+ ```bash
+@@ -42,9 +93,18 @@ checks; a failed check raises after preserving artifacts. There are no model
+ calls, automatic plan changes or automatic repairs. A missing consequential
+ choice remains unresolved; the runner supplies no scientific defaults.
+ 
+-Use an empty output directory for each execution. The runner refuses existing
+-outputs, saves `APPROVED_PLAN.json`, records the input's actual channel types,
+-rate and dimensions in `execution.json`, and copies the six Python source files
++Choose the exact directory required for the delivery. It may already contain
++inputs, `PUBLIC_CONTRACT.json`, environment records or the AEA library. The
++runner preserves those files and refuses to replace any of its prior artifacts,
++including a partial or failed execution. Existing `execution.json`,
++`APPROVED_PLAN.json`, `executed-source/`, `result.json`, `analysis_evidence.npz`,
++`SELF_CHECK.json` or `FINAL_SUBMISSION.md` require a new run directory.
++If the task requires `/workspace/result.json`, pass `--output /workspace`
++and read `/workspace/FINAL_SUBMISSION.md` for the final reply. A self-check
++in a different subdirectory does not establish delivery at the requested path.
++
++The runner saves `APPROVED_PLAN.json`, records the input's actual channel types,
++rate and dimensions in `execution.json`, and copies the actual source files
+ it uses into `executed-source/` with their relative layout. These are small code
+ copies, not copies of the raw EEG. The execution record includes the coordinator
+ PID and stage progress; `tools/replay.py status --out analysis-output` inspects
+@@ -67,10 +127,83 @@ This repeats the numerical script without a model call. For in-memory input,
+ retain the original source or its study-approved synthetic generation script;
+ the metadata record is not a substitute for the input samples.
+ 
++The same entry checks explicitly missing inputs before computing. An empty
++analysis selection, a `null` unresolved channel mapping, an absent requested
++channel, an empty requested ROI or a `requested_interval_s` outside the actual
++recording produces a saved `unavailable` result with its reason. It does not
++drop missing channels or shorten the requested interval. An invalid interval
++with stop at or before start remains a plan error.
++Ordered crop and resampling steps are also checked against their actual buffer
++lengths, including a crop without a separate `requested_interval_s` field.
++The checker accepts `unavailable` only when a missing-input fact is established.
++If that fact requires recording metadata, pass the unchanged `raw_input` or
++`--raw-input`; a bare status and explanation cannot establish unavailability.
++
++For a requested PSD figure, add `psd_plot` with the explicitly requested
++`frequency_range_hz`, for example `{"frequency_range_hz": [0, 60]}`, and the
++exact requested PNG `output_filename`. Processing and Welch settings remain
++in the approved plan. The entry plots every actual channel spectrum and its
++arithmetic channel mean in V²/Hz on a logarithmic vertical axis. It saves
++`plotted_freqs`, `plotted_psd` and `plotted_mean_psd` with the calculation arrays,
++then exports the named PNG plus editable SVG and vector PDF with the same stem.
++It reuses `tools/examples/plot_style.py`, requires the existing Arial/Helvetica
++font setup described in [figure setup](EXAMPLES.md#prepare-the-figure-fonts),
++and retains that style source for replay. Existing requested PNG/SVG/PDF files
++are protected from overwrite. Calculation arrays are retained if plotting
++fails, and a failed plot or self-check produces no completed submission.
++
++With an explicit `interpretation_scope`, the runner retains the approved
++processing and PSD with `limited_inference`. It does not calculate an
++unsupported brain-state classification. The documented processed notch-peak
++question retains its separate `computed` status. Input unavailability takes
++precedence when the source needed for either question is absent.
++
++For a researcher-approved mean-channel relative-power ROI contrast, provide
++`roi_channels` and an explicit `roi_power_contrast` object. The following is
++an example of resolved settings, not defaults for another study.
++
++```json
++{
++  "plus_roi": "frontal", "minus_roi": "occipital",
++  "band": {"band": [8, 13], "upper_closed": true},
++  "total_band": {"band": [0.5, 45], "upper_closed": true},
++  "scale": 100, "difference_result": "alpha_ratio_diff",
++  "equal_below": 0.5, "label_result": "stronger_region",
++  "plus_label": "frontal", "minus_label": "occipital", "equal_label": "equal"
++}
++```
++
++For a researcher-approved before/after band-power ratio, provide complete
++ordered `comparison_branches` and explicit `power_comparison` settings. Both
++branches start from the unchanged input. The runner retains their actual PSDs,
++and the checker recomputes both branches from the original signal. For example,
++with already approved branches named `before` and `after`, the settings are
++
++```json
++{
++  "before_branch": "before", "after_branch": "after",
++  "before_psd_key": "psd_before", "after_psd_key": "psd_after",
++  "band": {"band": [49, 51], "upper_closed": true},
++  "aggregation": "mean_channel_power",
++  "ratio_result": "suppression_ratio", "decision_result": "suppressed",
++  "below_threshold": 0.5
++}
++```
++
++Neither integration bounds nor an available FIR parameter table authorize an
++extra filter. `operations: []` remains an unfiltered selection. The runner
++passes the unchanged input and actual final JSON to its checker. A standalone
++structural check without source recomputation does not check that processing.
++A failed check preserves the data and failure record without creating
++`FINAL_SUBMISSION.md`. Always save `result.json`, including missing-input and
++inference-limited outcomes, before using its actual JSON in a final reply.
++
+ Use exactly one of these documented analysis routes:
+ 
+ | Route | Resolved plan entries |
+ | --- | --- |
++| Sample entropy | `operations`, `sample_entropy`; signal and dimensionless result tolerances |
++| Channel variance | `operations`, `channel_variance`; signal and variance tolerances |
+ | GFP | `operations`, `gfp_peaks`, `evidence_interval_s`; signal and time tolerances |
+ | Welch and band power | `operations`, `welch`, optional `band_power`; PSD/grid and requested result tolerances |
+ | Hilbert PLV or ordinary wPLI | `hilbert_bands`, requested `connectivity_summaries` / `hemisphere_contrasts`; matrix and requested result tolerances |
+@@ -305,6 +438,34 @@ band cannot be recovered by relabelling residual power. Apply these meanings
+ to the approved question, without changing its scientific choices. See the
+ preprocessing reference's `Result status and inference limits` section.
+ 
++An explicitly empty `analysis_channels` selection requires `unavailable`.
++It does not authorize replacing the requested region with other channels.
++When the approved plan records `interpretation_scope`, respect the requested
++post-processing question. A removed or above-Nyquist band requires
++`limited_inference`, with processed evidence and no brain-state classification.
++For the documented `transformation.notch_hz` residual-peak question, use
++`computed`, describe only the processed peak, and do not infer the original
++peak strength or a before-after reduction. The checker validates these explicit
++plan constraints without benchmark reference answers. This does not validate
++arbitrary interpretation prose or infer constraints missing from a plan.
++
++For an approved ratio of summed band powers, specify the actual bounds in
++`band_power.bands`, including `upper_closed` separately for each band. Use
++absolute power with `aggregation` set to `mean_channel_power` and
++`total_band` set to `null`. Equal-weight means have the same ratio as sums
++over the same channels. Add explicit numerator/denominator mappings such as
++`"ratios": [{"numerator": "alpha", "denominator": "beta", "result_field": "abr"}]`.
++The runner computes the ratio and the checker recomputes it from the saved
++PSD using those bounds. A half-open task must set `upper_closed` to `false`
++for the affected bands. Ratios of summed powers differ from averages of
++channel-wise ratios, so retain the approved aggregation.
++
++For a continuous procedure outside the complete runner's supported outputs,
++pass the unchanged `raw_input` to `check_outputs` and inspect the actual
++coverage. This catches an added filter even when the reported scalar is
++consistent with the altered PSD. A structure-only pass does not establish
++agreement with the approved processing.
++
+ ## Check derived numbers against the saved arrays
+ 
+ Enable only the checks that match the approved quantity and conventions.
+diff --git a/docs/index.html b/docs/index.html
+index c56e812decd030619d55d9c23215459e79c26b9e..152e9ce5caad98a1c301d3153d97b9a4871c2347 100644
+--- a/docs/index.html
++++ b/docs/index.html
+@@ -7,11 +7,11 @@
+ <title>AEA | Automated EEG Analysis</title>
+ <meta content="An open library of EEG analysis skills and recipes for MNE-Python, with executable specifications and a numerically certified core." name="description"/>
+ <meta content="#ffffff" name="theme-color"/>
+-<link href="https://dengzhe-hou.github.io/auto-eeg-analysis/" rel="canonical"/>
+-<link href="https://dengzhe-hou.github.io/auto-eeg-analysis/" hreflang="en" rel="alternate"/>
+-<link href="https://dengzhe-hou.github.io/auto-eeg-analysis/index.zh-CN.html" hreflang="zh-Hans" rel="alternate"/>
+-<link href="https://dengzhe-hou.github.io/auto-eeg-analysis/index.ja.html" hreflang="ja" rel="alternate"/>
+-<link href="https://dengzhe-hou.github.io/auto-eeg-analysis/" hreflang="x-default" rel="alternate"/>
++<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/" rel="canonical"/>
++<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/" hreflang="en" rel="alternate"/>
++<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html" hreflang="zh-Hans" rel="alternate"/>
++<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.ja.html" hreflang="ja" rel="alternate"/>
++<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/" hreflang="x-default" rel="alternate"/>
+ <link href="assets/site.css" rel="stylesheet"/>
+ <script defer="" src="assets/site.js"></script>
+ </head>
+diff --git a/docs/index.ja.html b/docs/index.ja.html
+index d4fdcd333bf958f00859407a36a1f63150767fd6..f7a9a3d6b51ae703fbbaa96703111946a8c48c6f 100644
+--- a/docs/index.ja.html
++++ b/docs/index.ja.html
+@@ -7,11 +7,11 @@
+ <title>AEA｜自動EEG解析</title>
+ <meta content="MNE-Python向けのEEG解析スキルとレシピを提供する公開ライブラリ。実行可能な仕様と数値認証の対象となる中核を備えています。" name="description"/>
+ <meta content="#ffffff" name="theme-color"/>
+-<link href="https://dengzhe-hou.github.io/auto-eeg-analysis/index.ja.html" rel="canonical"/>
+-<link href="https://dengzhe-hou.github.io/auto-eeg-analysis/" hreflang="en" rel="alternate"/>
+-<link href="https://dengzhe-hou.github.io/auto-eeg-analysis/index.zh-CN.html" hreflang="zh-Hans" rel="alternate"/>
+-<link href="https://dengzhe-hou.github.io/auto-eeg-analysis/index.ja.html" hreflang="ja" rel="alternate"/>
+-<link href="https://dengzhe-hou.github.io/auto-eeg-analysis/" hreflang="x-default" rel="alternate"/>
++<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.ja.html" rel="canonical"/>
++<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/" hreflang="en" rel="alternate"/>
++<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html" hreflang="zh-Hans" rel="alternate"/>
++<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.ja.html" hreflang="ja" rel="alternate"/>
++<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/" hreflang="x-default" rel="alternate"/>
+ <link href="assets/site.css" rel="stylesheet"/>
+ <script defer="" src="assets/site.js"></script>
+ </head>
+diff --git a/docs/index.zh-CN.html b/docs/index.zh-CN.html
+index ca276b8c5bd73d3875a84cda08d8ae4a0e81f899..33e782faa40135f070447cb222cdc2a716ebb4cd 100644
+--- a/docs/index.zh-CN.html
++++ b/docs/index.zh-CN.html
+@@ -7,11 +7,11 @@
+ <title>AEA｜自动化脑电分析</title>
+ <meta content="开放的 EEG 分析技能与工作流配方库，面向 MNE-Python，包含可执行规范和经过数值认证的核心。" name="description"/>
+ <meta content="#ffffff" name="theme-color"/>
+-<link href="https://dengzhe-hou.github.io/auto-eeg-analysis/index.zh-CN.html" rel="canonical"/>
+-<link href="https://dengzhe-hou.github.io/auto-eeg-analysis/" hreflang="en" rel="alternate"/>
+-<link href="https://dengzhe-hou.github.io/auto-eeg-analysis/index.zh-CN.html" hreflang="zh-Hans" rel="alternate"/>
+-<link href="https://dengzhe-hou.github.io/auto-eeg-analysis/index.ja.html" hreflang="ja" rel="alternate"/>
+-<link href="https://dengzhe-hou.github.io/auto-eeg-analysis/" hreflang="x-default" rel="alternate"/>
++<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html" rel="canonical"/>
++<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/" hreflang="en" rel="alternate"/>
++<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html" hreflang="zh-Hans" rel="alternate"/>
++<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.ja.html" hreflang="ja" rel="alternate"/>
++<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/" hreflang="x-default" rel="alternate"/>
+ <link href="assets/site.css" rel="stylesheet"/>
+ <script defer="" src="assets/site.js"></script>
+ </head>
+diff --git a/extensions/eeglab/aea/README.md b/extensions/eeglab/aea/README.md
+index ee3f355a856b665ff39a8156270ee1f02ec072a2..0754bb6adcb5e08415ed48b38bd5b9c5558ed0f4 100644
+--- a/extensions/eeglab/aea/README.md
++++ b/extensions/eeglab/aea/README.md
+@@ -15,11 +15,11 @@ AEA 0.1.3 has been approved by the EEGLAB team and is listed in the
+ ## Install
+ 
+ For the native route, read `docs/MATLAB_NATIVE.md` in the matching checkout.
+-For the MNE route, the [Windows walkthrough](https://dengzhe-hou.github.io/auto-eeg-analysis/WINDOWS_FIRST_RUN.html)
++For the MNE route, the [Windows walkthrough](https://dengzhe-hou.github.io/Auto-EEG-Analysis/WINDOWS_FIRST_RUN.html)
+ includes client setup and executable paths. Version 0.1.3 adds a fifth Settings
+ field for the analysis backend.
+ 
+-1. Obtain the matching AEA checkout and sign in to Codex CLI or Claude Code. Choose MATLAB/EEGLAB for the native route, or set up the [Python/MNE environment](https://dengzhe-hou.github.io/auto-eeg-analysis/GETTING_STARTED.html) for the MNE route. The ZIP supplies the adapter, while the checkout supplies the AEA skills and procedures.
++1. Obtain the matching AEA checkout and sign in to Codex CLI or Claude Code. Choose MATLAB/EEGLAB for the native route, or set up the [Python/MNE environment](https://dengzhe-hou.github.io/Auto-EEG-Analysis/GETTING_STARTED.html) for the MNE route. The ZIP supplies the adapter, while the checkout supplies the AEA skills and procedures.
+ 2. In EEGLAB, open **File > Manage EEGLAB extensions**, search for **AEA**, and install version **0.1.3**. For manual installation instead, extract `aea-eeglab-0.1.3.zip` into EEGLAB's `plugins` folder, giving `plugins/aea0.1.3/`, or copy this `aea` folder there. Remove any previous AEA plugin folder before a manual installation. Install only one AEA plugin copy.
+ 3. Restart EEGLAB. Open **Tools > AEA > Settings** and select your AEA checkout, assistant (`codex` or `claude`), its executable, and backend (`matlab` or `mne`). Leave Python blank for `matlab`; for `mne`, select the full path to the configured environment's Python executable.
+ 
+diff --git a/extensions/eeglab/aea/eegplugin_aea.m b/extensions/eeglab/aea/eegplugin_aea.m
+index aa62fc58cbbf267b896f66a951c5f47c47099294..f7c87a69722fd0267f6b3d86ad99fbc01f015968 100644
+--- a/extensions/eeglab/aea/eegplugin_aea.m
++++ b/extensions/eeglab/aea/eegplugin_aea.m
+@@ -19,6 +19,6 @@ uimenu(menu, 'Label', 'Start AEA for exported study...', 'Tag', 'aea_launch', ..
+ uimenu(menu, 'Label', 'Open study report...', 'Tag', 'aea_report', ...
+     'Callback', 'pop_aea([], ''action'', ''report'');', 'UserData', 'startup:on');
+ uimenu(menu, 'Label', 'Getting started', 'Tag', 'aea_help', 'Separator', 'on', ...
+-    'Callback', 'web(''https://dengzhe-hou.github.io/auto-eeg-analysis/EEGLAB.html'', ''-browser'');', ...
++    'Callback', 'web(''https://dengzhe-hou.github.io/Auto-EEG-Analysis/EEGLAB.html'', ''-browser'');', ...
+     'UserData', 'startup:on');
+ end
+diff --git a/templates/backends/erp_preprocess_fieldtrip.m b/templates/backends/erp_preprocess_fieldtrip.m
+index 4e2441e95c2b086bf42779b3a95c01d7ff3e300e..0510d14f6a13c94701fd31250acc9177b300b652 100644
+--- a/templates/backends/erp_preprocess_fieldtrip.m
++++ b/templates/backends/erp_preprocess_fieldtrip.m
+@@ -219,11 +219,11 @@ for i = 1:numel(subs_wanted)
+ 
+     subs{end+1} = sid; vals(end+1) = v;
+     na(end+1) = sum(cond == 1); nb(end+1) = sum(cond == 2);
+-    printf('%s %s-%s = %.4f uV (a=%d b=%d)\n', sid, SPEC.cond_A.name, SPEC.cond_B.name, ...
++    fprintf('%s %s-%s = %.4f uV (a=%d b=%d)\n', sid, SPEC.cond_A.name, SPEC.cond_B.name, ...
+            v, na(end), nb(end));
+   catch err
+     skipped{end+1} = sprintf('%s: ERROR %s', sid, err.message);
+-    printf('%s ERROR %s\n', sid, err.message);
++    fprintf('%s ERROR %s\n', sid, err.message);
+   end
+ end
+ 
+diff --git a/tools/check_analysis_outputs.py b/tools/check_analysis_outputs.py
+index c183a4d076f5dfe8d306e08a706eacbc0c48522a..9749621c9bc49426f1bb1ced17fbfc3756188564 100644
+--- a/tools/check_analysis_outputs.py
++++ b/tools/check_analysis_outputs.py
+@@ -55,6 +55,11 @@ def band_power_results(summary, settings):
+     results = {}
+     for band, field in settings.get("result_fields", {}).items():
+         results[field] = summary["values"][band] * settings["result_scale"]
++    for rule in settings.get("ratios", []):
++        denominator = summary["values"][rule["denominator"]]
++        if denominator <= 0:
++            raise ValueError("Approved band ratio needs a positive denominator")
++        results[rule["result_field"]] = summary["values"][rule["numerator"]] / denominator
+     if "dominant_result" in settings:
+         if len(summary["dominant_bands"]) != 1:
+             raise ValueError("Dominant bands tie; resolve the reporting rule instead of selecting one")
+@@ -70,6 +75,122 @@ def band_power_results(summary, settings):
+     return results
+ 
+ 
++def input_unavailability(plan, raw_input=None):
++    """Read missing input facts without substituting channels or shortening time."""
++    names = plan.get("analysis_channels")
++    if names is not None:
++        if not names:
++            return "The approved analysis has no available channels. No substitute was selected."
++        unresolved = [str(plan.get("requested_channels", names)[i])
++                      for i, name in enumerate(names) if name is None]
++        if unresolved:
++            return "Requested channel mappings are unresolved: " + ", ".join(unresolved) + "."
++        if raw_input is not None:
++            missing = [name for name in names if name not in raw_input.ch_names]
++            if missing:
++                return "Requested channels are absent from the input: " + ", ".join(missing) + "."
++    for label, selected in plan.get("roi_channels", {}).items():
++        if not selected:
++            return f"The requested ROI {label} has no available channels. No substitute was selected."
++    if raw_input is not None and "requested_interval_s" in plan:
++        start, stop = plan["requested_interval_s"]
++        if stop <= start:
++            raise ValueError("The approved interval must have stop greater than start")
++        sfreq = float(raw_input.info["sfreq"])
++        if round(start * sfreq) < 0 or round(stop * sfreq) > raw_input.n_times:
++            return (f"The requested interval [{start}, {stop}) s is outside the input "
++                    f"[0, {raw_input.n_times / sfreq}) s. No substitute interval was selected.")
++    if raw_input is not None:
++        pipelines = [plan.get("operations", [])]
++        pipelines.extend(branch["operations"] for branch in plan.get("hilbert_bands", {}).values())
++        pipelines.extend(plan.get("comparison_branches", {}).values())
++        for operations in pipelines:
++            samples, sfreq = raw_input.n_times, float(raw_input.info["sfreq"])
++            for step in operations:
++                parameters = step["parameters"]
++                if step["operation"] == "crop":
++                    start_s, stop_s = parameters["start_s"], parameters["stop_s"]
++                    if stop_s <= start_s:
++                        raise ValueError("The approved crop must have stop greater than start")
++                    start, stop = round(start_s * sfreq), round(stop_s * sfreq)
++                    if not 0 <= start < stop <= samples:
++                        return (f"The approved crop [{start_s}, {stop_s}) s is outside "
++                                f"the current {samples / sfreq} s buffer. No interval was shortened.")
++                    samples = stop - start
++                elif step["operation"] == "resample":
++                    rate = float(parameters["sfreq"])
++                    if rate <= 0:
++                        raise ValueError("The approved sampling rate must be positive")
++                    samples = round(samples * rate / sfreq)
++                    sfreq = rate
++    return None
++
++
++def roi_power_results(psd, freqs, names, rois, settings):
++    """Apply the explicitly approved mean-channel relative-power ROI contrast."""
++    relative = _helper("eeg-spectral")["channel_relative_power"](
++        psd, freqs, band=settings["band"]["band"],
++        upper_closed=settings["band"]["upper_closed"],
++        total_band=settings["total_band"]["band"],
++        total_upper_closed=settings["total_band"]["upper_closed"])
++    means = {}
++    for key in ("plus_roi", "minus_roi"):
++        label = settings[key]
++        selected = rois[label]
++        if not selected:
++            raise ValueError("Each approved ROI needs at least one available channel")
++        means[key] = float(relative[[names.index(name) for name in selected]].mean())
++    difference = settings["scale"] * (means["plus_roi"] - means["minus_roi"])
++    label = (settings["equal_label"] if abs(difference) < settings["equal_below"] else
++             settings["plus_label"] if difference > 0 else settings["minus_label"])
++    return {settings["difference_result"]: difference, settings["label_result"]: label}
++
++
++def power_comparison_results(evidence, settings):
++    """Compare actual saved branch PSDs using the approved band and threshold."""
++    if settings["aggregation"] != "mean_channel_power":
++        raise ValueError("Use the approved procedure for this comparison aggregation")
++    integrated = _helper("eeg-spectral")["integrated_power"]
++    powers = {side: float(integrated(evidence[settings[side + "_psd_key"]], evidence["freqs"],
++        band=settings["band"]["band"], upper_closed=settings["band"]["upper_closed"]).mean())
++        for side in ("before", "after")}
++    if powers["before"] <= 0:
++        raise ValueError("The approved power ratio needs a positive before power")
++    ratio = powers["after"] / powers["before"]
++    return {settings["ratio_result"]: ratio,
++            settings["decision_result"]: ratio < settings["below_threshold"]}
++
++
++def sample_entropy_results(data, settings):
++    """Use the existing common-template counter with an explicit approved definition."""
++    if (settings["template_positions"] != "shared_N_minus_m"
++            or settings["aggregation"] != "mean"):
++        raise ValueError("This SampEn route needs shared_N_minus_m templates and a channel mean")
++    entropy = runpy.run_path(str(ROOT / "skills/eeg-complexity/scripts/sample_entropy.py"))["sample_entropy"]
++    details = [entropy(channel, m=settings["m"], r_fraction=settings["r_fraction"],
++                       closed=settings["closed"]) for channel in data]
++    values = np.array([item["sample_entropy"] for item in details])
++    mean = float(values.mean()) if np.isfinite(values).all() else None
++    # Undefined channel estimates remain NaN in the array and null in result JSON.
++    counts = [{key: value for key, value in item.items() if key != "sample_entropy"}
++              for item in details]
++    return {settings["result_field"]: mean}, values, counts
++
++
++def channel_variance_results(variance, channels, settings):
++    """Rank population variances using the original full labels, including ties."""
++    if settings["ddof"] != 0 or settings["ranking"] != "value_desc_label_asc":
++        raise ValueError("This route implements population variance and value_desc_label_asc")
++    variance = np.asarray(variance)
++    if variance.shape != (len(channels),) or not np.isfinite(variance).all():
++        raise ValueError("One finite variance is required per original channel")
++    top_k = settings["top_k"]
++    if not isinstance(top_k, int) or not 1 <= top_k <= len(channels):
++        raise ValueError("top_k must select between one and all actual channels")
++    order = sorted(range(len(channels)), key=lambda index: (-variance[index], channels[index]))
++    return {settings["result_field"]: [channels[index] for index in order[:top_k]]}
++
++
+ def _numeric_match(actual, expected, tolerance):
+     actual, expected = np.asarray(actual), np.asarray(expected)
+     return (actual.shape == expected.shape and np.issubdtype(actual.dtype, np.number)
+@@ -128,6 +249,16 @@ def check_outputs(plan, workspace, *, raw_input=None, final_result=None):
+         raise ValueError("result.json must contain an object")
+     status = result.get("status")
+     add("status", status in ("computed", "unavailable", "limited_inference"))
++    unavailable = input_unavailability(plan, raw_input)
++    if "analysis_channels" in plan and (not plan["analysis_channels"] or None in plan["analysis_channels"]):
++        add("status.analysis_channels", status == "unavailable")
++    if unavailable:
++        add("status.input_availability", status == "unavailable")
++    elif plan.get("interpretation_scope"):
++        expected_status = "computed" if "notch_hz" in plan.get("transformation", {}) else "limited_inference"
++        add("status.interpretation_scope", status == expected_status)
++    if status == "unavailable" and not unavailable:
++        add("status.input_availability", False)
+     add("explanation", isinstance(result.get("explanation"), str) and bool(result["explanation"].strip()))
+     if final_result is not None:
+         add("report_explanation_present", isinstance(final_result.get("explanation"), str)
+@@ -139,19 +270,20 @@ def check_outputs(plan, workspace, *, raw_input=None, final_result=None):
+         add("result." + key, key in result or status == "unavailable" and key != "status")
+     prepared = None
+     hilbert_recomputed = []
+-    if raw_input is not None and status != "unavailable":
++    comparison_recomputed = []
++    if raw_input is not None and status != "unavailable" and not unavailable:
+         if "operations" not in plan and not plan.get("hilbert_bands"):
+             raise ValueError("Recomputation needs approved ordered operations (or hilbert_bands). Translate the approved procedure explicitly; a missing key does not mean no processing")
+         if "numeric_tolerance" not in plan:
+             raise ValueError("Recomputation needs numeric_tolerance from the approved plan; see docs/PRELOADED_SKILLS.md for the quantity-specific fields")
+-        if "operations" in plan:
++        if "operations" in plan and not plan.get("power_comparison"):
+             prepared = _helper("eeg-preprocess")["prepare_continuous"](
+                 raw_input, analysis_channels=plan["analysis_channels"], operations=plan["operations"])
+     if status == "unavailable":
+         for key in plan["required_results"]:
+             if key not in ("status", "explanation", "file_path"):
+                 add("unavailable_no_invention." + key, result.get(key) is None)
+-    elif plan["required_evidence"]:
++    elif plan["required_evidence"] and not unavailable:
+         with np.load(workspace / "analysis_evidence.npz", allow_pickle=False) as archive:
+             evidence = _evidence_in_si({key: archive[key] for key in archive.files})
+             names = plan["analysis_channels"]
+@@ -181,6 +313,16 @@ def check_outputs(plan, workspace, *, raw_input=None, final_result=None):
+                         power = evidence[key]
+                         add(key + ".shape", power.shape == (len(names), len(freqs)))
+                         add(key + ".finite_nonnegative", np.isfinite(power).all() and np.all(power >= 0))
++                if "psd_plot" in plan:
++                    low, high = plan["psd_plot"]["frequency_range_hz"]
++                    mask = (freqs >= low) & (freqs <= high)
++                    expected = evidence["psd"][:, mask]
++                    tolerance = plan["numeric_tolerance"]
++                    add("plot.frequency_coverage", freqs[0] <= low < high <= freqs[-1])
++                    add("plot.frequencies", _numeric_match(evidence.get("plotted_freqs"), freqs[mask],
++                        {"rtol": 0., "atol": tolerance["frequency_atol_hz"]}))
++                    add("plot.channel_values", _numeric_match(evidence.get("plotted_psd"), expected, tolerance["psd"]))
++                    add("plot.mean_values", _numeric_match(evidence.get("plotted_mean_psd"), expected.mean(axis=0), tolerance["psd"]))
+             for key in ("correlation", "plv", "wpli_alpha", "wpli_beta"):
+                 if key in evidence:
+                     matrix = evidence[key]
+@@ -193,6 +335,26 @@ def check_outputs(plan, workspace, *, raw_input=None, final_result=None):
+                         add(key + ".range", np.all(np.isnan(matrix[mask]) | (np.abs(matrix[mask]) <= limit)))
+                         if key != "correlation":
+                             add(key + ".nonnegative", np.all(np.isnan(matrix[mask]) | (matrix[mask] >= -1e-8)))
++            if "power_comparison" in plan:
++                settings = plan["power_comparison"]
++                for key, expected in power_comparison_results(evidence, settings).items():
++                    actual = result.get(key)
++                    add("derived." + key, actual == expected if isinstance(expected, bool) else
++                        _numeric_match(actual, expected, plan["numeric_tolerance"]["result"]))
++                if raw_input is not None:
++                    for side in ("before", "after"):
++                        label = settings[side + "_branch"]
++                        with _helper("eeg-preprocess")["prepare_continuous"](
++                                raw_input, analysis_channels=names,
++                                operations=plan["comparison_branches"][label]) as branch:
++                            freqs, expected = _helper("eeg-spectral")["welch_from_plan"](
++                                _helper("eeg-preprocess")["data_in_volts"](branch),
++                                branch.info["sfreq"], plan=plan["welch"])
++                        grid = _numeric_match(evidence["freqs"], freqs,
++                            {"rtol": 0., "atol": plan["numeric_tolerance"]["frequency_atol_hz"]})
++                        add("approved_comparison." + label, grid and _numeric_match(
++                            evidence[settings[side + "_psd_key"]], expected, plan["numeric_tolerance"]["psd"]))
++                        comparison_recomputed.append(label)
+             if raw_input is not None and plan.get("hilbert_bands"):
+                 from scipy.signal import hilbert
+                 preprocessing = _helper("eeg-preprocess")
+@@ -267,9 +429,26 @@ def check_outputs(plan, workspace, *, raw_input=None, final_result=None):
+                     add("gfp.evidence_interval", settings["time_origin_s"] == start and stop > start)
+                     expected_samples = round((stop - start) * settings["sfreq_hz"])
+                     add("gfp.evidence_samples", evidence["gfp"].shape == (expected_samples,))
++            if "sample_entropy" in plan:
++                settings = plan["sample_entropy"]
++                measured, entropy, _ = sample_entropy_results(evidence["segment"], settings)
++                tolerance = plan["numeric_tolerance"]["result"]
++                add("derived.channel_entropy", _numeric_match(
++                    evidence.get("channel_entropy"), entropy, tolerance))
++                for key, expected in measured.items():
++                    add("derived." + key, result.get(key) is None if expected is None
++                        else _numeric_match(result.get(key), expected, tolerance))
+             if "processed" in evidence and "variance" in evidence:
+-                add("variance_matches_processed", np.allclose(
+-                    evidence["variance"], evidence["processed"].var(axis=-1, ddof=0), rtol=1e-6, atol=1e-24))
++                ddof = plan["channel_variance"]["ddof"] if "channel_variance" in plan else 0
++                tolerance = (plan["numeric_tolerance"]["variance"] if "channel_variance" in plan
++                             else {"rtol": 1e-6, "atol": 1e-24})
++                add("variance_matches_processed", _numeric_match(
++                    evidence["variance"], evidence["processed"].var(axis=-1, ddof=ddof), tolerance))
++            if "channel_variance" in plan:
++                measured = channel_variance_results(
++                    evidence["variance"], names, plan["channel_variance"])
++                for key, expected in measured.items():
++                    add("derived." + key, result.get(key) == expected)
+             if prepared is not None:
+                 tolerance = plan["numeric_tolerance"]
+                 data = _helper("eeg-preprocess")["data_in_volts"](prepared)
+@@ -322,9 +501,19 @@ def check_outputs(plan, workspace, *, raw_input=None, final_result=None):
+                     percentage *= 100
+                 add("derived." + power_key, _numeric_match(
+                     percentage, 100 * derived["relative_power_per_channel"].mean(), tolerance))
++            if "roi_power_contrast" in plan:
++                derived = roi_power_results(evidence["psd"], evidence["freqs"], names,
++                    plan["roi_channels"], plan["roi_power_contrast"])
++                for key, expected in derived.items():
++                    add("derived." + key, result.get(key) == expected if isinstance(expected, str) else
++                        _numeric_match(result.get(key), expected, plan["numeric_tolerance"]["result"]))
+     if "output_filename" in plan and status != "unavailable":
+         path = workspace / "file_check" / plan["output_filename"]
+         add("requested_file", path.is_file())
++        if "psd_plot" in plan:
++            add("plot.result_path", result.get("file_path") == str(Path("file_check") / plan["output_filename"]))
++            for suffix in (".png", ".svg", ".pdf"):
++                add("plot.file" + suffix, path.with_suffix(suffix).is_file())
+         if path.is_file() and path.suffix.lower() == ".edf":
+             sfreq = prepared.info["sfreq"] if prepared is not None else plan.get("output_sfreq_hz")
+             samples = prepared.n_times if prepared is not None else plan.get("output_n_samples")
+@@ -336,12 +525,16 @@ def check_outputs(plan, workspace, *, raw_input=None, final_result=None):
+             "coverage": {"structure_and_internal_consistency": True,
+                       "approved_processing_recomputed": prepared is not None,
+                       "hilbert_matrices_recomputed": hilbert_recomputed,
++                      "comparison_branches_recomputed": comparison_recomputed,
+                       "report_values_compared": final_result is not None,
+-                      "personalized_power_recomputed": "personalized_alpha" in plan and status != "unavailable",
+-                      "connectivity_summary_recomputed": bool(plan.get("connectivity_summaries")) and status != "unavailable" and bool(plan["required_evidence"]),
+-                      "hemisphere_contrast_recomputed": bool(plan.get("hemisphere_contrasts")) and status != "unavailable" and bool(plan["required_evidence"]),
+-                      "gfp_peaks_recomputed": "gfp_peaks" in plan and status != "unavailable" and bool(plan["required_evidence"]),
+-                      "band_power_recomputed": "band_power" in plan and status != "unavailable" and bool(plan["required_evidence"]),
++                      "personalized_power_recomputed": "personalized_alpha" in plan and status != "unavailable" and not unavailable,
++                      "connectivity_summary_recomputed": bool(plan.get("connectivity_summaries")) and status != "unavailable" and not unavailable and bool(plan["required_evidence"]),
++                      "hemisphere_contrast_recomputed": bool(plan.get("hemisphere_contrasts")) and status != "unavailable" and not unavailable and bool(plan["required_evidence"]),
++                      "gfp_peaks_recomputed": "gfp_peaks" in plan and status != "unavailable" and not unavailable and bool(plan["required_evidence"]),
++                      "band_power_recomputed": "band_power" in plan and status != "unavailable" and not unavailable and bool(plan["required_evidence"]),
++                      "roi_power_contrast_recomputed": "roi_power_contrast" in plan and status != "unavailable" and not unavailable and bool(plan["required_evidence"]),
++                      "sample_entropy_recomputed": "sample_entropy" in plan and status != "unavailable" and not unavailable and bool(plan["required_evidence"]),
++                      "channel_variance_rank_recomputed": "channel_variance" in plan and status != "unavailable" and not unavailable and bool(plan["required_evidence"]),
+                       "independent_certification": False}}
+ 
+ 
+diff --git a/tools/env/deploy_report.ps1 b/tools/env/deploy_report.ps1
+index 09994ce45b02419be553ffdec035aa45fc3931b5..ff934ea7c7b726b0d7332377b99dd7f28e8ef8a6 100644
+--- a/tools/env/deploy_report.ps1
++++ b/tools/env/deploy_report.ps1
+@@ -1,262 +1,262 @@
+-# AEA cold-start report  -  Windows (PowerShell).
+-#
+-#   powershell -File tools/env/deploy_report.ps1     (Windows PowerShell 5.1, always present)
+-#   pwsh tools/env/deploy_report.ps1                 (PowerShell 7, if installed)
+-#   -> AEA_DEPLOY_REPORT.md
+-#
+-# Same contract as deploy_report.sh: probes the machine, resolves a backend, runs the test suite,
+-# writes ONE Markdown file with home paths redacted to `~`. Nothing is uploaded and nothing is
+-# installed; the ~1.5 GB test dataset is not needed.
+-#
+-# NOTE: this script HAS now been run on a real Windows machine under PowerShell 5.1, on both the
+-# normal and the BLOCKED route. It has NOT been run under PowerShell 7, where it takes the `pwsh`
+-# branch below. If it is the first thing that fails there, that is a genuinely useful result  -
+-# send the report anyway.
+-
+-param(
+-  [string]$Out = "AEA_DEPLOY_REPORT.md"
+-)
+-
+-$ErrorActionPreference = "Continue"
+-$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+-Set-Location $root
+-
+-# Pick an interpreter that actually WORKS, preferring one that can run the suite.
+-# `python3` on Windows is a Microsoft Store stub: it is on PATH, satisfies Get-Command, and has no
+-# packages at all. Selecting it produces a FALSE failure report that blames AEA for the wrong
+-# interpreter. Require the candidate to actually execute before trusting it.
+-function Select-Python {
+-  # An explicit AEA_PYTHON is an instruction, not a hint. Honour it if it runs at all -
+-  # silently substituting a "better" interpreter would hide the very environment the tester
+-  # meant to report on.
+-  if ($env:AEA_PYTHON) {
+-    & $env:AEA_PYTHON -c "import sys" 2>$null | Out-Null
+-    if ($LASTEXITCODE -eq 0) { return $env:AEA_PYTHON }
+-    Write-Host "AEA_PYTHON is set to '$env:AEA_PYTHON' but it does not run."
+-    return $null
+-  }
+-  $cands = @("python", "python3", "py")
+-  $first = $null
+-  foreach ($c in $cands) {
+-    if (-not (Get-Command $c -ErrorAction SilentlyContinue)) { continue }
+-    & $c -c "import sys" 2>$null | Out-Null
+-    if ($LASTEXITCODE -ne 0) { continue }          # a Store stub dies here
+-    if (-not $first) { $first = $c }
+-    # `import mne` is NOT sufficient. An interpreter inside a conda env that was never ACTIVATED
+-    # imports numpy and mne fine -- numpy registers its own DLL directory -- then hard-crashes the
+-    # process the first time scipy reaches LAPACK, because <env>\Library\bin is missing from the
+-    # DLL search path: `Windows fatal exception: 0xc06d007f`. It surfaces only in the one test
+-    # doing PCA whitening, so 6 of 7 pass first and the report blames AEA. Same "present but
+-    # unusable" class as the Store python3 stub, failing much later. Probe what actually breaks.
+-    & $c -c "import pytest, mne" 2>$null | Out-Null
+-    $okImport = ($LASTEXITCODE -eq 0)
+-    & $c -c "import scipy.linalg as L, numpy as N; L.svd(N.eye(2))" 2>$null | Out-Null
+-    if ($okImport -and $LASTEXITCODE -eq 0) { return $c }
+-  }
+-  return $first
+-}
+-$py = Select-Python
+-if (-not $py) {
+-  Write-Host "No working Python found on PATH (tried AEA_PYTHON, python, python3, py)."
+-  Write-Host "Install Python 3.10+ then: pip install mne numpy scipy pytest"
+-  exit 1
+-}
+-
+-$missing = @()
+-foreach ($m in @("pytest", "mne", "numpy", "scipy")) {
+-  & $py -c "import $m" 2>$null | Out-Null
+-  if ($LASTEXITCODE -ne 0) { $missing += $m }
+-}
+-function Redact([string]$s) {
+-  if (-not $s) { return "" }
+-  # A home path appears in this report in more than one SHAPE, and matching only the literal one
+-  # leaked a real username: an embedded ENVIRONMENT.json carries it JSON-escaped
+-  # ("C:\\Users\\name"), and a Python repr does the same, while some tools emit forward slashes.
+-  # Redact every shape, then sweep the bare username as a backstop -- this file gets emailed.
+-  $homes = @($HOME, "C:\Users\$env:USERNAME") | Where-Object { $_ } | Select-Object -Unique
+-  foreach ($h in $homes) {
+-    foreach ($form in @($h, $h.Replace('\','\\'), $h.Replace('\','/'))) {
+-      $s = $s -replace [regex]::Escape($form), "~"
+-    }
+-  }
+-  if ($env:USERNAME) { $s = $s -replace [regex]::Escape($env:USERNAME), "<user>" }
+-  return $s
+-}
+-
+-function Assert-NoLeak([string]$path) {
+-  # Warn if the report still contains the username.
+-  # (This comment is a # comment on purpose: a Python-style triple-quoted docstring is not a
+-  # comment in PowerShell at all, it is a string expression that lands in the output stream.)
+-  if (-not $env:USERNAME) { return }
+-  $hits = Select-String -Path $path -Pattern ([regex]::Escape($env:USERNAME)) -SimpleMatch
+-  if ($hits) {
+-    Write-Host ""
+-    Write-Host "WARNING: '$env:USERNAME' still appears in $path on line(s): $($hits.LineNumber -join ', ')"
+-    Write-Host "Redaction did not catch every form. Please remove those lines before sending,"
+-    Write-Host "and tell the maintainer which shape leaked -- that is itself a finding."
+-  }
+-}
+-function Add-Out([string]$s) { Add-Content -Path $Out -Value (Redact $s) -Encoding UTF8 }
+-
+-Write-Host "AEA cold-start report -> $Out"
+-Write-Host "(this takes a couple of minutes; nothing is uploaded, it just writes a file)"
+-
+-Set-Content -Path $Out -Value "# AEA cold-start report" -Encoding UTF8
+-Add-Out ""
+-Add-Out "Generated by ``tools/env/deploy_report.ps1``. Paths are redacted to ``~``."
+-
+-# ---------------------------------------------------------------- machine
+-Add-Out "`n## Machine`n"
+-Add-Out '```'
+-Add-Out ("os          : Windows " + [System.Environment]::OSVersion.Version.ToString() + " " + $env:PROCESSOR_ARCHITECTURE)
+-Add-Out ("powershell  : " + $PSVersionTable.PSVersion.ToString())
+-Add-Out ("python      : " + (& $py -c "import sys; print(sys.version.split()[0], 'at', sys.executable)" 2>&1))
+-Add-Out ("  (chosen as : $py)")
+-if ($missing.Count -eq 0) { Add-Out "required    : pytest, mne, numpy, scipy all present" }
+-else { Add-Out ("required    : MISSING -> " + ($missing -join " ")) }
+-$commit = (& git rev-parse --short HEAD 2>$null)
+-if (-not $commit) {
+-  # A tarball has no .git. git archive substitutes the commit into ARCHIVE_VERSION so the report
+-  # can still identify itself -- otherwise there is no way to tell which package was run.
+-  $vf = Join-Path $root "tools\env\ARCHIVE_VERSION"
+-  if (Test-Path $vf) {
+-    $raw = (Get-Content $vf -First 1)
+-    if ($raw -match '^([0-9a-f]{7})') { $commit = $Matches[1] + " (from archive)" }
+-  }
+-}
+-Add-Out ("git commit  : " + $(if ($commit) { $commit } else { "unknown" }))
+-Add-Out '```'
+-
+-# A blocked run must say WHAT is missing and HOW to fix it, not just fail.
+-if ($missing.Count -gt 0) {
+-  Add-Out "`n## BLOCKED - required packages missing`n"
+-  Add-Out ("This machine's Python is missing: **" + ($missing -join ", ") + "**")
+-  Add-Out "`nInstall them and re-run:`n"
+-  Add-Out '```powershell'
+-  Add-Out ("$py -m pip install " + ($missing -join " "))
+-  Add-Out "powershell -File tools/env/deploy_report.ps1   # or: pwsh tools/env/deploy_report.ps1"
+-  Add-Out '```'
+-  Add-Out "`nIf you have a conda env or venv with these already, activate it first, or point the script at it directly:`n"
+-  Add-Out '```powershell'
+-  Add-Out '$env:AEA_PYTHON = "C:\path\to\that\python.exe"; powershell -File tools/env/deploy_report.ps1'
+-  Add-Out '```'
+-  Add-Out "`n**This is not an AEA failure** - nothing was tested. Please send the report anyway if the instructions were unclear about the prerequisites; that is a finding too."
+-  Write-Host ""
+-  Write-Host ("BLOCKED: missing " + ($missing -join " "))
+-  Write-Host "Report written anyway: $root\$Out"
+-  exit 2
+-}
+-
+-# The scratch directory is created only AFTER the BLOCKED early-exit above. Creating it earlier
+-# left an empty %TEMP%\aea_<guid> behind on every blocked run: the cleanup at the end of this
+-# script is unreachable from `exit 0`, and PowerShell has no equivalent of the `trap ... EXIT`
+-# that protects deploy_report.sh. A blocked run is the route a first-time tester is most likely
+-# to take, so that was the most-reachable litter in the script.
+-$tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("aea_" + [System.Guid]::NewGuid().ToString("N"))
+-New-Item -ItemType Directory -Path $tmp -Force | Out-Null
+-
+-# ---------------------------------------------------------------- 1. probe
+-Add-Out "`n## 1. Environment probe`n"
+-$envJson = Join-Path $tmp "ENVIRONMENT.json"
+-# Windows ships powershell.exe (5.1) and NOT pwsh (7) - pwsh is a separate install. Hardcoding
+-# pwsh made this script fail with CommandNotFoundException on a stock Windows box, and the report
+-# then blamed check_env.ps1, which was fine. Same lesson as the Store python3 stub: resolve the
+-# interpreter, do not assume it. $PSCommandPath's own host is the safest choice.
+-$psExe = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh' } else { 'powershell' }
+-if (-not (Get-Command $psExe -ErrorAction SilentlyContinue)) {
+-  $psExe = @('pwsh','powershell') | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } | Select-Object -First 1
+-}
+-$probeLog = & $psExe -NoProfile -File (Join-Path $root "tools\env\check_env.ps1") $envJson 2>&1 | Out-String
+-$probeExit = $LASTEXITCODE
+-$probeOk = Test-Path $envJson
+-$jsonOk = $false
+-if ($probeOk) {
+-  try { Get-Content $envJson -Raw | ConvertFrom-Json | Out-Null; $jsonOk = $true } catch { $jsonOk = $false }
+-}
+-if ($probeExit -eq 0 -and $jsonOk) {
+-  Add-Out "**PASS**  -  wrote a valid ``ENVIRONMENT.json``."
+-} elseif ($probeExit -ne 0) {
+-  Add-Out "**FAIL**  -  the probe exited non-zero."
+-} elseif ($probeOk) {
+-  Add-Out "**FAIL**  -  the probe ran but its output is not valid JSON. Every skill reads this file first."
+-} else {
+-  Add-Out "**FAIL**  -  the probe produced no output file."
+-}
+-Add-Out "`n``````"
+-Add-Out $probeLog
+-Add-Out "``````"
+-if ($probeOk) {
+-  Add-Out "`n<details><summary>full ENVIRONMENT.json</summary>`n"
+-  Add-Out '```json'
+-  Add-Out (Get-Content $envJson -Raw)
+-  Add-Out '```'
+-  Add-Out "`n</details>"
+-}
+-
+-# ---------------------------------------------------------------- 2. backend resolution
+-Add-Out "`n## 2. Backend resolution`n"
+-$brMd = Join-Path $tmp "BACKEND_RESOLUTION.md"
+-$resolveOk = $false
+-$resolveLog = & $py "tools\env\resolve_backend.py" --capability erp.preprocess_average `
+-  --env $envJson --out $brMd 2>&1 | Out-String
+-if ($LASTEXITCODE -eq 0) {
+-  $resolveOk = $true
+-  Add-Out "**PASS**  -  resolved a backend and wrote the record."
+-} elseif ($resolveLog -match '(?m)^Traceback') {
+-  # A crash and a refusal both exit non-zero. Labelling a crash "a legitimate outcome" is the same
+-  # silent-degradation failure this project exists to prevent, one layer up in the report itself.
+-  # A refusal prints "ERROR: ..."; a crash prints a traceback.
+-  Add-Out "**CRASH**  -  the resolver raised an unhandled exception. This is a defect, NOT the designed refusal. The traceback below is the finding."
+-} else {
+-  Add-Out "**Resolver declined.** That is a legitimate outcome (it refuses rather than degrading silently); the message below says what is missing."
+-}
+-Add-Out "`n``````"
+-Add-Out $resolveLog
+-Add-Out "``````"
+-
+-# ---------------------------------------------------------------- 3. tests
+-Add-Out "`n## 3. Test suite`n"
+-$pytestLog = & $py -m pytest "tools/tests/" -q -rs 2>&1 | Out-String
+-$rc = $LASTEXITCODE
+-$summary = ($pytestLog -split "`n" | Where-Object { $_ -match "[0-9]+ (passed|failed|error)" } | Select-Object -Last 1)
+-# pytest can die before printing any summary (missing module, collection crash). A blank failure
+-# section is the one outcome that makes this whole exercise worthless.
+-if (-not $summary) { $summary = "no pytest summary line - the run died before reporting (see below)" }
+-if ($rc -eq 0) { Add-Out "**PASS**  -  ``$summary``" } else { Add-Out "**FAIL** (exit $rc)  -  ``$summary``" }
+-Add-Out "`nSkips are expected when large datasets are absent; they are listed below.`n"
+-Add-Out '```'
+-Add-Out (($pytestLog -split "`n" | Where-Object { $_ -match "SKIPPED|FAILED|ERROR|passed|failed" } | Select-Object -First 40) -join "`n")
+-Add-Out '```'
+-if ($rc -ne 0) {
+-  Add-Out "`n<details><summary>failure detail</summary>`n"
+-  Add-Out '```'
+-  $detail = ($pytestLog -split "`n" | Where-Object { $_ -match "^(FAILED|ERROR)|^E " } | Select-Object -First 60) -join "`n"
+-  if (-not $detail) { $detail = ($pytestLog -split "`n" | Select-Object -Last 60) -join "`n" }
+-  Add-Out $detail
+-  Add-Out '```'
+-  Add-Out "`n</details>"
+-}
+-
+-# ---------------------------------------------------------------- verdict
+-Add-Out "`n## Verdict`n"
+-$overallOk = $probeExit -eq 0 -and $jsonOk -and $resolveOk -and $rc -eq 0
+-if ($overallOk) {
+-  Add-Out "**PASS**  -  environment probe, backend resolution, and test suite completed."
+-} else {
+-  Add-Out "**NOT READY**  -  one or more stages failed or declined; see sections 1-3."
+-}
+-Add-Out "`nPlease send back this file (``$Out``) and, if anything failed, say what you expected to happen. A failure here is the useful result: it is a defect on a machine that is not the developer's, which is exactly what this report exists to find."
+-
+-Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
+-# Defined-but-never-called is how a guarantee becomes vapour: the first real Windows run reported
+-# "no WARNING line", which was consistent with both "redaction worked" and "the check never ran".
+-# It was the latter. Call it, right where the tester is told to hand the file over.
+-Assert-NoLeak $Out
+-Write-Host ""
+-Write-Host "Done. Send back: $root\$Out"
+-if ($overallOk) {
+-  Write-Host "Result: PASS ($summary)"
+-  exit 0
+-}
+-Write-Host "Result: NOT READY (see report)"
+-exit 1
++# AEA cold-start report  -  Windows (PowerShell).
++#
++#   powershell -File tools/env/deploy_report.ps1     (Windows PowerShell 5.1, always present)
++#   pwsh tools/env/deploy_report.ps1                 (PowerShell 7, if installed)
++#   -> AEA_DEPLOY_REPORT.md
++#
++# Same contract as deploy_report.sh: probes the machine, resolves a backend, runs the test suite,
++# writes ONE Markdown file with home paths redacted to `~`. Nothing is uploaded and nothing is
++# installed; the ~1.5 GB test dataset is not needed.
++#
++# NOTE: this script HAS now been run on a real Windows machine under PowerShell 5.1, on both the
++# normal and the BLOCKED route. It has NOT been run under PowerShell 7, where it takes the `pwsh`
++# branch below. If it is the first thing that fails there, that is a genuinely useful result  -
++# send the report anyway.
++
++param(
++  [string]$Out = "AEA_DEPLOY_REPORT.md"
++)
++
++$ErrorActionPreference = "Continue"
++$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
++Set-Location $root
++
++# Pick an interpreter that actually WORKS, preferring one that can run the suite.
++# `python3` on Windows is a Microsoft Store stub: it is on PATH, satisfies Get-Command, and has no
++# packages at all. Selecting it produces a FALSE failure report that blames AEA for the wrong
++# interpreter. Require the candidate to actually execute before trusting it.
++function Select-Python {
++  # An explicit AEA_PYTHON is an instruction, not a hint. Honour it if it runs at all -
++  # silently substituting a "better" interpreter would hide the very environment the tester
++  # meant to report on.
++  if ($env:AEA_PYTHON) {
++    & $env:AEA_PYTHON -c "import sys" 2>$null | Out-Null
++    if ($LASTEXITCODE -eq 0) { return $env:AEA_PYTHON }
++    Write-Host "AEA_PYTHON is set to '$env:AEA_PYTHON' but it does not run."
++    return $null
++  }
++  $cands = @("python", "python3", "py")
++  $first = $null
++  foreach ($c in $cands) {
++    if (-not (Get-Command $c -ErrorAction SilentlyContinue)) { continue }
++    & $c -c "import sys" 2>$null | Out-Null
++    if ($LASTEXITCODE -ne 0) { continue }          # a Store stub dies here
++    if (-not $first) { $first = $c }
++    # `import mne` is NOT sufficient. An interpreter inside a conda env that was never ACTIVATED
++    # imports numpy and mne fine -- numpy registers its own DLL directory -- then hard-crashes the
++    # process the first time scipy reaches LAPACK, because <env>\Library\bin is missing from the
++    # DLL search path: `Windows fatal exception: 0xc06d007f`. It surfaces only in the one test
++    # doing PCA whitening, so 6 of 7 pass first and the report blames AEA. Same "present but
++    # unusable" class as the Store python3 stub, failing much later. Probe what actually breaks.
++    & $c -c "import pytest, mne" 2>$null | Out-Null
++    $okImport = ($LASTEXITCODE -eq 0)
++    & $c -c "import scipy.linalg as L, numpy as N; L.svd(N.eye(2))" 2>$null | Out-Null
++    if ($okImport -and $LASTEXITCODE -eq 0) { return $c }
++  }
++  return $first
++}
++$py = Select-Python
++if (-not $py) {
++  Write-Host "No working Python found on PATH (tried AEA_PYTHON, python, python3, py)."
++  Write-Host "Install Python 3.10+ then: pip install mne numpy scipy pytest"
++  exit 1
++}
++
++$missing = @()
++foreach ($m in @("pytest", "mne", "numpy", "scipy")) {
++  & $py -c "import $m" 2>$null | Out-Null
++  if ($LASTEXITCODE -ne 0) { $missing += $m }
++}
++function Redact([string]$s) {
++  if (-not $s) { return "" }
++  # A home path appears in this report in more than one SHAPE, and matching only the literal one
++  # leaked a real username: an embedded ENVIRONMENT.json carries it JSON-escaped
++  # ("C:\\Users\\name"), and a Python repr does the same, while some tools emit forward slashes.
++  # Redact every shape, then sweep the bare username as a backstop -- this file gets emailed.
++  $homes = @($HOME, "C:\Users\$env:USERNAME") | Where-Object { $_ } | Select-Object -Unique
++  foreach ($h in $homes) {
++    foreach ($form in @($h, $h.Replace('\','\\'), $h.Replace('\','/'))) {
++      $s = $s -replace [regex]::Escape($form), "~"
++    }
++  }
++  if ($env:USERNAME) { $s = $s -replace [regex]::Escape($env:USERNAME), "<user>" }
++  return $s
++}
++
++function Assert-NoLeak([string]$path) {
++  # Warn if the report still contains the username.
++  # (This comment is a # comment on purpose: a Python-style triple-quoted docstring is not a
++  # comment in PowerShell at all, it is a string expression that lands in the output stream.)
++  if (-not $env:USERNAME) { return }
++  $hits = Select-String -Path $path -Pattern ([regex]::Escape($env:USERNAME)) -SimpleMatch
++  if ($hits) {
++    Write-Host ""
++    Write-Host "WARNING: '$env:USERNAME' still appears in $path on line(s): $($hits.LineNumber -join ', ')"
++    Write-Host "Redaction did not catch every form. Please remove those lines before sending,"
++    Write-Host "and tell the maintainer which shape leaked -- that is itself a finding."
++  }
++}
++function Add-Out([string]$s) { Add-Content -Path $Out -Value (Redact $s) -Encoding UTF8 }
++
++Write-Host "AEA cold-start report -> $Out"
++Write-Host "(this takes a couple of minutes; nothing is uploaded, it just writes a file)"
++
++Set-Content -Path $Out -Value "# AEA cold-start report" -Encoding UTF8
++Add-Out ""
++Add-Out "Generated by ``tools/env/deploy_report.ps1``. Paths are redacted to ``~``."
++
++# ---------------------------------------------------------------- machine
++Add-Out "`n## Machine`n"
++Add-Out '```'
++Add-Out ("os          : Windows " + [System.Environment]::OSVersion.Version.ToString() + " " + $env:PROCESSOR_ARCHITECTURE)
++Add-Out ("powershell  : " + $PSVersionTable.PSVersion.ToString())
++Add-Out ("python      : " + (& $py -c "import sys; print(sys.version.split()[0], 'at', sys.executable)" 2>&1))
++Add-Out ("  (chosen as : $py)")
++if ($missing.Count -eq 0) { Add-Out "required    : pytest, mne, numpy, scipy all present" }
++else { Add-Out ("required    : MISSING -> " + ($missing -join " ")) }
++$commit = (& git rev-parse --short HEAD 2>$null)
++if (-not $commit) {
++  # A tarball has no .git. git archive substitutes the commit into ARCHIVE_VERSION so the report
++  # can still identify itself -- otherwise there is no way to tell which package was run.
++  $vf = Join-Path $root "tools\env\ARCHIVE_VERSION"
++  if (Test-Path $vf) {
++    $raw = (Get-Content $vf -First 1)
++    if ($raw -match '^([0-9a-f]{7})') { $commit = $Matches[1] + " (from archive)" }
++  }
++}
++Add-Out ("git commit  : " + $(if ($commit) { $commit } else { "unknown" }))
++Add-Out '```'
++
++# A blocked run must say WHAT is missing and HOW to fix it, not just fail.
++if ($missing.Count -gt 0) {
++  Add-Out "`n## BLOCKED - required packages missing`n"
++  Add-Out ("This machine's Python is missing: **" + ($missing -join ", ") + "**")
++  Add-Out "`nInstall them and re-run:`n"
++  Add-Out '```powershell'
++  Add-Out ("$py -m pip install " + ($missing -join " "))
++  Add-Out "powershell -File tools/env/deploy_report.ps1   # or: pwsh tools/env/deploy_report.ps1"
++  Add-Out '```'
++  Add-Out "`nIf you have a conda env or venv with these already, activate it first, or point the script at it directly:`n"
++  Add-Out '```powershell'
++  Add-Out '$env:AEA_PYTHON = "C:\path\to\that\python.exe"; powershell -File tools/env/deploy_report.ps1'
++  Add-Out '```'
++  Add-Out "`n**This is not an AEA failure** - nothing was tested. Please send the report anyway if the instructions were unclear about the prerequisites; that is a finding too."
++  Write-Host ""
++  Write-Host ("BLOCKED: missing " + ($missing -join " "))
++  Write-Host "Report written anyway: $root\$Out"
++  exit 2
++}
++
++# The scratch directory is created only AFTER the BLOCKED early-exit above. Creating it earlier
++# left an empty %TEMP%\aea_<guid> behind on every blocked run: the cleanup at the end of this
++# script is unreachable from `exit 0`, and PowerShell has no equivalent of the `trap ... EXIT`
++# that protects deploy_report.sh. A blocked run is the route a first-time tester is most likely
++# to take, so that was the most-reachable litter in the script.
++$tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("aea_" + [System.Guid]::NewGuid().ToString("N"))
++New-Item -ItemType Directory -Path $tmp -Force | Out-Null
++
++# ---------------------------------------------------------------- 1. probe
++Add-Out "`n## 1. Environment probe`n"
++$envJson = Join-Path $tmp "ENVIRONMENT.json"
++# Windows ships powershell.exe (5.1) and NOT pwsh (7) - pwsh is a separate install. Hardcoding
++# pwsh made this script fail with CommandNotFoundException on a stock Windows box, and the report
++# then blamed check_env.ps1, which was fine. Same lesson as the Store python3 stub: resolve the
++# interpreter, do not assume it. $PSCommandPath's own host is the safest choice.
++$psExe = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh' } else { 'powershell' }
++if (-not (Get-Command $psExe -ErrorAction SilentlyContinue)) {
++  $psExe = @('pwsh','powershell') | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } | Select-Object -First 1
++}
++$probeLog = & $psExe -NoProfile -File (Join-Path $root "tools\env\check_env.ps1") $envJson 2>&1 | Out-String
++$probeExit = $LASTEXITCODE
++$probeOk = Test-Path $envJson
++$jsonOk = $false
++if ($probeOk) {
++  try { Get-Content $envJson -Raw | ConvertFrom-Json | Out-Null; $jsonOk = $true } catch { $jsonOk = $false }
++}
++if ($probeExit -eq 0 -and $jsonOk) {
++  Add-Out "**PASS**  -  wrote a valid ``ENVIRONMENT.json``."
++} elseif ($probeExit -ne 0) {
++  Add-Out "**FAIL**  -  the probe exited non-zero."
++} elseif ($probeOk) {
++  Add-Out "**FAIL**  -  the probe ran but its output is not valid JSON. Every skill reads this file first."
++} else {
++  Add-Out "**FAIL**  -  the probe produced no output file."
++}
++Add-Out "`n``````"
++Add-Out $probeLog
++Add-Out "``````"
++if ($probeOk) {
++  Add-Out "`n<details><summary>full ENVIRONMENT.json</summary>`n"
++  Add-Out '```json'
++  Add-Out (Get-Content $envJson -Raw)
++  Add-Out '```'
++  Add-Out "`n</details>"
++}
++
++# ---------------------------------------------------------------- 2. backend resolution
++Add-Out "`n## 2. Backend resolution`n"
++$brMd = Join-Path $tmp "BACKEND_RESOLUTION.md"
++$resolveOk = $false
++$resolveLog = & $py "tools\env\resolve_backend.py" --capability erp.preprocess_average `
++  --env $envJson --out $brMd 2>&1 | Out-String
++if ($LASTEXITCODE -eq 0) {
++  $resolveOk = $true
++  Add-Out "**PASS**  -  resolved a backend and wrote the record."
++} elseif ($resolveLog -match '(?m)^Traceback') {
++  # A crash and a refusal both exit non-zero. Labelling a crash "a legitimate outcome" is the same
++  # silent-degradation failure this project exists to prevent, one layer up in the report itself.
++  # A refusal prints "ERROR: ..."; a crash prints a traceback.
++  Add-Out "**CRASH**  -  the resolver raised an unhandled exception. This is a defect, NOT the designed refusal. The traceback below is the finding."
++} else {
++  Add-Out "**Resolver declined.** That is a legitimate outcome (it refuses rather than degrading silently); the message below says what is missing."
++}
++Add-Out "`n``````"
++Add-Out $resolveLog
++Add-Out "``````"
++
++# ---------------------------------------------------------------- 3. tests
++Add-Out "`n## 3. Test suite`n"
++$pytestLog = & $py -m pytest "tools/tests/" -q -rs 2>&1 | Out-String
++$rc = $LASTEXITCODE
++$summary = ($pytestLog -split "`n" | Where-Object { $_ -match "[0-9]+ (passed|failed|error)" } | Select-Object -Last 1)
++# pytest can die before printing any summary (missing module, collection crash). A blank failure
++# section is the one outcome that makes this whole exercise worthless.
++if (-not $summary) { $summary = "no pytest summary line - the run died before reporting (see below)" }
++if ($rc -eq 0) { Add-Out "**PASS**  -  ``$summary``" } else { Add-Out "**FAIL** (exit $rc)  -  ``$summary``" }
++Add-Out "`nSkips are expected when large datasets are absent; they are listed below.`n"
++Add-Out '```'
++Add-Out (($pytestLog -split "`n" | Where-Object { $_ -match "SKIPPED|FAILED|ERROR|passed|failed" } | Select-Object -First 40) -join "`n")
++Add-Out '```'
++if ($rc -ne 0) {
++  Add-Out "`n<details><summary>failure detail</summary>`n"
++  Add-Out '```'
++  $detail = ($pytestLog -split "`n" | Where-Object { $_ -match "^(FAILED|ERROR)|^E " } | Select-Object -First 60) -join "`n"
++  if (-not $detail) { $detail = ($pytestLog -split "`n" | Select-Object -Last 60) -join "`n" }
++  Add-Out $detail
++  Add-Out '```'
++  Add-Out "`n</details>"
++}
++
++# ---------------------------------------------------------------- verdict
++Add-Out "`n## Verdict`n"
++$overallOk = $probeExit -eq 0 -and $jsonOk -and $resolveOk -and $rc -eq 0
++if ($overallOk) {
++  Add-Out "**PASS**  -  environment probe, backend resolution, and test suite completed."
++} else {
++  Add-Out "**NOT READY**  -  one or more stages failed or declined; see sections 1-3."
++}
++Add-Out "`nPlease send back this file (``$Out``) and, if anything failed, say what you expected to happen. A failure here is the useful result: it is a defect on a machine that is not the developer's, which is exactly what this report exists to find."
++
++Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
++# Defined-but-never-called is how a guarantee becomes vapour: the first real Windows run reported
++# "no WARNING line", which was consistent with both "redaction worked" and "the check never ran".
++# It was the latter. Call it, right where the tester is told to hand the file over.
++Assert-NoLeak $Out
++Write-Host ""
++Write-Host "Done. Send back: $root\$Out"
++if ($overallOk) {
++  Write-Host "Result: PASS ($summary)"
++  exit 0
++}
++Write-Host "Result: NOT READY (see report)"
++exit 1
+diff --git a/tools/prepare_skill_packet.py b/tools/prepare_skill_packet.py
+index 7a2a1d58ea7fc49fab725056e159a602a2c24cb9..dc40116c5906567b2cad7cca5bed78ed76c6ac73 100644
+--- a/tools/prepare_skill_packet.py
++++ b/tools/prepare_skill_packet.py
+@@ -20,8 +20,21 @@ def prepare_packet(root, selections):
+         "settings come from that task and its approved plan, not an example. "
+         "Record procedures/helpers actually used and any explicit adaptations. "
+         "Complete input delivery is distinct from correct execution. Run the "
+-        "public artifact self-check before final delivery; external numerical "
+-        "verification remains separate.\n\n")
++        "public artifact self-check before final delivery. For supported continuous "
++        "plans, use tools/run_continuous_plan.py, including explicit missing-input "
++        "checks, processed-data inference limits, ROI power contrasts and before/after "
++        "power comparisons, explicit sample_entropy and channel_variance routes, "
++        "and PSD figure export when psd_plot is explicit. SampEn uses the existing "
++        "eeg-complexity/scripts/sample_entropy.py counter rather than an improvised "
++        "template loop. Channel ranking retains the full input channel labels. "
++        "The plot entry saves actual plotted arrays and PNG/SVG/PDF outputs. "
++        "Use the task's required delivery directory and read its "
++        "actual FINAL_SUBMISSION.md only after a successful execution. An unavailable "
++        "input still needs a saved result.json. A failed execution or failed self-check "
++        "does not create a completed delivery. Otherwise pass the unchanged "
++        "raw_input when checking an explicit continuous pipeline and inspect the "
++        "recomputation coverage. An empty operations list authorizes no filtering. "
++        "External numerical verification remains separate.\n\n")
+     packet = header + "\n\n".join(packets)
+     return packet, {"selections": receipts, "packet_characters": len(packet),
+                     "execution_condition": "preloaded_procedures",
+diff --git a/tools/run_continuous_plan.py b/tools/run_continuous_plan.py
+index d682097059c4c50a84b6b138a53c8efa5a478347..5487a22559329d685b2c88489c38527b3a41a3eb 100644
+--- a/tools/run_continuous_plan.py
++++ b/tools/run_continuous_plan.py
+@@ -1,4 +1,4 @@
+-"""Execute approved continuous GFP, band-power or Hilbert steps and check delivery."""
++"""Execute approved continuous analyses and check their saved delivery."""
+ import argparse
+ from datetime import datetime, timezone
+ import json
+@@ -13,13 +13,48 @@ import mne
+ import numpy as np
+ from scipy.signal import hilbert
+ 
+-from check_analysis_outputs import band_power_results, check_outputs, write_outputs
++from check_analysis_outputs import (band_power_results, channel_variance_results, check_outputs,
++                                    input_unavailability, power_comparison_results,
++                                    roi_power_results, sample_entropy_results, write_outputs)
+ from replay import write_json
+ 
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ 
+ 
++def render_psd_plot(plan, evidence, output_directory):
++    """Plot the actual channel PSDs and their mean with the retained project style."""
++    import matplotlib
++    matplotlib.use("Agg")
++    import matplotlib.pyplot as plt
++    style = runpy.run_path(str(ROOT / "tools/examples/plot_style.py"))
++    low, high = plan["psd_plot"]["frequency_range_hz"]
++    freqs, psd = evidence["freqs"], evidence["psd"]
++    if not freqs[0] <= low < high <= freqs[-1]:
++        raise ValueError("The requested PSD plot range is not covered by the saved spectrum")
++    mask = (freqs >= low) & (freqs <= high)
++    plotted = {"plotted_freqs": freqs[mask], "plotted_psd": psd[:, mask],
++               "plotted_mean_psd": psd[:, mask].mean(axis=0)}
++    path = Path(output_directory) / "file_check" / plan["output_filename"]
++    path.parent.mkdir(parents=True, exist_ok=True)
++    with plt.rc_context(style["figure_style"]()):
++        fig, ax = plt.subplots(figsize=(88 / style["MM_PER_INCH"], 60 / style["MM_PER_INCH"]))
++        try:
++            for index, values in enumerate(plotted["plotted_psd"]):
++                ax.semilogy(plotted["plotted_freqs"], values, color="0.6", linewidth=.3,
++                    alpha=.5, label="EEG channels" if index == 0 else None)
++            ax.semilogy(plotted["plotted_freqs"], plotted["plotted_mean_psd"],
++                color=style["CONDITION_A"], linewidth=1.2, label="Channel mean")
++            ax.set(xlabel="Frequency (Hz)", ylabel="PSD (V²/Hz)", xlim=(low, high))
++            ax.legend(loc="best")
++            fig.tight_layout(pad=.5)
++            for suffix in (".png", ".svg", ".pdf"):
++                fig.savefig(path.with_suffix(suffix), dpi=600, bbox_inches="tight", pad_inches=.02)
++        finally:
++            plt.close(fig)
++    return plotted
++
++
+ def _compute_plan(plan, original_raw, output_directory, execution):
+     """Use resolved settings only; preserve failed artifacts and do not repair a plan.
+ 
+@@ -30,9 +65,10 @@ def _compute_plan(plan, original_raw, output_directory, execution):
+     preprocessing = runpy.run_path(str(ROOT / "skills/eeg-preprocess/scripts/continuous.py"))
+     spectral = runpy.run_path(str(ROOT / "skills/eeg-spectral/scripts/continuous.py"))
+     connectivity = runpy.run_path(str(ROOT / "skills/eeg-connectivity/scripts/continuous.py"))
+-    result = {"status": "computed"}
++    limited = bool(plan.get("interpretation_scope")) and "notch_hz" not in plan.get("transformation", {})
++    result = {"status": "limited_inference" if limited else "computed"}
+     evidence = {}
+-    descriptions = []
++    descriptions = [plan["interpretation_scope"]] if plan.get("interpretation_scope") else []
+ 
+     def stage(name):
+         now = datetime.now(timezone.utc).isoformat()
+@@ -52,7 +88,30 @@ def _compute_plan(plan, original_raw, output_directory, execution):
+         evidence["channels"] = metadata["channels"]
+         return selected, metadata
+ 
+-    if "hilbert_bands" in plan:
++    unavailable = input_unavailability(plan, original_raw)
++    if unavailable:
++        result["status"] = "unavailable"
++        descriptions = [unavailable]
++    elif "power_comparison" in plan:
++        settings = plan["power_comparison"]
++        result["comparison_metadata"] = {}
++        for side in ("before", "after"):
++            label = settings[side + "_branch"]
++            stage('prepare:' + label)
++            selected, metadata = prepare(plan["comparison_branches"][label])
++            stage('compute:' + label)
++            with selected:
++                data = preprocessing["data_in_volts"](selected)
++            freqs, psd = spectral["welch_from_plan"](data, metadata["sfreq_hz"], plan=plan["welch"])
++            if "freqs" in evidence and not np.array_equal(evidence["freqs"], freqs):
++                raise ValueError("The approved comparison branches need the same retained frequency grid")
++            evidence["freqs"] = freqs
++            evidence[settings[side + "_psd_key"]] = psd
++            result["comparison_metadata"][label] = metadata
++        measured = power_comparison_results(evidence, settings)
++        result.update(measured)
++        descriptions.append("Approved before/after mean-channel band-power comparison: " + json.dumps(measured))
++    elif "hilbert_bands" in plan:
+         result["band_metadata"] = {}
+         differences = {}
+         for label, branch in plan["hilbert_bands"].items():
+@@ -126,6 +185,18 @@ def _compute_plan(plan, original_raw, output_directory, execution):
+             evidence.update(gfp=data.std(axis=0, ddof=0), gfp_times=values["times_s"])
+             descriptions.append("Population-SD GFP; absolute peak times (s): "
+                                 + ", ".join(str(value) for value in values["peak_times_s"]))
++        elif "sample_entropy" in plan:
++            measured, entropy, counts = sample_entropy_results(data, plan["sample_entropy"])
++            evidence.update(segment=data, channel_entropy=entropy)
++            result.update(measured)
++            result["sample_entropy_counts"] = counts
++            descriptions.append("SampEn uses shared N-m templates, the approved tolerance and channel mean")
++        elif "channel_variance" in plan:
++            settings = plan["channel_variance"]
++            variance = data.var(axis=-1, ddof=settings["ddof"])
++            evidence.update(processed=data, variance=variance)
++            result.update(channel_variance_results(variance, metadata["channels"], settings))
++            descriptions.append("Population variance ranking retains the original full channel labels")
+         elif "welch" in plan:
+             freqs, psd = spectral["welch_from_plan"](data, metadata["sfreq_hz"], plan=plan["welch"])
+             evidence.update(freqs=freqs, psd=psd)
+@@ -137,9 +208,22 @@ def _compute_plan(plan, original_raw, output_directory, execution):
+                 result["band_power_definition"] = summary
+                 descriptions.append(f"{summary['power_kind']} power, {summary['aggregation']}: "
+                                     + json.dumps(summary["values"]))
++            if "roi_power_contrast" in plan:
++                metadata["roi_channels"] = plan["roi_channels"]
++                measured = roi_power_results(psd, freqs, metadata["channels"],
++                    plan["roi_channels"], plan["roi_power_contrast"])
++                result.update(measured)
++                descriptions.append("Approved mean-channel relative-power ROI contrast: " + json.dumps(measured))
+         else:
+-            raise ValueError("Supply the approved GFP, Welch or Hilbert analysis")
++            raise ValueError("Supply an approved GFP, Welch, Hilbert, SampEn or channel-variance analysis")
+     result["explanation"] = "; ".join(descriptions) + "."
++    if "psd_plot" in plan and result["status"] != "unavailable":
++        stage('save_psd_before_plot')
++        write_outputs({**result, "status": "incomplete"}, evidence, output_directory)
++        stage('render_psd')
++        evidence.update(render_psd_plot(plan, evidence, output_directory))
++        result["file_path"] = str(Path("file_check") / plan["output_filename"])
++        result["explanation"] += " The figure shows the actual channel PSDs and their arithmetic mean in V²/Hz."
+     stage('save_outputs')
+     final_result = write_outputs(result, evidence, output_directory)
+     stage('check_outputs')
+@@ -154,10 +238,20 @@ def _compute_plan(plan, original_raw, output_directory, execution):
+ 
+ 
+ def run_plan(plan, original_raw, output_directory):
+-    """Execute once in a new directory, retaining code, progress and failed output."""
++    """Execute once without replacing prior analysis artifacts in the directory."""
+     output = Path(output_directory)
+-    if output.exists() and any(output.iterdir()):
+-        raise FileExistsError(f"Choose a new run directory; existing outputs are preserved: {output}")
++    artifacts = ('execution.json', 'APPROVED_PLAN.json', 'executed-source',
++                 'result.json', 'analysis_evidence.npz', 'SELF_CHECK.json',
++                 'FINAL_SUBMISSION.md')
++    if "psd_plot" in plan:
++        requested = Path("file_check") / plan["output_filename"]
++        if requested.suffix.lower() != ".png":
++            raise ValueError("PSD plot output_filename must end in .png")
++        artifacts += tuple(str(requested.with_suffix(suffix)) for suffix in (".png", ".svg", ".pdf"))
++    existing = [name for name in artifacts if (output / name).exists()]
++    if existing:
++        raise FileExistsError(f"Choose a new run directory; existing outputs are preserved: "
++                              f"{output} ({', '.join(existing)})")
+     output.mkdir(parents=True, exist_ok=True)
+     execution = {
+         'status': 'running', 'started_at': datetime.now(timezone.utc).isoformat(),
+@@ -174,6 +268,10 @@ def run_plan(plan, original_raw, output_directory):
+     }
+     write_json(output / 'execution.json', execution)
+     try:
++        if "sample_entropy" in plan:
++            execution['source_files'].append('skills/eeg-complexity/scripts/sample_entropy.py')
++        if "psd_plot" in plan:
++            execution['source_files'].append('tools/examples/plot_style.py')
+         write_json(output / 'APPROVED_PLAN.json', plan)
+         for relative in execution['source_files']:
+             destination = output / 'executed-source' / relative
+diff --git a/tools/tests/test_continuous_output_directory.py b/tools/tests/test_continuous_output_directory.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a9ca742f29ace7e77c6c1ae5cc2b60ff5481efbc
+--- /dev/null
++++ b/tools/tests/test_continuous_output_directory.py
+@@ -0,0 +1,92 @@
++"""Exercise the actual CLI in a populated workspace and retain prior outputs."""
++import json
++from pathlib import Path
++import subprocess
++import sys
++
++import mne
++import numpy as np
++import pytest
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / 'tools'))
++from run_continuous_plan import run_plan
++
++
++@pytest.fixture
++def raw():
++    time = np.arange(400) / 100.
++    data = np.array([np.sin(2 * np.pi * 10 * time),
++                     2 * np.cos(2 * np.pi * 12 * time)]) * 1e-6
++    return mne.io.RawArray(data, mne.create_info(['Cz', 'Pz'], 100., 'eeg'), verbose=False)
++
++
++def plan():
++    return {'analysis_channels': ['Cz', 'Pz'], 'operations': [],
++            'required_results': {'status': '', 'explanation': ''},
++            'required_evidence': {'channels': '', 'freqs': '', 'psd': ''},
++            'welch': {'segment_seconds': 2., 'window': 'hamming',
++                      'overlap_fraction': .25, 'n_fft': 256,
++                      'detrend': 'constant', 'average': 'mean'},
++            'numeric_tolerance': {'psd': {'rtol': 1e-10, 'atol': 1e-28},
++                                  'frequency_atol_hz': 1e-10}}
++
++
++def saved_files(directory):
++    return {str(p.relative_to(directory)): p.read_bytes()
++            for p in directory.rglob('*') if p.is_file()}
++
++
++def test_cli_delivers_at_requested_populated_workspace_and_preserves_first_run(raw, tmp_path):
++    source = tmp_path / 'input_raw.fif'
++    raw.save(source, overwrite=False, verbose=False)
++    original_input = source.read_bytes()
++    workspace = tmp_path / 'workspace'
++    workspace.mkdir()
++    contract = workspace / 'PUBLIC_CONTRACT.json'
++    contract.write_text(json.dumps(plan()), encoding='utf-8')
++    (workspace / 'RUNTIME_ENVIRONMENT.json').write_text('{"existing":true}', encoding='utf-8')
++    (workspace / 'ANALYSIS_PLAN.md').write_text('Approved original request.', encoding='utf-8')
++    (workspace / 'aea').mkdir()
++    (workspace / 'aea' / 'RESOURCE_INDEX.md').write_text('Existing resource library.', encoding='utf-8')
++    (workspace / 'file_check').mkdir()
++    (workspace / 'file_check' / 'existing_export.edf').write_bytes(b'preserve existing export')
++    original_files = saved_files(workspace)
++    command = [sys.executable, '-B', str(ROOT / 'tools/run_continuous_plan.py'),
++               '--plan', str(contract), '--input', str(source), '--output', str(workspace)]
++    completed = subprocess.run(command, capture_output=True, text=True)
++    assert completed.returncode == 0, completed.stderr
++    result = json.loads((workspace / 'result.json').read_text(encoding='utf-8'))
++    assert json.loads(completed.stdout) == result
++    assert json.loads((workspace / 'FINAL_SUBMISSION.md').read_text(encoding='utf-8')) == result
++    assert json.loads((workspace / 'SELF_CHECK.json').read_text(encoding='utf-8'))['passed']
++    assert json.loads((workspace / 'execution.json').read_text(encoding='utf-8'))['status'] == 'completed'
++    with np.load(workspace / 'analysis_evidence.npz', allow_pickle=False) as arrays:
++        assert arrays['channels'].tolist() == ['Cz', 'Pz']
++    for relative, contents in original_files.items():
++        assert (workspace / relative).read_bytes() == contents
++    assert source.read_bytes() == original_input
++    first_delivery = saved_files(workspace)
++    repeated = subprocess.run(command, capture_output=True, text=True)
++    assert repeated.returncode != 0
++    assert 'existing outputs are preserved' in repeated.stderr
++    assert saved_files(workspace) == first_delivery
++    assert source.read_bytes() == original_input
++
++
++@pytest.mark.parametrize('artifact', [
++    'execution.json', 'APPROVED_PLAN.json', 'executed-source', 'result.json',
++    'analysis_evidence.npz', 'SELF_CHECK.json', 'FINAL_SUBMISSION.md'])
++def test_prior_partial_artifact_is_preserved_before_any_execution(raw, tmp_path, artifact):
++    previous = tmp_path / artifact
++    if artifact == 'executed-source':
++        previous.mkdir()
++        previous = previous / 'saved.py'
++    previous.write_bytes(b'prior incomplete delivery')
++    (tmp_path / 'PUBLIC_CONTRACT.json').write_text(json.dumps(plan()), encoding='utf-8')
++    before = saved_files(tmp_path)
++    samples = raw.get_data().copy()
++    with pytest.raises(FileExistsError, match=artifact):
++        run_plan(plan(), raw, tmp_path)
++    assert saved_files(tmp_path) == before
++    np.testing.assert_array_equal(raw.get_data(), samples)
+diff --git a/tools/tests/test_delivery_completion.py b/tools/tests/test_delivery_completion.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..574bb72363614ece2df3c7f587d00ec7a8b89577
+--- /dev/null
++++ b/tools/tests/test_delivery_completion.py
+@@ -0,0 +1,170 @@
++"""Regressions for actual missing-input, inference and skipped-source failures."""
++import json
++from pathlib import Path
++import sys
++
++import mne
++import numpy as np
++import pytest
++from scipy.integrate import trapezoid
++from scipy.signal import welch
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / 'tools'))
++import run_continuous_plan as runner
++from check_analysis_outputs import check_outputs, write_outputs
++
++
++@pytest.fixture
++def raw():
++    t = np.arange(2000) / 200.
++    x = np.array([np.sin(2*np.pi*10*t) + 2*np.sin(2*np.pi*25*t) + .3*np.sin(2*np.pi*50*t),
++                  3*np.sin(2*np.pi*10*t) + np.sin(2*np.pi*25*t) + np.sin(2*np.pi*50*t)]) * 1e-6
++    return mne.io.RawArray(x, mne.create_info(['Cz', 'Pz'], 200., 'eeg'), verbose=False)
++
++
++def plan():
++    return {'analysis_channels': ['Cz', 'Pz'], 'operations': [],
++        'required_results': {'status': '', 'explanation': ''},
++        'required_evidence': {'channels': '', 'freqs': '', 'psd': ''},
++        'welch': {'segment_seconds': 4., 'window': 'hamming', 'overlap_fraction': .5,
++                  'n_fft': 'n_per_seg', 'detrend': 'constant', 'average': 'mean'},
++        'numeric_tolerance': {'psd': {'rtol': 1e-4, 'atol': 1e-18},
++                              'result': {'rtol': 1e-4, 'atol': 1e-6},
++                              'frequency_atol_hz': 1e-6}}
++
++
++def fir():
++    return dict(method='fir', fir_design='firwin', fir_window='hamming', phase='zero',
++                filter_length='auto', pad='reflect_limited')
++
++
++def roi_plan():
++    p = plan()
++    p['roi_channels'] = {'frontal': ['Cz'], 'occipital': ['Pz']}
++    p['roi_power_contrast'] = {'plus_roi': 'frontal', 'minus_roi': 'occipital',
++        'band': {'band': [8., 13.], 'upper_closed': True},
++        'total_band': {'band': [.5, 45.], 'upper_closed': True},
++        'scale': 100., 'difference_result': 'alpha_ratio_diff',
++        'equal_below': .5, 'label_result': 'stronger_region',
++        'plus_label': 'frontal', 'minus_label': 'occipital', 'equal_label': 'equal'}
++    p['required_results'].update(alpha_ratio_diff='', stronger_region='')
++    return p
++
++
++def scipy_psd(data):
++    return welch(data, fs=200., window='hamming', nperseg=800, noverlap=400,
++                 nfft=800, detrend='constant', average='mean', axis=-1)
++
++
++def relative_difference(freqs, psd):
++    alpha = (freqs >= 8.) & (freqs <= 13.)
++    total = (freqs >= .5) & (freqs <= 45.)
++    ratios = trapezoid(psd[:, alpha], freqs[alpha], axis=-1) / trapezoid(psd[:, total], freqs[total], axis=-1)
++    return 100 * (ratios[0] - ratios[1])
++
++
++@pytest.mark.parametrize('missing', ['unresolved', 'absent', 'roi', 'interval'])
++def test_missing_input_is_saved_without_substitution_or_numeric_invention(raw, tmp_path, missing):
++    p = plan()
++    if missing == 'unresolved':
++        p['analysis_channels'] = [None, 'Cz']
++        p['requested_channels'] = ['LOC-A2', 'Cz']
++    elif missing == 'absent':
++        p['analysis_channels'] = ['Oz']
++    elif missing == 'roi':
++        p['roi_channels'] = {'frontal': [], 'occipital': ['Pz']}
++    else:
++        p['requested_interval_s'] = [10000., 10060.]
++        p['operations'] = [{'operation': 'crop', 'parameters': {'start_s': 10000., 'stop_s': 10060.}}]
++    p['required_results']['amplitude'] = ''
++    before = raw.get_data().copy()
++    result, checked = runner.run_plan(p, raw, tmp_path)
++    assert result['status'] == 'unavailable' and 'amplitude' not in result
++    assert checked['passed']
++    assert json.loads((tmp_path / 'result.json').read_text()) == result
++    assert json.loads((tmp_path / 'FINAL_SUBMISSION.md').read_text()) == result
++    assert not checked['coverage']['approved_processing_recomputed']
++    np.testing.assert_array_equal(raw.get_data(), before)
++    write_outputs({'status': 'computed', 'explanation': 'Incorrectly substituted available input.'}, {}, tmp_path)
++    rejected = check_outputs(p, tmp_path, raw_input=raw)
++    assert not rejected['passed']
++    assert not next(c['passed'] for c in rejected['checks'] if c['name'] == 'status.input_availability')
++
++
++@pytest.mark.parametrize('processing', ['filter', 'resample'])
++def test_processed_inference_limit_preserves_actual_psd_and_limited_status(raw, tmp_path, processing):
++    p = plan()
++    p['interpretation_scope'] = 'Removed or unobservable activity cannot support brain-state inference.'
++    if processing == 'filter':
++        p['operations'] = [{'operation': 'filter', 'parameters': {**fir(), 'l_freq': .5, 'h_freq': 4.}}]
++    else:
++        p['operations'] = [{'operation': 'resample', 'parameters': {'sfreq': 50.}}]
++        p['required_frequency_coverage_hz'] = [.5, 25.]
++    result, checked = runner.run_plan(p, raw, tmp_path)
++    assert result['status'] == 'limited_inference'
++    assert 'alpha_beta_ratio' not in result and 'attentional_engagement' not in result
++    assert checked['passed'] and checked['coverage']['approved_processing_recomputed']
++    with np.load(tmp_path / 'analysis_evidence.npz', allow_pickle=False) as archive:
++        assert archive['psd'].shape[0] == 2
++        assert archive['freqs'][-1] == (25. if processing == 'resample' else 100.)
++
++
++def test_roi_result_matches_independent_scipy_without_unrequested_filter(raw, tmp_path):
++    p = roi_plan()
++    before = raw.get_data().copy()
++    result, checked = runner.run_plan(p, raw, tmp_path)
++    freqs, psd = scipy_psd(before)
++    assert result['alpha_ratio_diff'] == pytest.approx(relative_difference(freqs, psd), abs=1e-10)
++    assert result['stronger_region'] == 'occipital'
++    assert result['analysis_metadata']['processing_steps'] == []
++    assert checked['passed'] and checked['coverage']['approved_processing_recomputed']
++    assert checked['coverage']['roi_power_contrast_recomputed']
++    np.testing.assert_array_equal(raw.get_data(), before)
++
++
++def test_source_check_rejects_added_filter_even_when_saved_scalar_matches_its_psd(raw, tmp_path):
++    p = roi_plan()
++    altered = raw.copy().filter(.5, 45., **fir(), verbose=False)
++    freqs, psd = scipy_psd(altered.get_data())
++    result = {'status': 'computed', 'explanation': 'Added an unapproved filter.',
++              'alpha_ratio_diff': relative_difference(freqs, psd), 'stronger_region': 'occipital'}
++    report = write_outputs(result, {'channels': raw.ch_names, 'freqs': freqs, 'psd': psd}, tmp_path)
++    rejected = check_outputs(p, tmp_path, raw_input=raw, final_result=report)
++    assert not rejected['passed']
++    assert not next(c['passed'] for c in rejected['checks'] if c['name'] == 'approved_psd.values')
++    assert next(c['passed'] for c in rejected['checks'] if c['name'] == 'derived.alpha_ratio_diff')
++
++
++def test_before_after_notch_is_saved_and_checked_in_one_execution(raw, tmp_path):
++    p = plan()
++    p['analysis_channels'] = ['Cz']
++    notch = {'operation': 'notch_filter', 'parameters': {**fir(), 'freqs': 50., 'notch_widths': None, 'trans_bandwidth': 1.}}
++    p['comparison_branches'] = {'before': [], 'after': [notch]}
++    p['power_comparison'] = {'before_branch': 'before', 'after_branch': 'after',
++        'before_psd_key': 'psd_before', 'after_psd_key': 'psd_after',
++        'band': {'band': [49., 51.], 'upper_closed': True}, 'aggregation': 'mean_channel_power',
++        'ratio_result': 'suppression_ratio', 'decision_result': 'suppressed', 'below_threshold': .5}
++    p['required_results'].update(suppression_ratio='', suppressed='')
++    p['required_evidence'] = {'channels': '', 'freqs': '', 'psd_before': '', 'psd_after': ''}
++    before = raw.get_data().copy()
++    result, checked = runner.run_plan(p, raw, tmp_path)
++    filtered = raw.copy().pick(['Cz']).notch_filter(50., notch_widths=None, trans_bandwidth=1., **fir(), verbose=False)
++    freqs, first = scipy_psd(before[:1])
++    _, after = scipy_psd(filtered.get_data())
++    band = (freqs >= 49.) & (freqs <= 51.)
++    expected = float((trapezoid(after[:, band], freqs[band], axis=-1) / trapezoid(first[:, band], freqs[band], axis=-1))[0])
++    assert result['suppression_ratio'] == pytest.approx(expected, abs=1e-10)
++    assert result['suppressed'] == (expected < .5)
++    assert checked['passed'] and checked['coverage']['comparison_branches_recomputed'] == ['before', 'after']
++    assert json.loads((tmp_path / 'FINAL_SUBMISSION.md').read_text()) == result
++    np.testing.assert_array_equal(raw.get_data(), before)
++
++
++def test_failed_self_check_retains_data_but_never_writes_completed_submission(raw, tmp_path, monkeypatch):
++    monkeypatch.setattr(runner, 'check_outputs', lambda *a, **k: {'passed': False, 'checks': []})
++    with pytest.raises(ValueError, match='Delivery check failed'):
++        runner.run_plan(roi_plan(), raw, tmp_path)
++    assert (tmp_path / 'result.json').exists() and (tmp_path / 'SELF_CHECK.json').exists()
++    assert not (tmp_path / 'FINAL_SUBMISSION.md').exists()
++    assert json.loads((tmp_path / 'execution.json').read_text())['status'] == 'failed'
+diff --git a/tools/tests/test_final_field_constraints.py b/tools/tests/test_final_field_constraints.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b79856b8fad5884ff9cdba72d3186dcda4b556f0
+--- /dev/null
++++ b/tools/tests/test_final_field_constraints.py
+@@ -0,0 +1,91 @@
++"""Regressions for saved final-field failures, using public plan constraints."""
++from pathlib import Path
++import sys
++
++import mne
++import numpy as np
++import pytest
++from scipy.integrate import trapezoid
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / "tools"))
++from check_analysis_outputs import check_outputs, write_outputs
++from run_continuous_plan import run_plan
++
++
++def test_empty_requested_region_rejects_substitution_and_runner_reports_unavailable(tmp_path):
++    raw = mne.io.RawArray(np.zeros((2, 100)), mne.create_info(["C3", "O1"], 100., "eeg"), verbose=False)
++    plan = {"analysis_channels": [], "operations": [],
++            "required_results": {"status": "", "file_path": ""}, "required_evidence": {},
++            "output_filename": "frontal.edf"}
++    workspace = tmp_path / "wrong"
++    write_outputs({"status": "computed", "explanation": "Substituted C3/O1 for missing frontal channels."}, {}, workspace)
++    wrong = check_outputs({k: v for k, v in plan.items() if k != "output_filename"}, workspace)
++    assert not wrong["passed"]
++    assert not next(c["passed"] for c in wrong["checks"] if c["name"] == "status.analysis_channels")
++    result, checked = run_plan(plan, raw, tmp_path / "correct")
++    assert result["status"] == "unavailable"
++    assert checked["passed"]
++    assert not (tmp_path / "correct/file_check/frontal.edf").exists()
++    np.testing.assert_array_equal(raw.get_data(), np.zeros((2, 100)))
++
++
++@pytest.mark.parametrize("wrong_status", ["computed", "unavailable"])
++def test_processing_limit_requires_limited_inference(tmp_path, wrong_status):
++    plan = {"analysis_channels": ["Cz"], "required_results": {"status": ""},
++            "required_evidence": {}, "interpretation_scope": "The processed signal cannot support the requested band inference."}
++    result = {"status": wrong_status, "explanation": "The requested band was removed or is above Nyquist."}
++    write_outputs(result, {}, tmp_path)
++    wrong = check_outputs(plan, tmp_path)
++    assert not wrong["passed"]
++    assert not next(c["passed"] for c in wrong["checks"] if c["name"] == "status.interpretation_scope")
++    write_outputs({**result, "status": "limited_inference"}, {}, tmp_path)
++    assert check_outputs(plan, tmp_path)["passed"]
++
++
++def test_band_ratios_use_half_open_bounds_and_ratio_of_sums(tmp_path):
++    freqs = np.arange(0., 40.25, .25)
++    psd = np.ones((2, len(freqs))) * 1e-12
++    psd[0, freqs == 8.] = 60e-12
++    psd[1, freqs == 13.] = 90e-12
++    psd[1, freqs >= 13.] *= 4.
++    bands = {"theta": {"band": [4., 8.], "upper_closed": False},
++             "alpha": {"band": [8., 13.], "upper_closed": False},
++             "beta": {"band": [13., 30.], "upper_closed": True}}
++    powers = {}
++    for name, definition in bands.items():
++        low, high = definition["band"]
++        mask = (freqs >= low) & ((freqs <= high) if definition["upper_closed"] else (freqs < high))
++        powers[name] = trapezoid(psd[:, mask], freqs[mask], axis=-1)
++    settings = {"bands": bands, "power_kind": "absolute", "aggregation": "mean_channel_power",
++                "total_band": None, "ratios": [
++                    {"numerator": "alpha", "denominator": "beta", "result_field": "abr"},
++                    {"numerator": "theta", "denominator": "beta", "result_field": "tbr"}]}
++    correct = {name: float(powers[band].sum() / powers["beta"].sum()) for name, band in [("abr", "alpha"), ("tbr", "theta")]}
++    plan = {"analysis_channels": ["Fp1", "AF3"], "required_results": {"abr": "", "tbr": ""},
++            "required_evidence": {"channels": "", "freqs": "", "psd": ""}, "band_power": settings,
++            "numeric_tolerance": {"result": {"rtol": 1e-10, "atol": 1e-12}}}
++    result = {"status": "computed", "explanation": "Approved half-open numerator bands.", **correct}
++    evidence = {"channels": ["Fp1", "AF3"], "freqs": freqs, "psd": psd}
++    write_outputs(result, evidence, tmp_path)
++    assert check_outputs(plan, tmp_path)["passed"]
++    inclusive = (freqs >= 8.) & (freqs <= 13.)
++    wrong_abr = float(trapezoid(psd[:, inclusive], freqs[inclusive], axis=-1).sum() / powers["beta"].sum())
++    assert not np.isclose(wrong_abr, correct["abr"])
++    write_outputs({**result, "abr": wrong_abr}, evidence, tmp_path)
++    assert not check_outputs(plan, tmp_path)["passed"]
++    wrong_abr = float((powers["alpha"] / powers["beta"]).mean())
++    assert not np.isclose(wrong_abr, correct["abr"])
++    write_outputs({**result, "abr": wrong_abr}, evidence, tmp_path)
++    assert not check_outputs(plan, tmp_path)["passed"]
++
++
++def test_post_notch_residual_question_is_computed_not_unavailable(tmp_path):
++    plan = {"analysis_channels": ["Cz"], "required_results": {"status": ""},
++            "required_evidence": {}, "transformation": {"notch_hz": 50.},
++            "interpretation_scope": "Describe the post-notch residual peak using the processed PSD. Do not infer original strength."}
++    result = {"status": "computed", "explanation": "Only the processed residual peak is described."}
++    write_outputs(result, {}, tmp_path)
++    assert check_outputs(plan, tmp_path)["passed"]
++    write_outputs({**result, "status": "limited_inference"}, {}, tmp_path)
++    assert not check_outputs(plan, tmp_path)["passed"]
+diff --git a/tools/tests/test_segment_metric_delivery.py b/tools/tests/test_segment_metric_delivery.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..aea466c4ec28ea22a6e30d640c03291188b13073
+--- /dev/null
++++ b/tools/tests/test_segment_metric_delivery.py
+@@ -0,0 +1,131 @@
++"""Regression checks for the observed SampEn template and ranked-label failures."""
++import json
++from pathlib import Path
++import sys
++
++import mne
++import numpy as np
++import pytest
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / "tools"))
++from run_continuous_plan import run_plan
++from check_analysis_outputs import check_outputs, write_outputs
++
++
++def approved(route, channels):
++    plan = {"analysis_channels": channels, "operations": [],
++            "required_results": ["status", "explanation"],
++            "required_evidence": ["channels"],
++            "numeric_tolerance": {"signal": {"rtol": 0., "atol": 1e-20},
++                                  "result": {"rtol": 1e-12, "atol": 1e-12},
++                                  "variance": {"rtol": 1e-12, "atol": 1e-28}},
++            # Retained generic spectral settings must not override an explicit route.
++            "welch": {}}
++    if route == "sample_entropy":
++        plan[route] = {"m": 2, "r_fraction": .2, "closed": True,
++                       "template_positions": "shared_N_minus_m",
++                       "aggregation": "mean", "result_field": "sampen_mean"}
++        plan["required_results"].append("sampen_mean")
++        plan["required_evidence"] += ["segment", "channel_entropy"]
++    else:
++        plan[route] = {"ddof": 0, "top_k": 3, "ranking": "value_desc_label_asc",
++                       "result_field": "top_channels"}
++        plan["required_results"].append("top_channels")
++        plan["required_evidence"] += ["processed", "variance"]
++    return plan
++
++
++def raw_from(data, channels):
++    return mne.io.RawArray(data, mne.create_info(channels, 100., "eeg"), verbose=False)
++
++
++def entropy_by_pairs(x, *, wrong_positions=False):
++    m = 2
++    r = .2 * np.std(x, ddof=0)
++    counts = []
++    for width in (m, m + 1):
++        n = len(x) - (width if wrong_positions else m)
++        counts.append(sum(np.max(np.abs(x[i:i+width] - x[j:j+width])) <= r
++                          for i in range(n) for j in range(i+1, n)))
++    return -np.log(counts[1] / counts[0])
++
++
++@pytest.fixture
++def entropy_raw():
++    rng = np.random.default_rng(42)
++    values = np.tile([0., 1., 0., 0., 1., 1., 0.], 18)
++    data = np.array([values, np.roll(values, 2)]) * 1e-6
++    data += rng.normal(0., 1e-9, data.shape)
++    return raw_from(data, ["EEG O1-LE", "EEG O2-LE"])
++
++
++def test_sampen_runner_matches_independent_pair_count_and_preserves_input(entropy_raw, tmp_path):
++    before = entropy_raw.get_data().copy()
++    plan = approved("sample_entropy", entropy_raw.ch_names)
++    result, checked = run_plan(plan, entropy_raw, tmp_path)
++    expected = np.array([entropy_by_pairs(x) for x in before])
++    assert result["sampen_mean"] == pytest.approx(expected.mean(), abs=1e-12)
++    assert checked["passed"] and checked["coverage"]["sample_entropy_recomputed"]
++    np.testing.assert_array_equal(entropy_raw.get_data(), before)
++    with np.load(tmp_path / "analysis_evidence.npz") as evidence:
++        np.testing.assert_allclose(evidence["channel_entropy"], expected, rtol=1e-12)
++    assert all(c["templates"] == before.shape[1] - 2 for c in result["sample_entropy_counts"])
++    assert (tmp_path / "executed-source/skills/eeg-complexity/scripts/sample_entropy.py").exists()
++
++
++def test_sampen_check_rejects_the_observed_n_minus_width_counter(entropy_raw, tmp_path):
++    plan = approved("sample_entropy", entropy_raw.ch_names)
++    data = entropy_raw.get_data()
++    wrong = np.array([entropy_by_pairs(x, wrong_positions=True) for x in data])
++    right = np.array([entropy_by_pairs(x) for x in data])
++    assert not np.allclose(wrong, right, rtol=1e-12, atol=1e-12)
++    write_outputs({"status": "computed", "explanation": "Observed counter regression.",
++                   "sampen_mean": float(wrong.mean())},
++                  {"channels": entropy_raw.ch_names, "segment": data, "channel_entropy": wrong},
++                  tmp_path)
++    checked = check_outputs(plan, tmp_path, raw_input=entropy_raw)
++    failed = [row["name"] for row in checked["checks"] if not row["passed"]]
++    assert "derived.channel_entropy" in failed and "derived.sampen_mean" in failed
++
++
++def test_undefined_sampen_is_null_without_dropping_channels(tmp_path):
++    raw = raw_from(np.array([np.arange(20), np.tile([0, 1], 10)]) * 1e-6,
++                   ["EEG O1", "EEG O2"])
++    plan = approved("sample_entropy", raw.ch_names)
++    plan["sample_entropy"]["r_fraction"] = 0.
++    result, checked = run_plan(plan, raw, tmp_path)
++    assert result["sampen_mean"] is None and checked["passed"]
++    assert json.loads((tmp_path / "result.json").read_text())["sampen_mean"] is None
++    with np.load(tmp_path / "analysis_evidence.npz") as evidence:
++        assert np.isnan(evidence["channel_entropy"][0])
++        assert np.isfinite(evidence["channel_entropy"][1])
++
++
++@pytest.fixture
++def variance_raw():
++    base = np.array([-1., 1., -1., 1.]) * 1e-6
++    return raw_from(np.array([base, 2 * base, 2 * base]),
++                    ["EEG Pz", "EEG F7", "EEG Fp2"])
++
++
++def test_variance_route_uses_full_labels_and_lexical_ties(variance_raw, tmp_path):
++    original = variance_raw.get_data().copy()
++    plan = approved("channel_variance", variance_raw.ch_names)
++    result, checked = run_plan(plan, variance_raw, tmp_path)
++    assert result["top_channels"] == ["EEG F7", "EEG Fp2", "EEG Pz"]
++    assert checked["passed"] and checked["coverage"]["channel_variance_rank_recomputed"]
++    with np.load(tmp_path / "analysis_evidence.npz") as evidence:
++        np.testing.assert_allclose(evidence["variance"], [1e-12, 4e-12, 4e-12], rtol=1e-12)
++    np.testing.assert_array_equal(variance_raw.get_data(), original)
++
++
++def test_check_rejects_short_ranked_names_even_with_correct_evidence(variance_raw, tmp_path):
++    plan = approved("channel_variance", variance_raw.ch_names)
++    result, _ = run_plan(plan, variance_raw, tmp_path)
++    result["top_channels"] = ["F7", "Fp2", "Pz"]
++    (tmp_path / "result.json").write_text(json.dumps(result))
++    checked = check_outputs(plan, tmp_path, raw_input=variance_raw)
++    assert not checked["passed"]
++    assert any(row["name"] == "derived.top_channels" and not row["passed"]
++               for row in checked["checks"])
+diff --git a/tools/tests/test_status_psd_delivery.py b/tools/tests/test_status_psd_delivery.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f50f260b7b97dc6fe0726039756253cc74582945
+--- /dev/null
++++ b/tools/tests/test_status_psd_delivery.py
+@@ -0,0 +1,177 @@
++"""Reject false unavailability and exercise PSD drawing, saving and source replay."""
++import json
++from pathlib import Path
++import subprocess
++import sys
++from xml.etree import ElementTree
++
++import matplotlib
++matplotlib.use('Agg')
++from matplotlib.figure import Figure
++import mne
++import numpy as np
++import pytest
++from scipy.signal import welch
++from PIL import Image
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / 'tools'))
++import run_continuous_plan as runner
++from check_analysis_outputs import check_outputs, write_outputs
++
++
++@pytest.fixture
++def raw():
++    time = np.arange(4096) / 256.
++    noise = np.random.default_rng(21).normal(size=(3, len(time))) * .05
++    signal = np.array([np.sin(2*np.pi*10*time) + np.sin(2*np.pi*50*time),
++                       .5*np.sin(2*np.pi*20*time) + .8*np.sin(2*np.pi*50*time),
++                       10*np.sin(2*np.pi*time)]) + noise
++    return mne.io.RawArray(signal * 1e-6,
++        mne.create_info(['Cz', 'Pz', 'ECG'], 256., ['eeg', 'eeg', 'ecg']), verbose=False)
++
++
++def plan():
++    return {'analysis_channels': ['Cz', 'Pz'], 'operations': [],
++        'required_results': {'status': '', 'explanation': ''},
++        'required_evidence': {'channels': '', 'freqs': '', 'psd': ''},
++        'welch': {'segment_seconds': 4., 'window': 'hamming', 'overlap_fraction': .5,
++                  'n_fft': 'n_per_seg', 'detrend': 'constant', 'average': 'mean'},
++        'numeric_tolerance': {'psd': {'rtol': 1e-4, 'atol': 1e-18},
++            'result': {'rtol': 1e-4, 'atol': 1e-6}, 'frequency_atol_hz': 1e-6}}
++
++
++def notch():
++    return {'operation': 'notch_filter', 'parameters': {'freqs': 50., 'method': 'fir',
++        'fir_design': 'firwin', 'fir_window': 'hamming', 'phase': 'zero',
++        'filter_length': 'auto', 'pad': 'reflect_limited', 'notch_widths': None, 'trans_bandwidth': 1.}}
++
++
++def plot_plan():
++    p = plan()
++    p['operations'] = [notch()]
++    p['output_filename'] = 'requested_psd.png'
++    p['required_results']['file_path'] = 'file_check/requested_psd.png'
++    p['psd_plot'] = {'frequency_range_hz': [0., 60.]}
++    return p
++
++
++@pytest.mark.parametrize('with_source', [False, True])
++def test_false_unavailable_cannot_skip_required_results(raw, tmp_path, with_source):
++    p = plan()
++    p['required_results']['amplitude'] = ''
++    report = write_outputs({'status': 'unavailable', 'explanation': 'Claimed missing input.'}, {}, tmp_path)
++    checked = check_outputs(p, tmp_path, raw_input=raw if with_source else None, final_result=report)
++    assert not checked['passed']
++    assert not next(c['passed'] for c in checked['checks'] if c['name'] == 'status.input_availability')
++
++
++@pytest.mark.parametrize('stop, expected', [(6., 'computed'), (7., 'unavailable')])
++def test_crop_and_resample_availability_uses_actual_current_buffer(raw, tmp_path, stop, expected):
++    p = plan()
++    p['operations'] = [
++        {'operation': 'crop', 'parameters': {'start_s': 0., 'stop_s': 6.}},
++        {'operation': 'resample', 'parameters': {'sfreq': 100.}},
++        {'operation': 'crop', 'parameters': {'start_s': 0., 'stop_s': stop}}]
++    original = raw.get_data().copy()
++    result, checked = runner.run_plan(p, raw, tmp_path)
++    assert result['status'] == expected and checked['passed']
++    if expected == 'computed':
++        assert result['analysis_metadata']['n_samples'] == 600
++        assert result['analysis_metadata']['sfreq_hz'] == 100.
++    else:
++        assert 'No interval was shortened' in result['explanation']
++    np.testing.assert_array_equal(raw.get_data(), original)
++
++
++def test_psd_figure_draws_actual_complete_signal_and_checks_saved_plot_data(raw, tmp_path, monkeypatch):
++    p = plot_plan()
++    original = raw.get_data().copy()
++    captured = []
++    real_save = Figure.savefig
++    def save(fig, path, *args, **kwargs):
++        if str(path).endswith('.png'):
++            ax = fig.axes[0]
++            captured.append({'lines': [(line.get_xdata().copy(), line.get_ydata().copy()) for line in ax.lines],
++                'xlabel': ax.get_xlabel(), 'ylabel': ax.get_ylabel(), 'yscale': ax.get_yscale()})
++        return real_save(fig, path, *args, **kwargs)
++    monkeypatch.setattr(Figure, 'savefig', save)
++    result, checked = runner.run_plan(p, raw, tmp_path)
++    manual = raw.copy().pick(['Cz', 'Pz']).notch_filter(**notch()['parameters'], verbose=False)
++    freqs, psd = welch(manual.get_data(), fs=256., window='hamming', nperseg=1024,
++        noverlap=512, nfft=1024, detrend='constant', average='mean', axis=-1)
++    mask = (freqs >= 0) & (freqs <= 60)
++    assert checked['passed'] and checked['coverage']['approved_processing_recomputed']
++    assert result['analysis_metadata']['n_samples'] == raw.n_times
++    assert result['analysis_metadata']['channels'] == ['Cz', 'Pz']
++    assert len(captured) == 1 and len(captured[0]['lines']) == 3
++    assert captured[0]['xlabel'] == 'Frequency (Hz)' and captured[0]['ylabel'] == 'PSD (V²/Hz)'
++    assert captured[0]['yscale'] == 'log'
++    expected_lines = [*psd[:, mask], psd[:, mask].mean(axis=0)]
++    for (x, y), expected in zip(captured[0]['lines'], expected_lines):
++        np.testing.assert_array_equal(x, freqs[mask])
++        np.testing.assert_allclose(y, expected, rtol=1e-10, atol=1e-26)
++    with np.load(tmp_path / 'analysis_evidence.npz', allow_pickle=False) as archive:
++        arrays = {key: archive[key] for key in archive.files}
++    np.testing.assert_allclose(arrays['plotted_psd'], psd[:, mask], rtol=1e-10, atol=1e-26)
++    np.testing.assert_allclose(arrays['plotted_mean_psd'], expected_lines[-1], rtol=1e-10, atol=1e-26)
++    image = Image.open(tmp_path / 'file_check/requested_psd.png')
++    assert min(image.info['dpi']) >= 599
++    assert np.asarray(image.convert('RGB')).std() > 1
++    assert (tmp_path / 'file_check/requested_psd.pdf').read_bytes().startswith(b'%PDF')
++    tree = ElementTree.parse(tmp_path / 'file_check/requested_psd.svg')
++    assert any('Frequency (Hz)' in ''.join(node.itertext()) for node in tree.iter() if node.tag.endswith('text'))
++    assert json.loads((tmp_path / 'FINAL_SUBMISSION.md').read_text()) == result
++    np.testing.assert_array_equal(raw.get_data(), original)
++    arrays['plotted_psd'] *= 1e12
++    write_outputs(result, arrays, tmp_path)
++    rejected = check_outputs(p, tmp_path, raw_input=raw, final_result=result)
++    assert not rejected['passed']
++    assert not next(c['passed'] for c in rejected['checks'] if c['name'] == 'plot.channel_values')
++
++
++@pytest.mark.parametrize('suffix', ['.png', '.svg', '.pdf'])
++def test_existing_requested_plot_is_preserved_before_processing(raw, tmp_path, suffix):
++    previous = tmp_path / ('file_check/requested_psd' + suffix)
++    previous.parent.mkdir()
++    previous.write_bytes(b'prior exported figure')
++    with pytest.raises(FileExistsError, match='existing outputs are preserved'):
++        runner.run_plan(plot_plan(), raw, tmp_path)
++    assert previous.read_bytes() == b'prior exported figure'
++    assert not (tmp_path / 'execution.json').exists()
++
++
++def test_plot_failure_retains_computed_psd_without_final_submission(raw, tmp_path, monkeypatch):
++    def fail(*args, **kwargs):
++        raise RuntimeError('Known plot export failure')
++    monkeypatch.setattr(runner, 'render_psd_plot', fail)
++    with pytest.raises(RuntimeError, match='Known plot export failure'):
++        runner.run_plan(plot_plan(), raw, tmp_path)
++    with np.load(tmp_path / 'analysis_evidence.npz', allow_pickle=False) as arrays:
++        assert arrays['psd'].shape[0] == 2
++    assert json.loads((tmp_path / 'result.json').read_text())['status'] == 'incomplete'
++    assert json.loads((tmp_path / 'execution.json').read_text())['status'] == 'failed'
++    assert not (tmp_path / 'FINAL_SUBMISSION.md').exists()
++
++
++def test_real_cli_and_archived_source_replay_export_identical_psd(raw, tmp_path):
++    source = tmp_path / 'input_raw.fif'
++    raw.save(source, overwrite=False, verbose=False)
++    original = source.read_bytes()
++    contract = tmp_path / 'PUBLIC_CONTRACT.json'
++    contract.write_text(json.dumps(plot_plan()))
++    first, second = tmp_path / 'first', tmp_path / 'replay'
++    for program, target in [(ROOT / 'tools/run_continuous_plan.py', first),
++            (first / 'executed-source/tools/run_continuous_plan.py', second)]:
++        completed = subprocess.run([sys.executable, '-B', str(program), '--plan', str(contract),
++            '--input', str(source), '--output', str(target)], text=True, capture_output=True)
++        assert completed.returncode == 0, completed.stderr
++        assert (target / 'file_check/requested_psd.png').exists()
++        assert json.loads((target / 'SELF_CHECK.json').read_text())['passed']
++    assert (first / 'executed-source/tools/examples/plot_style.py').read_bytes() == (ROOT / 'tools/examples/plot_style.py').read_bytes()
++    assert json.loads((first / 'result.json').read_text()) == json.loads((second / 'result.json').read_text())
++    with np.load(first / 'analysis_evidence.npz') as a, np.load(second / 'analysis_evidence.npz') as b:
++        assert a.files == b.files
++        for key in a.files:
++            np.testing.assert_array_equal(a[key], b[key])
++    assert source.read_bytes() == original
