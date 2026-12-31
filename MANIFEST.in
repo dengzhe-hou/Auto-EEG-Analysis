@@ -12,6 +12,7 @@ include README.zh-CN.md
 include RESOURCE_INDEX.md
 include docs/APPROVED_ERP.md
 include docs/CERTIFICATION_LEVELS.md
+include docs/DATA_LICENSES.md
 include docs/EEGLAB.md
 include docs/EXAMPLES.md
 include docs/GETTING_STARTED.md
