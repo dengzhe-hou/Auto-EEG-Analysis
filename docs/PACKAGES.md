@@ -57,7 +57,7 @@ Use the linked GitHub release for the tested `.mltbx` installer.
 | Entry | Published version or source | What it contains |
 | --- | --- | --- |
 | [GitHub](https://github.com/dengzhe-hou/Auto-EEG-Analysis) | `main`, changing with commits | Current source and documentation. Record the commit used. |
-| [GitHub stable release](https://github.com/dengzhe-hou/Auto-EEG-Analysis/releases/tag/v0.3.2) | `v0.3.2`, 3 October 2026 | Earlier fixed release. Later package and adapter changes have separate versions. |
+| [GitHub stable release](https://github.com/dengzhe-hou/Auto-EEG-Analysis/releases/tag/v0.3.4) | `v0.3.4`, tagged 2 January 2027 | Source commit of the PyPI 0.3.4 package. [v0.3.2](https://github.com/dengzhe-hou/Auto-EEG-Analysis/releases/tag/v0.3.2) remains available as an earlier fixed release. |
 | [PyPI](https://pypi.org/project/auto-eeg-analysis/0.3.4/) | `0.3.4` | Resource installer and project initialization. Bundled resources come from `3a6c66285b32447790602c123279ea9c0b2517b6`. |
 | [EEGLAB catalogue](https://sccn.ucsd.edu/eeglab/plugin_uploader/plugin_list_all.php) | Adapter `0.1.3` | EEGLAB menu extension. Connect it to a matching AEA resource checkout and coding client. |
 | [FieldTrip directory](https://www.fieldtriptoolbox.org/extensions/) | External extension listing, merged 7 November 2026 | AEA entry linking to its independently maintained source and support. |

@@ -1,80 +1,300 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Auto EEG Analysis · AEA</title>
-<meta content="Reusable EEG analysis skills for coding agents. Choose a workflow, approve the analysis plan, and keep the code, results and report together. Built around MNE-Python, with selected EEGLAB and FieldTrip routes." name="description"/>
-<meta content="#ffffff" name="theme-color"/>
-<meta content="Auto EEG Analysis · AEA" property="og:title"/>
-<meta content="Reusable EEG analysis skills for coding agents." property="og:description"/>
-<meta content="https://dengzhe-hou.github.io/Auto-EEG-Analysis/assets/n400-example.png" property="og:image"/>
-<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/" rel="canonical"/>
-<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.html" hreflang="en" rel="alternate"/><link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html" hreflang="zh-Hans" rel="alternate"/><link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.ja.html" hreflang="ja" rel="alternate"/>
-<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/" hreflang="x-default" rel="alternate"/>
-<link href="assets/site.css" rel="stylesheet"/>
-<script defer="" src="assets/site.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto EEG Analysis (AEA): EEG analysis skills for coding agents</title>
+<meta name="description" content="AEA gives Codex or Claude Code 22 EEG analysis skills and 10 study recipes. You approve the plan, the agent runs it, and you keep the scripts, results, figures and methods text.">
+<meta name="theme-color" content="#ffffff">
+<meta name="citation_title" content="Reusable skills for EEG analysis with AI agents">
+<meta name="citation_author" content="Hou, Dengzhe">
+<meta name="citation_author_institution" content="Tohoku University">
+<meta name="citation_publication_date" content="2026/12/31">
+<meta name="citation_arxiv_id" content="2612.50781">
+<meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2612.50781">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.50781">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Auto EEG Analysis">
+<meta property="og:title" content="Auto EEG Analysis (AEA): EEG analysis skills for coding agents">
+<meta property="og:description" content="AEA gives Codex or Claude Code 22 EEG analysis skills and 10 study recipes. You approve the plan, the agent runs it, and you keep the scripts, results, figures and methods text.">
+<meta property="og:url" content="https://dengzhe-hou.github.io/Auto-EEG-Analysis/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://dengzhe-hou.github.io/Auto-EEG-Analysis/assets/home/social-card.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Give your coding agent an EEG procedure to follow. N400 waveforms from 20 participants.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/">
+<link rel="alternate" hreflang="en" href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/">
+<link rel="alternate" hreflang="zh-Hans" href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html">
+<link rel="alternate" hreflang="ja" href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.ja.html">
+<link rel="alternate" hreflang="x-default" href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/">
+<link rel="icon" href="assets/home/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://dengzhe-hou.github.io/Auto-EEG-Analysis/#software",
+   "name": "Auto EEG Analysis",
+   "alternateName": [
+    "AEA",
+    "Automated EEG Analysis"
+   ],
+   "description": "AEA gives Codex or Claude Code 22 EEG analysis skills and 10 study recipes. You approve the plan, the agent runs it, and you keep the scripts, results, figures and methods text.",
+   "url": "https://dengzhe-hou.github.io/Auto-EEG-Analysis/",
+   "codeRepository": "https://github.com/dengzhe-hou/Auto-EEG-Analysis",
+   "programmingLanguage": [
+    "Python",
+    "MATLAB"
+   ],
+   "license": [
+    "https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE-HOU",
+    "https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE"
+   ],
+   "author": {
+    "@id": "https://dengzhe-hou.github.io/Auto-EEG-Analysis/#author"
+   },
+   "image": "https://dengzhe-hou.github.io/Auto-EEG-Analysis/assets/home/social-card.png",
+   "inLanguage": "en",
+   "citation": {
+    "@id": "https://arxiv.org/abs/2612.50781"
+   }
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://arxiv.org/abs/2612.50781",
+   "headline": "Reusable skills for EEG analysis with AI agents",
+   "author": {
+    "@id": "https://dengzhe-hou.github.io/Auto-EEG-Analysis/#author"
+   },
+   "datePublished": "2026-12-31",
+   "url": "https://arxiv.org/abs/2612.50781",
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "arXiv",
+    "value": "2612.50781"
+   },
+   "sameAs": "https://doi.org/10.48550/arXiv.2612.50781"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://dengzhe-hou.github.io/Auto-EEG-Analysis/#author",
+   "name": "Dengzhe Hou",
+   "affiliation": {
+    "@type": "Organization",
+    "name": "Tohoku University"
+   },
+   "url": "https://github.com/dengzhe-hou"
+  }
+ ]
+}
+</script>
 </head>
 <body>
-<a class="skip-link" href="#main">Get started</a>
-<header class="site-header"><div class="header-inner">
-<a aria-label="AEA home" class="brand" href="#main">AEA<span aria-hidden="true" class="brand-mark">/</span></a>
-<nav aria-label="Site navigation" class="top-nav"><a href="#library">Library</a><a href="GETTING_STARTED.html">Documentation</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis">GitHub ↗</a></nav>
-<nav aria-label="Language" class="language-switcher"><span aria-current="page">English</span> · <a href="index.zh-CN.html">简体中文</a> · <a href="index.ja.html">日本語</a></nav>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="#main" aria-label="AEA, top of page"><img src="assets/home/icon.svg" width="28" height="28" alt="">AEA</a>
+<nav class="top-nav" aria-label="Main"><a href="#examples">Example</a><a href="#results">Results</a><a href="#library">Library</a><a href="#get-started">Get started</a><a href="GETTING_STARTED.html">Docs</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis">GitHub</a></nav>
+<nav class="language-switcher" aria-label="Language"><span aria-current="page">English</span><a href="index.zh-CN.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="index.ja.html" hreflang="ja" lang="ja">日本語</a></nav>
 </div></header>
+
 <main id="main">
-<section aria-labelledby="hero-title" class="hero container">
-<p class="hero-kicker">MNE-Python · EEGLAB · FieldTrip</p>
-<h1 id="hero-title">Auto EEG Analysis</h1>
-<p class="hero-lead">Reusable EEG analysis skills for coding agents.</p>
-<p class="hero-description">Choose a workflow, approve the plan, and retain the executed code, results and report.</p>
-<div class="hero-actions"><a class="button button-primary" href="#get-started">Get started ↗</a><a class="button button-outline" href="#library">Browse the library</a><a class="button button-text" href="https://github.com/dengzhe-hou/Auto-EEG-Analysis">GitHub ↗</a></div>
-<p class="hero-index"><a data-show-kind="skill" href="#library">22 Skills</a><span aria-hidden="true">/</span><a data-show-kind="recipe" href="#library">10 Recipes</a><span aria-hidden="true">/</span><a href="https://arxiv.org/abs/2612.50781">arXiv ↗</a><span aria-hidden="true">/</span><a href="https://doi.org/10.5281/zenodo.25829722">Zenodo ↗</a></p>
+<section class="hero wrap" aria-labelledby="hero-title">
+<p class="hero-name">Auto EEG Analysis (AEA)</p>
+<h1 id="hero-title">Give your coding agent an EEG procedure to follow</h1>
+<p class="hero-lead">An agent can write MNE code that runs and still uses the wrong event code, time window or averaging rule. AEA gives Codex or Claude Code 22 skills and 10 study recipes that spell those choices out. You approve the plan. The agent runs it in your Python environment, and you keep the scripts, results, figures and methods text.</p>
+<div class="actions"><a class="button" href="#get-started">Get started</a><a href="https://arxiv.org/abs/2612.50781">Read the paper</a><a href="#library" data-show-kind="recipe">10 recipes</a><a href="#library" data-show-kind="skill">22 skills</a></div>
+<figure class="trace"><picture><source media="(max-width: 48rem)" srcset="assets/home/trace-en-narrow.svg" width="390" height="430"><img src="assets/home/trace-en.svg" width="1200" height="500" fetchpriority="high" alt="N400 waveforms with the recipe’s choices marked. Time zero is the target word, the baseline is −200 to 0 ms, and unrelated minus related is averaged over CPz, Cz and Pz at 300–500 ms. The mean is −2.96 µV with SEM 0.47 in 20 participants."></picture>
+<figcaption>The choices the <a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n400-semantic/RECIPE.md">n400-semantic</a> recipe writes down, marked on real data from 20 <a href="https://erpinfo.org/erp-core">ERP CORE</a> participants. This is the fixed tutorial, which runs without ICA. Shading shows ±1 SEM.</figcaption></figure>
 </section>
-<div class="container content">
-<section aria-labelledby="examples-title" class="page-section" data-nav-title="Example" id="examples">
-<div class="section-heading"><span aria-hidden="true" class="section-number">01</span><h2 id="examples-title">N400 in practice</h2><a href="EXAMPLES.html">N400 / ERP CORE ↗</a></div>
-<p class="section-intro">A fixed N400 tutorial, from a semantic-priming recipe to saved results from 20 ERP CORE participants.</p>
-<figure class="example-figure"><a href="assets/n400-example.png"><img alt="N400 ERP waveforms, descriptive scalp map and participant mean amplitudes from 20 ERP CORE participants" fetchpriority="high" height="1677" src="assets/n400-example.png" width="4251"/></a><figcaption>CPz/Cz/Pz waveforms, a descriptive scalp map, and participant amplitudes at 300–500 ms. Shading shows ±1 participant SEM. This fixed tutorial omits ICA and is separate from the recorded agent analysis.</figcaption></figure>
-<div class="section-links"><a href="EXAMPLES.html#replot-the-saved-results">Replot saved results ↗</a><a href="EXAMPLES.html#erp-core-complete-n400-recipe-case">Run the tutorial ↗</a><a href="EXAMPLES.html#adapt-a-recipe-to-your-study">Recorded agent case ↗</a></div>
+
+<section class="page-section wrap" id="why" aria-labelledby="why-title">
+<h2 id="why-title">Why not just ask for MNE code?</h2>
+<div class="measure"><p>Because a small unstated rule can change the number. In <a href="https://arxiv.org/abs/2612.50781">the paper</a>, agents measured how well a notch filter removed line noise. Without AEA, 14 of 15 sessions had the right spectrum at every frequency and still reported the wrong band value. All 14 did classify the noise suppression correctly.</p><p>The plan could be read as an instruction to average the nine frequency bins from 49 to 51 Hz. The reference integrates them, so the two end bins count half. The AEA spectral skill states that rule.</p></div>
+<div class="weights">
+<div><h3>Without AEA</h3><p>Nine bins, equal weight</p><div class="bins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="bin-axis" aria-hidden="true"><span>49 Hz</span><span>50 Hz</span><span>51 Hz</span></p><p class="outcome">1 of 15 sessions correct</p></div>
+<div class="with"><h3>With AEA</h3><p>Trapezoidal integration, end bins at half weight</p><div class="bins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="bin-axis" aria-hidden="true"><span>49 Hz</span><span>50 Hz</span><span>51 Hz</span></p><p class="outcome">15 of 15 sessions correct</p></div>
+</div>
+<p class="note" style="margin-top:1.5rem">Diagram of the bin weights. Session counts are from the paper. This was the task family with the largest gap, and most families showed little or no difference.</p>
 </section>
-<section aria-labelledby="library-title" class="page-section" data-nav-title="Library" id="library">
-<div class="section-heading"><span aria-hidden="true" class="section-number">02</span><h2 id="library-title">Library</h2><span>22 + 10</span></div>
-<p class="section-intro">Find a study recipe or an individual analysis skill. Open the source to inspect the inputs, methods and numerical conventions.</p>
-<div class="library-controls" hidden=""><div aria-label="Resource type" class="resource-kinds"><button aria-pressed="false" data-kind="all" type="button">All resources</button><button aria-pressed="true" data-kind="recipe" type="button">Recipes</button><button aria-pressed="false" data-kind="skill" type="button">Skills</button></div><div class="search-row"><label class="search-field"><span class="sr-only">Search the library</span><input autocomplete="off" id="resource-search" placeholder="Try N400, spectral, ICA…" type="search"/></label><label><span class="sr-only">All topics</span><select id="resource-group"><option value="all">All topics</option><option value="erp">Event-related</option><option value="continuous">Continuous data</option><option value="preparation">Preparation</option><option value="outputs">Statistics &amp; outputs</option></select></label></div><p aria-live="polite" data-unit="resources" id="resource-count"></p></div>
-<div class="resource-list"><article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/ern-flankers/RECIPE.md">ern-flankers</a></h3><p>N2, response-related negativity, frontal theta</p></div><span class="resource-meta">Validated</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/mmn-oddball/RECIPE.md">mmn-oddball</a></h3><p>Auditory mismatch negativity</p></div><span class="resource-meta">Validated</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/p300-oddball/RECIPE.md">p300-oddball</a></h3><p>P300 to rare targets</p></div><span class="resource-meta">Experimental. Group validation recorded.</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n170-faces/RECIPE.md">n170-faces</a></h3><p>Faces versus non-face controls</p></div><span class="resource-meta">Validated</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n170-face-inversion/RECIPE.md">n170-face-inversion</a></h3><p>Upright versus inverted faces</p></div><span class="resource-meta">Experimental</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n400-semantic/RECIPE.md">n400-semantic</a></h3><p>Semantic priming</p></div><span class="resource-meta">Validated</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/alpha-attention-cueing/RECIPE.md">alpha-attention-cueing</a></h3><p>Posterior alpha modulation</p></div><span class="resource-meta">Experimental</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/resting-microstate/RECIPE.md">resting-microstate</a></h3><p>Resting microstate maps and dynamics</p></div><span class="resource-meta">Validated</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/resting-spectral-connectivity/RECIPE.md">resting-spectral-connectivity</a></h3><p>Power spectra, aperiodic fits, connectivity</p></div><span class="resource-meta">Validated</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/complexity-anesthesia/RECIPE.md">complexity-anesthesia</a></h3><p>Continuous complexity and entropy</p></div><span class="resource-meta">Validated. Awake-state check only. Anesthesia untested.</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-preprocess/SKILL.md">eeg-preprocess</a></h3><p>Filtering, reference, bad channels</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-ica/SKILL.md">eeg-ica</a></h3><p>ICA and component labeling</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-epoch/SKILL.md">eeg-epoch</a></h3><p>Segmentation and artifact rejection</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="erp" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-erp/SKILL.md">eeg-erp</a></h3><p>ERPs and component measures</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="erp" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-tfr/SKILL.md">eeg-tfr</a></h3><p>Time-frequency analysis</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-spectral/SKILL.md">eeg-spectral</a></h3><p>Power spectra and spectral parameters</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-stats/SKILL.md">eeg-stats</a></h3><p>Statistical inference</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-decoding/SKILL.md">eeg-decoding</a></h3><p>MVPA and temporal generalization</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-behavior/SKILL.md">eeg-behavior</a></h3><p>Behavioral and trial-level associations</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-connectivity/SKILL.md">eeg-connectivity</a></h3><p>Functional and directed connectivity</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-microstate/SKILL.md">eeg-microstate</a></h3><p>Maps and temporal dynamics</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-complexity/SKILL.md">eeg-complexity</a></h3><p>Entropy and complexity measures</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-source/SKILL.md">eeg-source</a></h3><p>Source localization</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-bids/SKILL.md">eeg-bids</a></h3><p>BIDS-EEG conversion</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-qc/SKILL.md">eeg-qc</a></h3><p>Data-quality checks</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-group-compare/SKILL.md">eeg-group-compare</a></h3><p>Group comparisons and effect sizes</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-figure/SKILL.md">eeg-figure</a></h3><p>Figures and data-fidelity checks</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-methods-text/SKILL.md">eeg-methods-text</a></h3><p>COBIDAS-MEEG methods text</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-audit/SKILL.md">eeg-audit</a></h3><p>Independent model review</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-report/SKILL.md">eeg-report</a></h3><p>Reports and reproducibility receipts</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-pipeline/SKILL.md">eeg-pipeline</a></h3><p>Analysis orchestration</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-recipe/SKILL.md">eeg-recipe</a></h3><p>Recipe execution and version tracking</p></div><span class="resource-meta">Skills</span><span aria-hidden="true" class="resource-arrow">↗</span></article></div><p hidden="" id="resource-empty">No matching resources. Try another term or topic.</p>
-<p class="scope-note">Recipe status and validation apply to the configurations recorded in each source. <a href="CERTIFICATION_LEVELS.html">Validation coverage ↗</a></p>
-<noscript><p><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/tree/main/skills">Skills</a> · <a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/README.md">Recipe catalogue</a></p></noscript>
+
+<section class="page-section wrap" id="examples" aria-labelledby="examples-title">
+<h2 id="examples-title">One analysis, from question to report</h2>
+<div class="measure"><p>This is a recorded run from the paper. A researcher asked whether unrelated target words evoke a more negative N400 than related ones, and a coding agent did the computing.</p></div>
+<ol class="steps">
+<li><div><h3>1. Question and data</h3><p class="who"><b>Researcher</b></p></div><div><p>The researcher supplied the question, the recordings and the meaning of each event code.</p></div><dl class="settings"><dt>Data</dt><dd>20 ERP CORE participants</dd><dt>Related</dt><dd>codes 211, 212</dd><dt>Unrelated</dt><dd>codes 221, 222</dd></dl></li>
+<li><div><h3>2. Plan</h3><p class="who"><b class="agent">Agent</b> + <b>Researcher</b></p></div><div><p>The agent drafted a dataset description and an analysis plan, and the researcher approved the plan.</p></div><dl class="settings"><dt>Filter</dt><dd>0.1–30 Hz</dd><dt>Epoch</dt><dd>−200 to 800 ms</dd><dt>Baseline</dt><dd>−200 to 0 ms</dd><dt>Measure</dt><dd>CPz, Cz, Pz at 300–500 ms</dd><dt>Minimum</dt><dd>30 trials per condition</dd><dt>Test</dt><dd>cluster, 5,000 permutations</dd></dl></li>
+<li><div><h3>3. Judgment calls</h3><p class="who"><b class="agent">Agent</b> + <b>Researcher</b></p></div><div><p>ICA left 43 ambiguous components in 13 participants. The agent proposed what to do with each one. The researcher accepted the proposals without inspecting every diagnostic.</p></div><dl class="settings"><dt>Removed</dt><dd>18 components</dd><dt>Kept</dt><dd>25 components</dd></dl></li>
+<li><div><h3>4. Result</h3><p class="who"><b class="agent">Agent</b></p></div><div><p>All 20 participants contributed. Unrelated words gave a more negative voltage, as expected for an N400.</p></div><dl class="settings"><dt>Mean difference</dt><dd>−3.39 µV</dd><dt>95% interval</dt><dd>−4.13 to −2.65 µV</dd><dt>Cluster</dt><dd><i>p</i> = 0.0002</dd></dl><figure class="panels"><img src="assets/home/paper-fig3b.png" width="596" height="564" loading="lazy" alt="Average waveforms for related and unrelated target words at CPz, Cz and Pz"><img src="assets/home/paper-fig3c.png" width="596" height="564" loading="lazy" alt="Unrelated minus related difference wave, most negative between 300 and 500 ms"><img src="assets/home/paper-fig3d.png" width="596" height="564" loading="lazy" alt="Scalp map of the difference at 300–500 ms, negative over centro-parietal electrodes"><figcaption>Panels b–d of Fig. 3 in the <a href="https://arxiv.org/abs/2612.50781">paper</a>. Shading shows ±1 SEM and gray bands mark 300–500 ms. Data derived from ERP CORE, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure></li>
+<li><div><h3>5. Check and report</h3><p class="who"><b class="agent">Agent</b> + <b>Researcher</b></p></div><div><p>Three comparisons first fell outside tolerance. Resuming 13 participants from their ICA checkpoints resolved them. A later replay from raw EEG with corrected code passed every comparison. The run keeps its scripts, statistics, figures, methods text and review records.</p></div><dl class="settings"><dt>Replay</dt><dd>7,517 of 7,517 comparisons passed</dd></dl></li>
+</ol>
+<p class="note" style="margin-top:1rem">The agent was Codex CLI with gpt-6.1-sol, and it had seen the recipe’s published validation value. It used ICA and local AutoReject at 1024 Hz. The fixed tutorial at the top of the page used neither and ran at 256 Hz. Because several steps differ, the gap between −3.39 and −2.96 µV cannot be put down to ICA alone.</p>
+<p class="links"><a href="EXAMPLES.html#adapt-a-recipe-to-your-study">Set up this analysis with your agent</a><a href="REPLAY.html">How replay works</a></p>
+<details id="replot"><summary>Redraw the tutorial figure yourself</summary>
+<div class="measure"><p>The averages behind the tutorial are in the repository. With the Python environment and Arial or Helvetica installed, this command redraws the figure. It needs no EEG download and no model account.</p></div>
+<div class="code-heading"><span>From the repository root</span><button class="copy-button" data-copy="replot-command" type="button" aria-label="Copy redraw command">Copy</button></div>
+<pre><code id="replot-command">python tools/examples/gen_recipe_case_figures.py --run-dir projects/n400-recipe-figure --figure-data tools/examples/n400/recipe_case_figure_data.npz --summary tools/examples/n400/recipe_case_results.json</code></pre>
+<figure class="tutorial"><div class="scroll" tabindex="0" role="group" aria-label="Tutorial figure, scrollable on small screens"><a href="assets/n400-example.png"><img src="assets/n400-example.png" width="4251" height="1677" loading="lazy" alt="Tutorial figure with three panels: N400 waveforms, a scalp map of the difference at 363 ms, and each participant’s amplitude with the group mean near −3 µV"></a></div><figcaption>Waveforms at CPz/Cz/Pz with ±1 SEM, a descriptive scalp map, and each participant’s mean amplitude at 300–500 ms. The fixed tutorial omits ICA and is separate from the recorded agent run above.</figcaption></figure>
+<p class="links"><a href="EXAMPLES.html#replot-the-saved-results">Replot saved results</a><a href="EXAMPLES.html#erp-core-complete-n400-recipe-case">Run the full tutorial</a></p>
+</details>
 </section>
-<section aria-labelledby="get-started-title" class="page-section" data-nav-title="Get started" id="get-started">
-<div class="section-heading"><span aria-hidden="true" class="section-number">03</span><h2 id="get-started-title">Get started</h2><a href="PACKAGES.html">Packages and versions ↗</a></div>
-<p class="section-intro">Use your own coding client and analysis environment.</p>
-<div class="install-layout"><div class="install-description"><h3>Python / MNE</h3><p>The PyPI package creates a new project with the AEA resources. Python 3.10+ and an existing MNE environment are required. The default package does not install the scientific dependencies.</p><p><a href="GETTING_STARTED.html">Full setup and dependencies ↗</a></p></div><div class="installation-example"><div aria-label="Coding client" class="client-tabs" role="tablist"><button aria-controls="panel-codex" aria-selected="true" id="tab-codex" role="tab" tabindex="0" type="button">Codex CLI</button><button aria-controls="panel-claude" aria-selected="false" id="tab-claude" role="tab" tabindex="-1" type="button">Claude Code</button></div><div aria-labelledby="tab-codex" id="panel-codex" role="tabpanel"><div class="code-heading"><span>In your terminal</span><button class="copy-button" data-copy="install-codex" type="button">Copy</button></div><pre><code id="install-codex">python -m pip install auto-eeg-analysis==0.3.4
+
+<div class="tint"><section class="page-section wrap" id="results" aria-labelledby="results-title">
+<h2 id="results-title">What the paper found</h2>
+<div class="measure"><p>One model, Claude Haiku 5.5, worked on the same 100 requests with and without AEA, three times each. The plans were fixed beforehand. The EEG recordings were additional ones from two familiar sources, and the task types had been used while AEA was being developed. The multistep workflows were a separate test on 24 other recordings, also three times each.</p></div>
+<p class="legend" aria-hidden="true"><span class="aea">With AEA</span><span>Without AEA</span></p>
+<dl class="bars">
+<div><dt>Correct result fields<small>The requested values, rankings, categories or status matched the reference. 300 sessions per condition</small></dt><dd><div class="bar aea"><i style="--v:99.67%" aria-hidden="true"></i><span><span class="sr-only">With AEA </span><b>299/300</b> (99.7%)</span></div><div class="bar"><i style="--v:90.67%" aria-hidden="true"></i><span><span class="sr-only">Without AEA </span><b>272/300</b> (90.7%)</span></div><p class="diff">Difference 9.00 points, approximate 95% interval 2.11 to 22.69.</p></dd></div>
+<div><dt>Complete deliveries<small>Results plus files, evidence and report. 300 sessions per condition</small></dt><dd><div class="bar aea"><i style="--v:98.00%" aria-hidden="true"></i><span><span class="sr-only">With AEA </span><b>294/300</b> (98.0%)</span></div><div class="bar"><i style="--v:82.67%" aria-hidden="true"></i><span><span class="sr-only">Without AEA </span><b>248/300</b> (82.7%)</span></div><p class="diff">Difference 15.33 points, approximate 95% interval 5.20 to 29.51.</p></dd></div>
+<div><dt>Longer multistep workflows<small>Complete N400, N2pc or memory-theta analyses. 72 sessions per condition</small></dt><dd><div class="bar aea"><i style="--v:62.50%" aria-hidden="true"></i><span><span class="sr-only">With AEA </span><b>45/72</b> (62.5%)</span></div><div class="bar"><i style="--v:58.33%" aria-hidden="true"></i><span><span class="sr-only">Without AEA </span><b>42/72</b> (58.3%)</span></div><p class="diff">No clear advantage. On N400 alone, the agent without AEA completed more, 21/24 against 18/24.</p></dd></div>
+</dl>
+<div class="two">
+<div><h3>Where the wrong results were</h3><p>Sessions with an incorrect result field, by task family. Half of the failures without AEA came from one family.</p>
+<table class="misses"><thead><tr><th scope="col">Task family</th><th scope="col">Without AEA</th><th scope="col">With AEA</th></tr></thead><tbody>
+<tr><th scope="row">Line-noise ratio</th><td>14 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></td><td class="aea">0 </td></tr>
+<tr><th scope="row">Alpha contrast</th><td>5 <i></i><i></i><i></i><i></i><i></i></td><td class="aea">0 </td></tr>
+<tr><th scope="row">wPLI contrast</th><td>3 <i></i><i></i><i></i></td><td class="aea">0 </td></tr>
+<tr><th scope="row">Alpha peak</th><td>2 <i></i><i></i></td><td class="aea">0 </td></tr>
+<tr><th scope="row">Alpha power</th><td>1 <i></i></td><td class="aea">0 </td></tr>
+<tr><th scope="row">Notch PSD</th><td>1 <i></i></td><td class="aea">0 </td></tr>
+<tr><th scope="row">Inference limit</th><td>1 <i></i></td><td class="aea">0 </td></tr>
+<tr><th scope="row">PLV</th><td>1 <i></i></td><td class="aea">0 </td></tr>
+<tr><th scope="row">Correlations</th><td>0 </td><td class="aea">1 <i></i></td></tr>
+<tr><th scope="row">10 other families</th><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<div><h3>How far this goes</h3><ul class="limits"><li>It covers one model and familiar task types. The comparison with and without AEA was not run on any other model or on new kinds of task.</li><li>Leaving out the line-noise family cuts the difference from 9.00 to 4.56 points (0.77 to 10.90).</li><li>AEA raised Haiku’s total analysis cost by 88.7%.</li><li>Claude Sonnet 5.5 without AEA got 298/300 result fields right, at about nine times the cost of Haiku with AEA.</li><li>The plans were fixed in advance, so this does not measure how well an agent chooses a method.</li></ul>
+<p class="links"><a href="https://arxiv.org/abs/2612.50781">Paper on arXiv</a><a href="https://doi.org/10.5281/zenodo.25829722">Session outcomes and recount scripts</a></p></div>
+</div>
+</section></div>
+
+<section class="page-section wrap" id="library" aria-labelledby="library-title">
+<h2 id="library-title">Library</h2>
+<div class="measure"><p>A recipe covers a whole study design. A skill covers one kind of operation. Each opens on GitHub, where you can read its inputs, methods and numerical conventions.</p></div>
+<div class="library-controls" hidden><div class="resource-kinds" role="group" aria-label="Resource type"><button type="button" data-kind="all" aria-pressed="false">All</button><button type="button" data-kind="recipe" aria-pressed="true">Recipes</button><button type="button" data-kind="skill" aria-pressed="false">Skills</button></div>
+<div class="search-row"><label><span class="sr-only">Search the library</span><input id="resource-search" type="search" autocomplete="off" placeholder="Try N400, spectral, ICA"></label><label><span class="sr-only">Topic</span><select id="resource-group"><option value="all">All topics</option><option value="erp">Event-related</option><option value="continuous">Continuous data</option><option value="preparation">Preparation</option><option value="outputs">Statistics and outputs</option></select></label></div>
+<p id="resource-count" aria-live="polite" data-unit="resources" data-unit-one="resource"></p></div>
+<div class="resource-list">
+<article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/ern-flankers/RECIPE.md">ern-flankers</a></h3><p>N2, response-related negativity, frontal theta</p></div><div class="resource-meta"><span class="status">Validated</span></div></article>
+<article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/mmn-oddball/RECIPE.md">mmn-oddball</a></h3><p>Auditory mismatch negativity</p></div><div class="resource-meta"><span class="status">Validated</span></div></article>
+<article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/p300-oddball/RECIPE.md">p300-oddball</a></h3><p>P300 to rare targets</p></div><div class="resource-meta"><span class="status experimental">Experimental</span>Group validation recorded.</div></article>
+<article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n170-faces/RECIPE.md">n170-faces</a></h3><p>Faces versus non-face controls</p></div><div class="resource-meta"><span class="status">Validated</span></div></article>
+<article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n170-face-inversion/RECIPE.md">n170-face-inversion</a></h3><p>Upright versus inverted faces</p></div><div class="resource-meta"><span class="status experimental">Experimental</span></div></article>
+<article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n400-semantic/RECIPE.md">n400-semantic</a></h3><p>Semantic priming</p></div><div class="resource-meta"><span class="status">Validated</span></div></article>
+<article class="resource-item" data-group="continuous" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/alpha-attention-cueing/RECIPE.md">alpha-attention-cueing</a></h3><p>Posterior alpha modulation</p></div><div class="resource-meta"><span class="status experimental">Experimental</span></div></article>
+<article class="resource-item" data-group="continuous" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/resting-microstate/RECIPE.md">resting-microstate</a></h3><p>Resting microstate maps and dynamics</p></div><div class="resource-meta"><span class="status">Validated</span></div></article>
+<article class="resource-item" data-group="continuous" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/resting-spectral-connectivity/RECIPE.md">resting-spectral-connectivity</a></h3><p>Power spectra, aperiodic fits, connectivity</p></div><div class="resource-meta"><span class="status">Validated</span></div></article>
+<article class="resource-item" data-group="continuous" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/complexity-anesthesia/RECIPE.md">complexity-anesthesia</a></h3><p>Continuous complexity and entropy</p></div><div class="resource-meta"><span class="status">Validated</span>Awake-state check only. Anesthesia untested.</div></article>
+<article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-preprocess/SKILL.md">eeg-preprocess</a></h3><p>Filtering, reference, bad channels</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-ica/SKILL.md">eeg-ica</a></h3><p>ICA and component labeling</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-epoch/SKILL.md">eeg-epoch</a></h3><p>Segmentation and artifact rejection</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="erp" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-erp/SKILL.md">eeg-erp</a></h3><p>ERPs and component measures</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="erp" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-tfr/SKILL.md">eeg-tfr</a></h3><p>Time-frequency analysis</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-spectral/SKILL.md">eeg-spectral</a></h3><p>Power spectra and spectral parameters</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-stats/SKILL.md">eeg-stats</a></h3><p>Statistical inference</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-decoding/SKILL.md">eeg-decoding</a></h3><p>MVPA and temporal generalization</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-behavior/SKILL.md">eeg-behavior</a></h3><p>Behavioral and trial-level associations</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-connectivity/SKILL.md">eeg-connectivity</a></h3><p>Functional and directed connectivity</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-microstate/SKILL.md">eeg-microstate</a></h3><p>Maps and temporal dynamics</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-complexity/SKILL.md">eeg-complexity</a></h3><p>Entropy and complexity measures</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-source/SKILL.md">eeg-source</a></h3><p>Source localization</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-bids/SKILL.md">eeg-bids</a></h3><p>BIDS-EEG conversion</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-qc/SKILL.md">eeg-qc</a></h3><p>Data-quality checks</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-group-compare/SKILL.md">eeg-group-compare</a></h3><p>Group comparisons and effect sizes</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-figure/SKILL.md">eeg-figure</a></h3><p>Figures and data-fidelity checks</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-methods-text/SKILL.md">eeg-methods-text</a></h3><p>COBIDAS-MEEG methods text</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-audit/SKILL.md">eeg-audit</a></h3><p>Independent model review</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-report/SKILL.md">eeg-report</a></h3><p>Reports and reproducibility receipts</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-pipeline/SKILL.md">eeg-pipeline</a></h3><p>Analysis orchestration</p></div><div class="resource-meta">Skill</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-recipe/SKILL.md">eeg-recipe</a></h3><p>Recipe execution and version tracking</p></div><div class="resource-meta">Skill</div></article>
+</div>
+<p id="resource-empty" hidden>Nothing matches. Try another word or topic.</p>
+<p class="note" style="margin-top:1rem">Recipe status and validation apply to the configurations recorded in each source. <a href="CERTIFICATION_LEVELS.html">Validation coverage</a></p>
+</section>
+
+<div class="tint"><section class="page-section wrap" id="get-started" aria-labelledby="get-started-title">
+<h2 id="get-started-title">Get started</h2>
+<div class="measure"><p>You need Python 3.10 or newer, an existing MNE environment, and a signed-in Codex CLI or Claude Code. The default package does not install MNE. If you do not have it yet, use <code>python -m pip install "auto-eeg-analysis[analysis]==0.3.4"</code> as the first command. The default audit stage also calls Codex CLI, so Claude Code users need that installed and signed in as well.</p></div>
+<div class="install-layout">
+<div><ol class="todo"><li>Create a project. It contains the AEA skills, recipes and tools.</li><li>Put compatible data in <code>my-eeg-study/raw/</code>.</li><li>Start your coding client in that folder and name the recipe that fits your paradigm.</li><li>Read the plan the agent drafts. Approve it before anything is computed.</li></ol><p class="links"><a href="GETTING_STARTED.html">Full setup and dependencies</a><a href="GETTING_STARTED.html#configure-the-reviewer">Configure the reviewer for the audit stage</a><a href="PACKAGES.html">Packages and versions</a></p></div>
+<div><div class="client-tabs" role="tablist" aria-label="Coding client"><button type="button" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="true" tabindex="0">Codex CLI</button><button type="button" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="false" tabindex="-1">Claude Code</button></div>
+<div role="tabpanel" id="panel-codex" aria-labelledby="tab-codex">
+<div class="code-heading"><span>In your terminal</span><button class="copy-button" data-copy="install-codex" type="button" aria-label="Copy install commands for Codex CLI">Copy</button></div>
+<pre><code id="install-codex">python -m pip install auto-eeg-analysis==0.3.4
 aea-eeg init ./my-eeg-study --agent codex
 cd my-eeg-study
-codex</code></pre><div class="code-heading"><span>Inside the coding client</span><button class="copy-button" data-copy="prompt-codex" type="button">Copy</button></div><pre><code id="prompt-codex">$eeg-recipe n400-semantic --data .</code></pre></div><div aria-labelledby="tab-claude" hidden="" id="panel-claude" role="tabpanel"><div class="code-heading"><span>In your terminal</span><button class="copy-button" data-copy="install-claude" type="button">Copy</button></div><pre><code id="install-claude">python -m pip install auto-eeg-analysis==0.3.4
+codex</code></pre>
+<div class="code-heading"><span>Inside the coding client</span><button class="copy-button" data-copy="prompt-codex" type="button" aria-label="Copy prompt for Codex CLI">Copy</button></div>
+<pre><code id="prompt-codex">$eeg-recipe n400-semantic --data .</code></pre>
+</div>
+<div role="tabpanel" id="panel-claude" aria-labelledby="tab-claude" hidden>
+<div class="code-heading"><span>In your terminal</span><button class="copy-button" data-copy="install-claude" type="button" aria-label="Copy install commands for Claude Code">Copy</button></div>
+<pre><code id="install-claude">python -m pip install auto-eeg-analysis==0.3.4
 aea-eeg init ./my-eeg-study --agent claude
 cd my-eeg-study
-claude</code></pre><div class="code-heading"><span>Inside the coding client</span><button class="copy-button" data-copy="prompt-claude" type="button">Copy</button></div><pre><code id="prompt-claude">/eeg-recipe n400-semantic --data .</code></pre></div><p data-copy-fallback="Select and copy the highlighted text." data-copy-success="Copied." id="copy-status" role="status"></p></div></div>
-<p>Place compatible data in my-eeg-study/raw/, then start your signed-in coding client in that project. Choose the recipe for your paradigm and approve the plan before computation. <a href="GETTING_STARTED.html#configure-the-reviewer">Configure the reviewer for the audit stage.</a></p>
-<details class="git-install"><summary>Install from a Git checkout</summary><div class="code-heading"><span>In your terminal</span><button class="copy-button" data-copy="install-git" type="button">Copy</button></div><pre><code id="install-git">git clone https://github.com/dengzhe-hou/Auto-EEG-Analysis.git
+claude</code></pre>
+<div class="code-heading"><span>Inside the coding client</span><button class="copy-button" data-copy="prompt-claude" type="button" aria-label="Copy prompt for Claude Code">Copy</button></div>
+<pre><code id="prompt-claude">/eeg-recipe n400-semantic --data .</code></pre>
+</div>
+<details class="git-install"><summary>Install from a Git checkout</summary>
+<div class="code-heading"><span>In your terminal</span><button class="copy-button" data-copy="install-git" type="button" aria-label="Copy Git checkout commands">Copy</button></div>
+<pre><code id="install-git">git clone https://github.com/dengzhe-hou/Auto-EEG-Analysis.git
 cd Auto-EEG-Analysis
 conda env create -f environment.yml
 conda activate aeais
-python tools/install_skills.py --agent codex
-codex</code></pre></details>
-<div class="matlab-route"><h3>Using MATLAB / EEGLAB?</h3><p>Install AEA 0.1.3 through the EEGLAB extension manager, or use the MATLAB toolbox preview. The native MATLAB route covers explicit ERP means from existing epochs. The broader library primarily uses MNE-Python.</p><div class="section-links"><a href="EEGLAB.html">EEGLAB 0.1.3 ↗</a><a href="WINDOWS_FIRST_RUN.html">Windows first report ↗</a><a href="MATLAB_NATIVE.html">Native MATLAB scope ↗</a></div></div>
-<div class="workflow"><h3>From a plan to saved analysis</h3><ol class="workflow-steps"><li><span aria-hidden="true" class="step-number">01</span><div><h3>Define the study</h3><p>Choose a recipe or skills and confirm the scientific choices.</p></div></li><li><span aria-hidden="true" class="step-number">02</span><div><h3>Execute the plan</h3><p>The coding agent adapts and runs scripts in your environment.</p></div></li><li><span aria-hidden="true" class="step-number">03</span><div><h3>Inspect and replay</h3><p>Keep the executed code, numerical results, figures and review records.</p></div></li></ol><a href="REPLAY.html">Replay instructions ↗</a></div>
-</section>
-<section aria-labelledby="evidence-title" class="page-section" data-nav-title="Validation" id="evidence">
-<div class="section-heading"><span aria-hidden="true" class="section-number">04</span><h2 id="evidence-title">What has been checked</h2><a href="CERTIFICATION_LEVELS.html">Validation coverage ↗</a></div>
-<p class="section-intro">Numerical comparisons are tied to documented settings and saved outputs.</p><dl class="evidence-list"><div><dt>ERP amplitudes</dt><dd>Selected comparisons with MNE-BIDS-Pipeline, EEGLAB and FieldTrip.</dd></div><div><dt>Cluster statistics</dt><dd>Selected observed t maps and cluster partitions compared with FieldTrip.</dd></div><div><dt>Spectral power</dt><dd>Band power checked with an independent Welch implementation.</dd></div></dl><p class="scope-note">Coverage is specific to the tested output and configuration. It does not certify every generated workflow.</p>
-</section>
-<section aria-labelledby="project-title" class="page-section" data-nav-title="Contribute" id="project">
-<div class="section-heading"><span aria-hidden="true" class="section-number">05</span><h2 id="project-title">Build on the library</h2></div><div class="project-columns"><div><p>Add a recipe, improve a skill, share a tutorial, or report a first run. The contribution guide explains the expected evidence and recognition policy.</p><div class="section-links"><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CONTRIBUTING.md">Contribution guide ↗</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues/new?template=first-run-platform-feedback.md">Report a first run ↗</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues">Questions and bugs ↗</a></div></div><div><h3>Cite the version you use</h3><p>Cite AEA with the software version or commit, and cite the original methods and datasets. For the paper &quot;Reusable skills for EEG analysis with AI agents&quot;, the Zenodo record (version 1.0.0) contains saved session outcomes, selected aggregate statistics and recount scripts. It does not include EEG signals, the tested software snapshot, original plans, generated programs or first deliveries. The complete archive is not yet public. Downloads from the older record (10.5281/zenodo.24012489) are restricted.</p><div class="section-links"><a href="https://arxiv.org/abs/2612.50781">arXiv paper ↗</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CITATION.cff">Software citation ↗</a><a href="https://doi.org/10.5281/zenodo.25829722">Research archive ↗</a></div></div></div>
-</section>
-<footer><a class="footer-brand" href="#main">Auto EEG Analysis</a><p>Detailed usage guides are maintained in English. Community tutorials in other languages are welcome.</p><div><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE-HOU">MITNC-1.0 (Dengzhe Hou)</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE">MIT (other contributors)</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep">Built on ARIS</a><span aria-current="page">English</span> · <a href="index.zh-CN.html">简体中文</a> · <a href="index.ja.html">日本語</a></div></footer>
+python tools/install_skills.py --agent both</code></pre>
+<p>Start <code>codex</code> or <code>claude</code> in the repository root. Put recordings in <code>projects/my-study/raw/</code> and give the recipe <code>--data projects/my-study</code>.</p>
+</details></div>
 </div>
+<h3 class="subhead">Using MATLAB or EEGLAB?</h3>
+<div class="measure"><p>Install AEA 0.1.3 through the EEGLAB extension manager, or use the MATLAB toolbox preview. The native MATLAB route computes mean ERP amplitudes from existing epochs, for the conditions, electrodes and time window you specify. The broader library primarily uses MNE-Python.</p></div>
+<p class="links"><a href="EEGLAB.html">EEGLAB extension</a><a href="WINDOWS_FIRST_RUN.html">First report on Windows</a><a href="MATLAB_NATIVE.html">Native MATLAB scope</a></p>
+</section></div>
+
+<section class="page-section wrap" id="evidence" aria-labelledby="evidence-title">
+<h2 id="evidence-title">What has been checked</h2>
+<div class="measure"><p>These comparisons test the calculations themselves, separately from any agent. Each applies to the settings and outputs recorded for it.</p></div>
+<table class="evidence"><thead><tr><th scope="col">Compared with</th><th scope="col">Result</th><th scope="col">Keep in mind</th></tr></thead><tbody>
+<tr><th scope="row">ERP amplitudes, MNE-BIDS-Pipeline</th><td>112 of 112 within 0.1 µV</td><td>Both use MNE kernels, so this tests how the steps are combined.</td></tr>
+<tr><th scope="row">ERP amplitudes, FieldTrip</th><td>74 of 74 within 0.1 µV once filter conventions were aligned</td><td>41 of 74 before alignment. Four components without trial rejection.</td></tr>
+<tr><th scope="row">ERP amplitudes, EEGLAB</th><td>101 of 112 within 0.1 µV</td><td>Original EEGLAB settings, not aligned further.</td></tr>
+<tr><th scope="row">Cluster statistics, FieldTrip</th><td>5,610 observed <i>t</i> values within 3.55 × 10<sup>−15</sup>, same clusters</td><td>Same input waves. Permutation <i>p</i> values are not covered.</td></tr>
+<tr><th scope="row">Welch band power, separate NumPy code</th><td>Equal to floating-point precision</td><td>After matching window and demeaning conventions.</td></tr>
+</tbody></table>
+<p class="measure" style="margin-top:1.5rem">Across the 22 skills, four have cross-toolbox evidence, one has a separate implementation check, three have behavioral checks, nine have known-input tests of selected operations, and five have interface checks only.</p>
+<p class="measure">Coverage is specific to the tested output and configuration. It does not certify every generated workflow.</p>
+<p class="links"><a href="CERTIFICATION_LEVELS.html">Validation coverage</a><a href="SKILL_EVIDENCE.html">Evidence for each skill</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/995f53d42cc74205b164e8711d4b289b8c2ad3a1/docs/BENCHMARK.md">Benchmark record</a></p>
+</section>
+
+<section class="page-section wrap" id="project" aria-labelledby="project-title">
+<h2 id="project-title">Contribute and cite</h2>
+<div class="measure"><p>Add a recipe, improve a skill, share a tutorial, or tell us how your first run went. The contribution guide explains the expected evidence and how contributors are credited.</p></div>
+<p class="links"><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CONTRIBUTING.md">Contribution guide</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues/new?template=first-run-platform-feedback.md">Report a first run</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues">Questions and bugs</a></p>
+<h3 class="subhead" id="cite">Cite the version you use</h3>
+<div class="measure"><p>Cite the paper, record the AEA version or commit you used, and cite the original methods and datasets.</p></div>
+<div class="code-heading"><span>BibTeX</span><button class="copy-button" data-copy="bibtex" type="button" aria-label="Copy BibTeX">Copy</button></div>
+<pre><code id="bibtex">@misc{hou2026aea,
+  title = {Reusable skills for {EEG} analysis with {AI} agents},
+  author = {Hou, Dengzhe},
+  year = {2026},
+  eprint = {2612.50781},
+  archivePrefix = {arXiv},
+  primaryClass = {q-bio.NC},
+  url = {https://arxiv.org/abs/2612.50781}
+}</code></pre>
+<p class="note measure">The Zenodo record for the paper (version 1.0.0) contains saved session outcomes, selected aggregate statistics and recount scripts. It does not include EEG signals, the tested software snapshot, original plans, generated programs or first deliveries. The complete archive is not yet public. Downloads from the older record (10.5281/zenodo.24012489) are restricted.</p>
+<p class="links"><a href="https://arxiv.org/abs/2612.50781">arXiv paper</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CITATION.cff">Software citation file</a><a href="https://doi.org/10.5281/zenodo.25829722">Zenodo record</a></p>
+</section>
 </main>
-</body></html>
+<p class="sr-only" id="copy-status" role="status" data-copy-success="Copied" data-copy-fallback="Selected, press Ctrl/Cmd+C"></p>
+
+<footer class="wrap">
+<p>Detailed usage guides are maintained in English. Community tutorials in other languages are welcome.</p>
+<p>Licenses: <a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE-HOU">MITNC-1.0 (Dengzhe Hou)</a>, <a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE">MIT (other contributors)</a>, recipe metadata CC BY 4.0, <a href="DATA_LICENSES.html">ERP CORE-derived data CC BY-SA 4.0</a>.</p>
+<p class="links"><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep">Built on ARIS</a><a href="llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>

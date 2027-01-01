@@ -29,6 +29,18 @@ include docs/assets/eeglab/01-eeglab-aea-menu.jpg
 include docs/assets/eeglab/02-settings-claude.jpg
 include docs/assets/eeglab/03-real-report-metrics.jpg
 include docs/assets/fonts/README.md
+include docs/assets/home/overview-en-dark.svg
+include docs/assets/home/overview-en-light.svg
+include docs/assets/home/overview-ja-dark.svg
+include docs/assets/home/overview-ja-light.svg
+include docs/assets/home/overview-zh-CN-dark.svg
+include docs/assets/home/overview-zh-CN-light.svg
+include docs/assets/home/results-en-dark.svg
+include docs/assets/home/results-en-light.svg
+include docs/assets/home/results-ja-dark.svg
+include docs/assets/home/results-ja-light.svg
+include docs/assets/home/results-zh-CN-dark.svg
+include docs/assets/home/results-zh-CN-light.svg
 include docs/assets/library-overview.svg
 include docs/assets/n400-example.png
 include environment.yml
@@ -202,6 +214,7 @@ include tools/env/requirements-optional.txt
 include tools/env/resolve_backend.py
 include tools/erp_cluster_report.schema.json
 include tools/erp_execution.py
+include tools/examples/gen_homepage_figures.py
 include tools/examples/gen_library_overview.py
 include tools/examples/gen_recipe_case_figures.py
 include tools/examples/n400/recipe_case_figure_data.npz

@@ -1,80 +1,293 @@
 <!DOCTYPE html>
-
 <html lang="zh-Hans">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Auto EEG Analysis · AEA</title>
-<meta content="让编程助手复用 EEG 分析流程。 选择工作流，确认分析方案，保留实际执行的代码、结果与报告。主要使用 MNE-Python，并提供部分 EEGLAB 和 FieldTrip 路线。" name="description"/>
-<meta content="#ffffff" name="theme-color"/>
-<meta content="Auto EEG Analysis · AEA" property="og:title"/>
-<meta content="让编程助手复用 EEG 分析流程。" property="og:description"/>
-<meta content="https://dengzhe-hou.github.io/Auto-EEG-Analysis/assets/n400-example.png" property="og:image"/>
-<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html" rel="canonical"/>
-<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.html" hreflang="en" rel="alternate"/><link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html" hreflang="zh-Hans" rel="alternate"/><link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.ja.html" hreflang="ja" rel="alternate"/>
-<link href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/" hreflang="x-default" rel="alternate"/>
-<link href="assets/site.css" rel="stylesheet"/>
-<script defer="" src="assets/site.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto EEG Analysis (AEA)：给编程助手用的 EEG 分析流程</title>
+<meta name="description" content="AEA 为 Codex 和 Claude Code 提供 22 个 EEG 分析技能和 10 个研究配方。你批准方案，编程助手负责执行，脚本、结果、图和方法文字都留在你手里。">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Auto EEG Analysis">
+<meta property="og:title" content="Auto EEG Analysis (AEA)：给编程助手用的 EEG 分析流程">
+<meta property="og:description" content="AEA 为 Codex 和 Claude Code 提供 22 个 EEG 分析技能和 10 个研究配方。你批准方案，编程助手负责执行，脚本、结果、图和方法文字都留在你手里。">
+<meta property="og:url" content="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://dengzhe-hou.github.io/Auto-EEG-Analysis/assets/home/social-card.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="给编程助手一套可以照着做的 EEG 流程。图为 20 名参与者的 N400 波形。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html">
+<link rel="alternate" hreflang="en" href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/">
+<link rel="alternate" hreflang="zh-Hans" href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html">
+<link rel="alternate" hreflang="ja" href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.ja.html">
+<link rel="alternate" hreflang="x-default" href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/">
+<link rel="icon" href="assets/home/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://dengzhe-hou.github.io/Auto-EEG-Analysis/#software",
+   "name": "Auto EEG Analysis",
+   "alternateName": [
+    "AEA",
+    "Automated EEG Analysis"
+   ],
+   "description": "AEA 为 Codex 和 Claude Code 提供 22 个 EEG 分析技能和 10 个研究配方。你批准方案，编程助手负责执行，脚本、结果、图和方法文字都留在你手里。",
+   "url": "https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html",
+   "codeRepository": "https://github.com/dengzhe-hou/Auto-EEG-Analysis",
+   "programmingLanguage": [
+    "Python",
+    "MATLAB"
+   ],
+   "license": [
+    "https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE-HOU",
+    "https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE"
+   ],
+   "author": {
+    "@id": "https://dengzhe-hou.github.io/Auto-EEG-Analysis/#author"
+   },
+   "image": "https://dengzhe-hou.github.io/Auto-EEG-Analysis/assets/home/social-card.png",
+   "inLanguage": "zh-Hans",
+   "citation": {
+    "@id": "https://arxiv.org/abs/2612.50781"
+   }
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://arxiv.org/abs/2612.50781",
+   "headline": "Reusable skills for EEG analysis with AI agents",
+   "author": {
+    "@id": "https://dengzhe-hou.github.io/Auto-EEG-Analysis/#author"
+   },
+   "datePublished": "2026-12-31",
+   "url": "https://arxiv.org/abs/2612.50781",
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "arXiv",
+    "value": "2612.50781"
+   },
+   "sameAs": "https://doi.org/10.48550/arXiv.2612.50781"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://dengzhe-hou.github.io/Auto-EEG-Analysis/#author",
+   "name": "Dengzhe Hou",
+   "affiliation": {
+    "@type": "Organization",
+    "name": "Tohoku University"
+   },
+   "url": "https://github.com/dengzhe-hou"
+  }
+ ]
+}
+</script>
 </head>
 <body>
-<a class="skip-link" href="#main">开始使用</a>
-<header class="site-header"><div class="header-inner">
-<a aria-label="AEA home" class="brand" href="#main">AEA<span aria-hidden="true" class="brand-mark">/</span></a>
-<nav aria-label="Site navigation" class="top-nav"><a href="#library">资源目录</a><a href="GETTING_STARTED.html">使用文档</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis">GitHub ↗</a></nav>
-<nav aria-label="Language" class="language-switcher"><a href="index.html">English</a> · <span aria-current="page">简体中文</span> · <a href="index.ja.html">日本語</a></nav>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="#main" aria-label="AEA，回到页首"><img src="assets/home/icon.svg" width="28" height="28" alt="">AEA</a>
+<nav class="top-nav" aria-label="主导航"><a href="#examples">分析实例</a><a href="#results">论文结果</a><a href="#library">资源目录</a><a href="#get-started">开始使用</a><a href="GETTING_STARTED.html">文档</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis">GitHub</a></nav>
+<nav class="language-switcher" aria-label="语言"><a href="index.html" hreflang="en" lang="en">English</a><span aria-current="page">简体中文</span><a href="index.ja.html" hreflang="ja" lang="ja">日本語</a></nav>
 </div></header>
+
 <main id="main">
-<section aria-labelledby="hero-title" class="hero container">
-<p class="hero-kicker">MNE-Python · EEGLAB · FieldTrip</p>
-<h1 id="hero-title">Auto EEG Analysis</h1>
-<p class="hero-lead">让编程助手复用 EEG 分析流程。</p>
-<p class="hero-description">选择工作流，确认分析方案，保留实际执行的代码、结果与报告。</p>
-<div class="hero-actions"><a class="button button-primary" href="#get-started">开始使用 ↗</a><a class="button button-outline" href="#library">浏览资源</a><a class="button button-text" href="https://github.com/dengzhe-hou/Auto-EEG-Analysis">GitHub ↗</a></div>
-<p class="hero-index"><a data-show-kind="skill" href="#library">22 技能</a><span aria-hidden="true">/</span><a data-show-kind="recipe" href="#library">10 配方</a><span aria-hidden="true">/</span><a href="https://arxiv.org/abs/2612.50781">arXiv ↗</a><span aria-hidden="true">/</span><a href="https://doi.org/10.5281/zenodo.25829722">Zenodo ↗</a></p>
+<section class="hero wrap" aria-labelledby="hero-title">
+<p class="hero-name">Auto EEG Analysis (AEA)</p>
+<h1 id="hero-title">让编程助手照着明确的流程做 EEG 分析</h1>
+<p class="hero-lead">编程助手写出的 MNE 代码能跑通，却仍可能用错事件码、时间窗或平均方法。AEA 用 22 个技能和 10 个研究配方把这些选择写清楚，交给 Codex 或 Claude Code 执行。方案由你批准，计算在你自己的 Python 环境里完成，脚本、结果、图和方法文字都会保存下来。</p>
+<div class="actions"><a class="button" href="#get-started">开始使用</a><a href="https://arxiv.org/abs/2612.50781">阅读论文</a><a href="#library" data-show-kind="recipe">10 个配方</a><a href="#library" data-show-kind="skill">22 个技能</a></div>
+<figure class="trace"><picture><source media="(max-width: 48rem)" srcset="assets/home/trace-zh-CN-narrow.svg" width="390" height="430"><img src="assets/home/trace-zh-CN.svg" width="1200" height="500" fetchpriority="high" alt="标出配方各项选择的 N400 波形。0 毫秒对齐目标词，基线为 −200 到 0 毫秒，在 CPz、Cz、Pz 上取 300–500 毫秒内无关减相关的平均。20 名参与者的均值为 −2.96 µV，SEM 为 0.47。"></picture>
+<figcaption><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n400-semantic/RECIPE.md">n400-semantic</a> 配方写明的各项选择，标在 20 名 <a href="https://erpinfo.org/erp-core">ERP CORE</a> 参与者的真实数据上。图中是不做 ICA 的固定教程，阴影为 ±1 SEM。</figcaption></figure>
 </section>
-<div class="container content">
-<section aria-labelledby="examples-title" class="page-section" data-nav-title="输出示例" id="examples">
-<div class="section-heading"><span aria-hidden="true" class="section-number">01</span><h2 id="examples-title">N400 分析示例</h2><a href="EXAMPLES.html">N400 / ERP CORE ↗</a></div>
-<p class="section-intro">一个固定的 N400 教程，从语义启动配方到 20 名 ERP CORE 参与者的保存结果。</p>
-<figure class="example-figure"><a href="assets/n400-example.png"><img alt="N400 ERP waveforms, descriptive scalp map and participant mean amplitudes from 20 ERP CORE participants" fetchpriority="high" height="1677" src="assets/n400-example.png" width="4251"/></a><figcaption>CPz/Cz/Pz 波形、描述性头皮图，以及 300–500 ms 的参与者幅值。阴影表示参与者间 ±1 SEM。这个固定教程不使用 ICA，与已记录的助手分析分别保存。</figcaption></figure>
-<div class="section-links"><a href="EXAMPLES.html#replot-the-saved-results">用保存的结果作图 ↗</a><a href="EXAMPLES.html#erp-core-complete-n400-recipe-case">运行完整教程 ↗</a><a href="EXAMPLES.html#adapt-a-recipe-to-your-study">助手执行案例 ↗</a></div>
+
+<section class="page-section wrap" id="why" aria-labelledby="why-title">
+<h2 id="why-title">直接让 AI 写 MNE 代码不行吗？</h2>
+<div class="measure"><p>有时一条没写明的小规则就会改变结果。<a href="https://arxiv.org/abs/2612.50781">论文</a>里有一类题目，要求测量陷波滤波去除了多少工频噪声。不使用 AEA 时，编程助手独立运行了 15 次，其中 14 次在每个频率上的功率谱都正确，报告的频带数值却是错的。这 14 次对噪声是否被抑制的判断仍然正确。</p><p>原因在于方案里的说法可以理解成对 49 到 51 Hz 的九个频点直接求平均，而参考算法做的是积分，首尾两个频点只算一半。AEA 的频谱技能写明了这条规则。</p></div>
+<div class="weights">
+<div><h3>不使用 AEA</h3><p>九个频点权重相同</p><div class="bins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="bin-axis" aria-hidden="true"><span>49 Hz</span><span>50 Hz</span><span>51 Hz</span></p><p class="outcome">15 次中 1 次正确</p></div>
+<div class="with"><h3>使用 AEA</h3><p>梯形积分，首尾频点权重减半</p><div class="bins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="bin-axis" aria-hidden="true"><span>49 Hz</span><span>50 Hz</span><span>51 Hz</span></p><p class="outcome">15 次全部正确</p></div>
+</div>
+<p class="note" style="margin-top:1.5rem">频点权重为示意图，运行次数来自论文。这是两组差距最大的一类任务，多数任务类型几乎没有差别。</p>
 </section>
-<section aria-labelledby="library-title" class="page-section" data-nav-title="资源目录" id="library">
-<div class="section-heading"><span aria-hidden="true" class="section-number">02</span><h2 id="library-title">资源目录</h2><span>22 + 10</span></div>
-<p class="section-intro">查找适合研究的配方，或单独的分析技能。直接打开源码，查看输入要求、方法与数值约定。</p>
-<div class="library-controls" hidden=""><div aria-label="Resource type" class="resource-kinds"><button aria-pressed="false" data-kind="all" type="button">全部资源</button><button aria-pressed="true" data-kind="recipe" type="button">配方</button><button aria-pressed="false" data-kind="skill" type="button">技能</button></div><div class="search-row"><label class="search-field"><span class="sr-only">搜索资源</span><input autocomplete="off" id="resource-search" placeholder="试试 N400、频谱、ICA…" type="search"/></label><label><span class="sr-only">全部主题</span><select id="resource-group"><option value="all">全部主题</option><option value="erp">事件相关</option><option value="continuous">连续信号</option><option value="preparation">数据准备</option><option value="outputs">统计与输出</option></select></label></div><p aria-live="polite" data-unit="个资源" id="resource-count"></p></div>
-<div class="resource-list"><article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/ern-flankers/RECIPE.md">ern-flankers</a></h3><p>N2、反应相关负波、额叶 theta</p></div><span class="resource-meta">已验证</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/mmn-oddball/RECIPE.md">mmn-oddball</a></h3><p>听觉失匹配负波</p></div><span class="resource-meta">已验证</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/p300-oddball/RECIPE.md">p300-oddball</a></h3><p>稀有目标诱发的 P300</p></div><span class="resource-meta">实验性 已记录组水平验证结果</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n170-faces/RECIPE.md">n170-faces</a></h3><p>人脸与非人脸对照</p></div><span class="resource-meta">已验证</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n170-face-inversion/RECIPE.md">n170-face-inversion</a></h3><p>正立与倒立人脸</p></div><span class="resource-meta">实验性</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n400-semantic/RECIPE.md">n400-semantic</a></h3><p>语义启动</p></div><span class="resource-meta">已验证</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/alpha-attention-cueing/RECIPE.md">alpha-attention-cueing</a></h3><p>后部 alpha 调制</p></div><span class="resource-meta">实验性</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/resting-microstate/RECIPE.md">resting-microstate</a></h3><p>静息态微状态图与动态</p></div><span class="resource-meta">已验证</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/resting-spectral-connectivity/RECIPE.md">resting-spectral-connectivity</a></h3><p>功率谱、非周期成分拟合、连接性</p></div><span class="resource-meta">已验证</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/complexity-anesthesia/RECIPE.md">complexity-anesthesia</a></h3><p>连续信号的复杂度与熵</p></div><span class="resource-meta">已验证 已检查清醒状态；此处尚未测试麻醉状态</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-preprocess/SKILL.md">eeg-preprocess</a></h3><p>滤波、参考与坏导</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-ica/SKILL.md">eeg-ica</a></h3><p>ICA 与成分标注</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-epoch/SKILL.md">eeg-epoch</a></h3><p>分段与伪迹剔除</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="erp" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-erp/SKILL.md">eeg-erp</a></h3><p>ERP 与成分测量</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="erp" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-tfr/SKILL.md">eeg-tfr</a></h3><p>时频分析</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-spectral/SKILL.md">eeg-spectral</a></h3><p>功率谱与频谱参数</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-stats/SKILL.md">eeg-stats</a></h3><p>统计推断</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-decoding/SKILL.md">eeg-decoding</a></h3><p>MVPA 与时间泛化</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-behavior/SKILL.md">eeg-behavior</a></h3><p>行为与试次层面的关联</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-connectivity/SKILL.md">eeg-connectivity</a></h3><p>功能连接与有向连接</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-microstate/SKILL.md">eeg-microstate</a></h3><p>微状态图与时间动态</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-complexity/SKILL.md">eeg-complexity</a></h3><p>熵与复杂度指标</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-source/SKILL.md">eeg-source</a></h3><p>源定位</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-bids/SKILL.md">eeg-bids</a></h3><p>BIDS-EEG 转换</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-qc/SKILL.md">eeg-qc</a></h3><p>数据质量检查</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-group-compare/SKILL.md">eeg-group-compare</a></h3><p>组间比较与效应量</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-figure/SKILL.md">eeg-figure</a></h3><p>绘图与数据一致性检查</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-methods-text/SKILL.md">eeg-methods-text</a></h3><p>COBIDAS-MEEG 方法文字</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-audit/SKILL.md">eeg-audit</a></h3><p>独立模型审阅</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-report/SKILL.md">eeg-report</a></h3><p>报告与可复算记录</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-pipeline/SKILL.md">eeg-pipeline</a></h3><p>分析编排</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article><article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-recipe/SKILL.md">eeg-recipe</a></h3><p>配方执行与版本记录</p></div><span class="resource-meta">技能</span><span aria-hidden="true" class="resource-arrow">↗</span></article></div><p hidden="" id="resource-empty">没有匹配的资源，请尝试其他关键词或主题。</p>
-<p class="scope-note">配方状态与验证适用于各源码文件记录的具体配置。 <a href="CERTIFICATION_LEVELS.html">验证范围 ↗</a></p>
-<noscript><p><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/tree/main/skills">技能</a> · <a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/README.md">配方完整目录</a></p></noscript>
+
+<section class="page-section wrap" id="examples" aria-labelledby="examples-title">
+<h2 id="examples-title">一次真实分析，从提问到报告</h2>
+<div class="measure"><p>下面是论文中记录的一次运行。研究者想知道，与前面的词无关的目标词，是否会比相关的目标词引起更负的 N400。计算由编程助手完成。</p></div>
+<ol class="steps">
+<li><div><h3>1. 问题与数据</h3><p class="who"><b>研究者</b></p></div><div><p>研究者提供研究问题、脑电记录和每个事件码的含义。</p></div><dl class="settings"><dt>数据</dt><dd>20 名 ERP CORE 参与者</dd><dt>相关词</dt><dd>事件码 211、212</dd><dt>无关词</dt><dd>事件码 221、222</dd></dl></li>
+<li><div><h3>2. 分析方案</h3><p class="who"><b class="agent">编程助手</b> + <b>研究者</b></p></div><div><p>编程助手起草数据说明和分析方案，研究者批准了方案。</p></div><dl class="settings"><dt>滤波</dt><dd>0.1–30 Hz</dd><dt>分段</dt><dd>−200 到 800 ms</dd><dt>基线</dt><dd>−200 到 0 ms</dd><dt>测量</dt><dd>CPz、Cz、Pz，300–500 ms</dd><dt>试次下限</dt><dd>每个条件 30 个</dd><dt>检验</dt><dd>基于簇（cluster）的置换检验，5,000 次</dd></dl></li>
+<li><div><h3>3. 需要判断的地方</h3><p class="who"><b class="agent">编程助手</b> + <b>研究者</b></p></div><div><p>ICA 之后，13 名参与者共有 43 个成分难以判定。编程助手逐个提出处理建议，研究者采纳了这些建议，但没有逐一查看全部诊断图。</p></div><dl class="settings"><dt>去除</dt><dd>18 个成分</dd><dt>保留</dt><dd>25 个成分</dd></dl></li>
+<li><div><h3>4. 结果</h3><p class="who"><b class="agent">编程助手</b></p></div><div><p>20 名参与者全部纳入。无关词引起的电压更负，符合 N400 的预期方向。</p></div><dl class="settings"><dt>平均差值</dt><dd>−3.39 µV</dd><dt>95% 区间</dt><dd>−4.13 到 −2.65 µV</dd><dt>簇检验</dt><dd><i>p</i> = 0.0002</dd></dl><figure class="panels"><img src="assets/home/paper-fig3b.png" width="596" height="564" loading="lazy" alt="CPz、Cz、Pz 上相关与无关目标词的平均波形"><img src="assets/home/paper-fig3c.png" width="596" height="564" loading="lazy" alt="无关减相关的差异波，在 300 到 500 毫秒之间最负"><img src="assets/home/paper-fig3d.png" width="596" height="564" loading="lazy" alt="300–500 毫秒差值的头皮地形图，中央顶区为负"><figcaption>取自<a href="https://arxiv.org/abs/2612.50781">论文</a>图 3 的 b–d。阴影为 ±1 SEM，灰色区域为 300–500 ms。数据衍生自 ERP CORE，许可为 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。</figcaption></figure></li>
+<li><div><h3>5. 核对与报告</h3><p class="who"><b class="agent">编程助手</b> + <b>研究者</b></p></div><div><p>起初有三项比较超出容差。从 ICA 检查点重新处理其中 13 名参与者的数据后，问题得到解决。之后用修正过的代码从原始脑电数据重新计算，全部比较通过。脚本、统计结果、图、方法文字和审阅记录都有保存。</p></div><dl class="settings"><dt>重新计算</dt><dd>7,517 项比较全部通过</dd></dl></li>
+</ol>
+<p class="note" style="margin-top:1rem">这次运行使用 Codex CLI 和 gpt-6.1-sol，助手事先看到过配方公布的验证数值。分析在 1024 Hz 下进行，使用了 ICA 和局部 AutoReject。页首的固定教程两者都没有用，采样率为 256 Hz。两次分析有多处设置不同，−3.39 与 −2.96 µV 的差别不能只归因于 ICA。</p>
+<p class="links"><a href="EXAMPLES.html#adapt-a-recipe-to-your-study">用你的编程助手做这项分析</a><a href="REPLAY.html">如何重新计算并核对</a></p>
+<details id="replot"><summary>自己重画教程图</summary>
+<div class="measure"><p>教程用到的平均数据就在仓库里。装好 Python 环境和 Arial 或 Helvetica 字体后，运行下面的命令即可重画，不用下载脑电数据，也不用模型账户。</p></div>
+<div class="code-heading"><span>在仓库根目录运行</span><button class="copy-button" data-copy="replot-command" type="button" aria-label="复制重画命令">复制</button></div>
+<pre><code id="replot-command">python tools/examples/gen_recipe_case_figures.py --run-dir projects/n400-recipe-figure --figure-data tools/examples/n400/recipe_case_figure_data.npz --summary tools/examples/n400/recipe_case_results.json</code></pre>
+<figure class="tutorial"><div class="scroll" tabindex="0" role="group" aria-label="教程图，小屏幕上可左右滑动"><a href="assets/n400-example.png"><img src="assets/n400-example.png" width="4251" height="1677" loading="lazy" alt="教程图分三部分，依次是 N400 波形、363 毫秒差值的头皮地形图，以及每名参与者的幅值，组均值接近 −3 µV"></a></div><figcaption>CPz/Cz/Pz 波形（阴影为 ±1 SEM）、描述性头皮地形图，以及每名参与者在 300–500 ms 的平均幅值。固定教程不使用 ICA，与上面由编程助手完成的分析不是同一次分析。</figcaption></figure>
+<p class="links"><a href="EXAMPLES.html#replot-the-saved-results">用保存的结果作图</a><a href="EXAMPLES.html#erp-core-complete-n400-recipe-case">运行完整教程</a></p>
+</details>
 </section>
-<section aria-labelledby="get-started-title" class="page-section" data-nav-title="开始使用" id="get-started">
-<div class="section-heading"><span aria-hidden="true" class="section-number">03</span><h2 id="get-started-title">开始使用</h2><a href="PACKAGES.html">安装包与版本 ↗</a></div>
-<p class="section-intro">沿用你的编程客户端和分析环境。</p>
-<div class="install-layout"><div class="install-description"><h3>Python / MNE</h3><p>PyPI 软件包会创建包含 AEA 资源的新工程，需要 Python 3.10+ 和已有的 MNE 环境。默认安装包不包含科学计算依赖。</p><p><a href="GETTING_STARTED.html">完整安装与依赖说明 ↗</a></p></div><div class="installation-example"><div aria-label="Coding client" class="client-tabs" role="tablist"><button aria-controls="panel-codex" aria-selected="true" id="tab-codex" role="tab" tabindex="0" type="button">Codex CLI</button><button aria-controls="panel-claude" aria-selected="false" id="tab-claude" role="tab" tabindex="-1" type="button">Claude Code</button></div><div aria-labelledby="tab-codex" id="panel-codex" role="tabpanel"><div class="code-heading"><span>在终端输入</span><button class="copy-button" data-copy="install-codex" type="button">复制</button></div><pre><code id="install-codex">python -m pip install auto-eeg-analysis==0.3.4
+
+<div class="tint"><section class="page-section wrap" id="results" aria-labelledby="results-title">
+<h2 id="results-title">论文的主要结果</h2>
+<div class="measure"><p>同一个模型 Claude Haiku 5.5，在使用和不使用 AEA 两种条件下完成同样的 100 个请求，各做三次。分析方案事先已经定好。脑电记录是新增的，但两个数据来源和这些任务类型在开发 AEA 时都用过。多步骤流程是另一项测试，用了另外 24 份记录，同样各做三次。</p></div>
+<p class="legend" aria-hidden="true"><span class="aea">使用 AEA</span><span>不使用 AEA</span></p>
+<dl class="bars">
+<div><dt>结果字段正确<small>要求给出的数值、排序、类别或状态与参考结果一致。每组 300 次</small></dt><dd><div class="bar aea"><i style="--v:99.67%" aria-hidden="true"></i><span><span class="sr-only">使用 AEA </span><b>299/300</b> (99.7%)</span></div><div class="bar"><i style="--v:90.67%" aria-hidden="true"></i><span><span class="sr-only">不使用 AEA </span><b>272/300</b> (90.7%)</span></div><p class="diff">相差 9.00 个百分点，近似 95% 区间为 2.11 到 22.69。</p></dd></div>
+<div><dt>完整交付<small>除结果外，文件、证据和报告也要合格。每组 300 次</small></dt><dd><div class="bar aea"><i style="--v:98.00%" aria-hidden="true"></i><span><span class="sr-only">使用 AEA </span><b>294/300</b> (98.0%)</span></div><div class="bar"><i style="--v:82.67%" aria-hidden="true"></i><span><span class="sr-only">不使用 AEA </span><b>248/300</b> (82.7%)</span></div><p class="diff">相差 15.33 个百分点，近似 95% 区间为 5.20 到 29.51。</p></dd></div>
+<div><dt>较长的多步骤流程<small>完整的 N400、N2pc 或记忆 theta 分析。每组 72 次</small></dt><dd><div class="bar aea"><i style="--v:62.50%" aria-hidden="true"></i><span><span class="sr-only">使用 AEA </span><b>45/72</b> (62.5%)</span></div><div class="bar"><i style="--v:58.33%" aria-hidden="true"></i><span><span class="sr-only">不使用 AEA </span><b>42/72</b> (58.3%)</span></div><p class="diff">没有看到明显优势。单看 N400，不使用 AEA 时完成得更多，为 21/24 对 18/24。</p></dd></div>
+</dl>
+<div class="two">
+<div><h3>错误出在哪里</h3><p>按任务类型统计结果字段有误的运行次数。不使用 AEA 时，一半的错误来自同一类任务。</p>
+<table class="misses"><thead><tr><th scope="col">任务类型</th><th scope="col">不使用 AEA</th><th scope="col">使用 AEA</th></tr></thead><tbody>
+<tr><th scope="row">工频噪声比</th><td>14 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></td><td class="aea">0 </td></tr>
+<tr><th scope="row">alpha 对比</th><td>5 <i></i><i></i><i></i><i></i><i></i></td><td class="aea">0 </td></tr>
+<tr><th scope="row">wPLI 对比</th><td>3 <i></i><i></i><i></i></td><td class="aea">0 </td></tr>
+<tr><th scope="row">alpha 峰值</th><td>2 <i></i><i></i></td><td class="aea">0 </td></tr>
+<tr><th scope="row">alpha 功率</th><td>1 <i></i></td><td class="aea">0 </td></tr>
+<tr><th scope="row">陷波前后 PSD</th><td>1 <i></i></td><td class="aea">0 </td></tr>
+<tr><th scope="row">统计推断的限制</th><td>1 <i></i></td><td class="aea">0 </td></tr>
+<tr><th scope="row">PLV</th><td>1 <i></i></td><td class="aea">0 </td></tr>
+<tr><th scope="row">相关分析</th><td>0 </td><td class="aea">1 <i></i></td></tr>
+<tr><th scope="row">其余 10 类</th><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<div><h3>这些结果能说明什么</h3><ul class="limits"><li>只涉及一个模型，任务类型也都在开发 AEA 时用过。没有在其他模型或新的任务类型上比较过使用与不使用 AEA 的差别。</li><li>去掉工频噪声这一类后，差距从 9.00 降到 4.56 个百分点（0.77 到 10.90）。</li><li>使用 AEA 后，Haiku 的分析总费用增加了 88.7%。</li><li>Claude Sonnet 5.5 不使用 AEA 时，结果字段有 298/300 次正确，费用约为 Haiku 加 AEA 的九倍。</li><li>方案是事先定好的，所以这项测试不反映编程助手自己选择方法的能力。</li></ul>
+<p class="links"><a href="https://arxiv.org/abs/2612.50781">arXiv 论文</a><a href="https://doi.org/10.5281/zenodo.25829722">每次运行的结果与统计脚本</a></p></div>
+</div>
+</section></div>
+
+<section class="page-section wrap" id="library" aria-labelledby="library-title">
+<h2 id="library-title">资源目录</h2>
+<div class="measure"><p>配方对应一整套研究设计，技能对应一类操作。点开后可在 GitHub 上查看输入要求、方法和数值约定。</p></div>
+<div class="library-controls" hidden><div class="resource-kinds" role="group" aria-label="资源类型"><button type="button" data-kind="all" aria-pressed="false">全部</button><button type="button" data-kind="recipe" aria-pressed="true">配方</button><button type="button" data-kind="skill" aria-pressed="false">技能</button></div>
+<div class="search-row"><label><span class="sr-only">搜索资源</span><input id="resource-search" type="search" autocomplete="off" placeholder="试试 N400、频谱、ICA"></label><label><span class="sr-only">主题</span><select id="resource-group"><option value="all">全部主题</option><option value="erp">事件相关</option><option value="continuous">连续信号</option><option value="preparation">数据准备</option><option value="outputs">统计与输出</option></select></label></div>
+<p id="resource-count" aria-live="polite" data-unit="个资源" data-unit-one="个资源"></p></div>
+<div class="resource-list">
+<article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/ern-flankers/RECIPE.md">ern-flankers</a></h3><p>N2、反应相关负波、额叶 theta</p></div><div class="resource-meta"><span class="status">已验证</span></div></article>
+<article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/mmn-oddball/RECIPE.md">mmn-oddball</a></h3><p>听觉失匹配负波</p></div><div class="resource-meta"><span class="status">已验证</span></div></article>
+<article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/p300-oddball/RECIPE.md">p300-oddball</a></h3><p>小概率目标刺激诱发的 P300</p></div><div class="resource-meta"><span class="status experimental">实验性</span>已记录组水平验证结果。</div></article>
+<article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n170-faces/RECIPE.md">n170-faces</a></h3><p>人脸与非人脸对照</p></div><div class="resource-meta"><span class="status">已验证</span></div></article>
+<article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n170-face-inversion/RECIPE.md">n170-face-inversion</a></h3><p>正立与倒立人脸</p></div><div class="resource-meta"><span class="status experimental">实验性</span></div></article>
+<article class="resource-item" data-group="erp" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n400-semantic/RECIPE.md">n400-semantic</a></h3><p>语义启动</p></div><div class="resource-meta"><span class="status">已验证</span></div></article>
+<article class="resource-item" data-group="continuous" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/alpha-attention-cueing/RECIPE.md">alpha-attention-cueing</a></h3><p>后部 alpha 调制</p></div><div class="resource-meta"><span class="status experimental">实验性</span></div></article>
+<article class="resource-item" data-group="continuous" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/resting-microstate/RECIPE.md">resting-microstate</a></h3><p>静息态微状态地形图与时间动态</p></div><div class="resource-meta"><span class="status">已验证</span></div></article>
+<article class="resource-item" data-group="continuous" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/resting-spectral-connectivity/RECIPE.md">resting-spectral-connectivity</a></h3><p>功率谱、非周期成分拟合、连接性</p></div><div class="resource-meta"><span class="status">已验证</span></div></article>
+<article class="resource-item" data-group="continuous" data-kind="recipe"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/complexity-anesthesia/RECIPE.md">complexity-anesthesia</a></h3><p>连续信号的复杂度与熵</p></div><div class="resource-meta"><span class="status">已验证</span>仅检查了清醒状态，尚未测试麻醉状态。</div></article>
+<article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-preprocess/SKILL.md">eeg-preprocess</a></h3><p>滤波、参考与坏导</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-ica/SKILL.md">eeg-ica</a></h3><p>ICA 与成分标注</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-epoch/SKILL.md">eeg-epoch</a></h3><p>分段与伪迹剔除</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="erp" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-erp/SKILL.md">eeg-erp</a></h3><p>ERP 与成分测量</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="erp" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-tfr/SKILL.md">eeg-tfr</a></h3><p>时频分析</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-spectral/SKILL.md">eeg-spectral</a></h3><p>功率谱与频谱参数</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-stats/SKILL.md">eeg-stats</a></h3><p>统计推断</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-decoding/SKILL.md">eeg-decoding</a></h3><p>MVPA 与时间泛化</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-behavior/SKILL.md">eeg-behavior</a></h3><p>行为与试次层面的关联</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-connectivity/SKILL.md">eeg-connectivity</a></h3><p>功能连接与有向连接</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-microstate/SKILL.md">eeg-microstate</a></h3><p>微状态图与时间动态</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-complexity/SKILL.md">eeg-complexity</a></h3><p>熵与复杂度指标</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="continuous" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-source/SKILL.md">eeg-source</a></h3><p>源定位</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-bids/SKILL.md">eeg-bids</a></h3><p>BIDS-EEG 转换</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="preparation" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-qc/SKILL.md">eeg-qc</a></h3><p>数据质量检查</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-group-compare/SKILL.md">eeg-group-compare</a></h3><p>组间比较与效应量</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-figure/SKILL.md">eeg-figure</a></h3><p>绘图与数据一致性检查</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-methods-text/SKILL.md">eeg-methods-text</a></h3><p>COBIDAS-MEEG 方法文字</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-audit/SKILL.md">eeg-audit</a></h3><p>独立模型审阅</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-report/SKILL.md">eeg-report</a></h3><p>报告与可复算记录</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-pipeline/SKILL.md">eeg-pipeline</a></h3><p>分析编排</p></div><div class="resource-meta">技能</div></article>
+<article class="resource-item" data-group="outputs" data-kind="skill"><div><h3><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/skills/eeg-recipe/SKILL.md">eeg-recipe</a></h3><p>配方执行与版本记录</p></div><div class="resource-meta">技能</div></article>
+</div>
+<p id="resource-empty" hidden>没有匹配的资源，请换个关键词或主题。</p>
+<p class="note" style="margin-top:1rem">配方的状态和验证结果只适用于各配方文件中记录的具体配置。 <a href="CERTIFICATION_LEVELS.html">验证范围</a></p>
+</section>
+
+<div class="tint"><section class="page-section wrap" id="get-started" aria-labelledby="get-started-title">
+<h2 id="get-started-title">开始使用</h2>
+<div class="measure"><p>需要 Python 3.10 或更高版本、已有的 MNE 环境，以及已登录的 Codex CLI 或 Claude Code。默认安装包不带 MNE。如果还没有装，第一条命令改用 <code>python -m pip install "auto-eeg-analysis[analysis]==0.3.4"</code>。默认的审阅阶段还会调用 Codex CLI，所以使用 Claude Code 时也要装好并登录 Codex CLI。</p></div>
+<div class="install-layout">
+<div><ol class="todo"><li>创建工程，里面会带上 AEA 的技能、配方和工具。</li><li>把兼容的数据放进 <code>my-eeg-study/raw/</code>。</li><li>在该目录启动编程客户端，指定适合你实验范式的配方。</li><li>阅读助手起草的方案，批准之后再开始计算。</li></ol><p class="links"><a href="GETTING_STARTED.html">完整安装与依赖说明</a><a href="GETTING_STARTED.html#configure-the-reviewer">为审阅阶段配置审阅模型</a><a href="PACKAGES.html">安装包与版本</a></p></div>
+<div><div class="client-tabs" role="tablist" aria-label="编程客户端"><button type="button" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="true" tabindex="0">Codex CLI</button><button type="button" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="false" tabindex="-1">Claude Code</button></div>
+<div role="tabpanel" id="panel-codex" aria-labelledby="tab-codex">
+<div class="code-heading"><span>在终端输入</span><button class="copy-button" data-copy="install-codex" type="button" aria-label="复制 Codex CLI 安装命令">复制</button></div>
+<pre><code id="install-codex">python -m pip install auto-eeg-analysis==0.3.4
 aea-eeg init ./my-eeg-study --agent codex
 cd my-eeg-study
-codex</code></pre><div class="code-heading"><span>在编程客户端内输入</span><button class="copy-button" data-copy="prompt-codex" type="button">复制</button></div><pre><code id="prompt-codex">$eeg-recipe n400-semantic --data .</code></pre></div><div aria-labelledby="tab-claude" hidden="" id="panel-claude" role="tabpanel"><div class="code-heading"><span>在终端输入</span><button class="copy-button" data-copy="install-claude" type="button">复制</button></div><pre><code id="install-claude">python -m pip install auto-eeg-analysis==0.3.4
+codex</code></pre>
+<div class="code-heading"><span>在编程客户端内输入</span><button class="copy-button" data-copy="prompt-codex" type="button" aria-label="复制 Codex CLI 提示词">复制</button></div>
+<pre><code id="prompt-codex">$eeg-recipe n400-semantic --data .</code></pre>
+</div>
+<div role="tabpanel" id="panel-claude" aria-labelledby="tab-claude" hidden>
+<div class="code-heading"><span>在终端输入</span><button class="copy-button" data-copy="install-claude" type="button" aria-label="复制 Claude Code 安装命令">复制</button></div>
+<pre><code id="install-claude">python -m pip install auto-eeg-analysis==0.3.4
 aea-eeg init ./my-eeg-study --agent claude
 cd my-eeg-study
-claude</code></pre><div class="code-heading"><span>在编程客户端内输入</span><button class="copy-button" data-copy="prompt-claude" type="button">复制</button></div><pre><code id="prompt-claude">/eeg-recipe n400-semantic --data .</code></pre></div><p data-copy-fallback="请复制已选中的文字。" data-copy-success="已复制。" id="copy-status" role="status"></p></div></div>
-<p>把兼容数据放入 my-eeg-study/raw/，在该工程内启动已登录的编程客户端。选择适合范式的配方，计算前确认分析方案。 <a href="GETTING_STARTED.html#configure-the-reviewer">为审阅阶段配置审阅模型。</a></p>
-<details class="git-install"><summary>从 Git 源码安装</summary><div class="code-heading"><span>在终端输入</span><button class="copy-button" data-copy="install-git" type="button">复制</button></div><pre><code id="install-git">git clone https://github.com/dengzhe-hou/Auto-EEG-Analysis.git
+claude</code></pre>
+<div class="code-heading"><span>在编程客户端内输入</span><button class="copy-button" data-copy="prompt-claude" type="button" aria-label="复制 Claude Code 提示词">复制</button></div>
+<pre><code id="prompt-claude">/eeg-recipe n400-semantic --data .</code></pre>
+</div>
+<details class="git-install"><summary>从 Git 源码安装</summary>
+<div class="code-heading"><span>在终端输入</span><button class="copy-button" data-copy="install-git" type="button" aria-label="复制 Git 源码安装命令">复制</button></div>
+<pre><code id="install-git">git clone https://github.com/dengzhe-hou/Auto-EEG-Analysis.git
 cd Auto-EEG-Analysis
 conda env create -f environment.yml
 conda activate aeais
-python tools/install_skills.py --agent codex
-codex</code></pre></details>
-<div class="matlab-route"><h3>使用 MATLAB / EEGLAB？</h3><p>通过 EEGLAB 扩展管理器安装 AEA 0.1.3，或使用 MATLAB 工具箱预览包。原生 MATLAB 路线支持从已有 epochs 计算明确指定的 ERP 均值。更广泛的资源库主要使用 MNE-Python。</p><div class="section-links"><a href="EEGLAB.html">EEGLAB 0.1.3 ↗</a><a href="WINDOWS_FIRST_RUN.html">Windows 首次报告指南 ↗</a><a href="MATLAB_NATIVE.html">MATLAB 原生路线范围 ↗</a></div></div>
-<div class="workflow"><h3>从方案到保存的分析</h3><ol class="workflow-steps"><li><span aria-hidden="true" class="step-number">01</span><div><h3>明确研究</h3><p>选择配方或技能，确认科学处理选择。</p></div></li><li><span aria-hidden="true" class="step-number">02</span><div><h3>执行方案</h3><p>编程助手在你的环境中调整并运行脚本。</p></div></li><li><span aria-hidden="true" class="step-number">03</span><div><h3>检查与重放</h3><p>保留实际代码、数值结果、图与审阅记录。</p></div></li></ol><a href="REPLAY.html">重放说明 ↗</a></div>
-</section>
-<section aria-labelledby="evidence-title" class="page-section" data-nav-title="验证范围" id="evidence">
-<div class="section-heading"><span aria-hidden="true" class="section-number">04</span><h2 id="evidence-title">已经检查了什么</h2><a href="CERTIFICATION_LEVELS.html">验证范围 ↗</a></div>
-<p class="section-intro">数值比较对应明确记录的设置与保存输出。</p><dl class="evidence-list"><div><dt>ERP 幅值</dt><dd>部分结果与 MNE-BIDS-Pipeline、EEGLAB 和 FieldTrip 比较。</dd></div><div><dt>Cluster 统计</dt><dd>部分观测 t 图与 cluster 分区同 FieldTrip 比较。</dd></div><div><dt>频谱功率</dt><dd>使用独立 Welch 实现检查频带功率。</dd></div></dl><p class="scope-note">验证范围取决于测试过的输出和配置，不代表每个生成的工作流都已认证。</p>
-</section>
-<section aria-labelledby="project-title" class="page-section" data-nav-title="参与贡献" id="project">
-<div class="section-heading"><span aria-hidden="true" class="section-number">05</span><h2 id="project-title">一起完善资源库</h2></div><div class="project-columns"><div><p>可以添加配方、改进技能、分享教程，或报告首次运行情况。贡献指南说明需要保留的证据和贡献认可规则。</p><div class="section-links"><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CONTRIBUTING.md">贡献指南 ↗</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues/new?template=first-run-platform-feedback.md">报告首次运行 ↗</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues">使用问题与故障 ↗</a></div></div><div><h3>引用实际使用的版本</h3><p>引用 AEA 时记录软件版本或提交，同时引用原始方法和数据集。论文“Reusable skills for EEG analysis with AI agents”对应的Zenodo 记录（版本 1.0.0）仅包含已存逐场结果、部分汇总统计和重计脚本，不含脑电信号、受测软件快照、原始方案、生成程序和首次交付。完整档案尚未公开。旧记录（10.5281/zenodo.24012489）的下载受限。</p><div class="section-links"><a href="https://arxiv.org/abs/2612.50781">arXiv 论文 ↗</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CITATION.cff">软件引用信息 ↗</a><a href="https://doi.org/10.5281/zenodo.25829722">研究材料归档 ↗</a></div></div></div>
-</section>
-<footer><a class="footer-brand" href="#main">Auto EEG Analysis</a><p>详细使用教程维护英文版本，欢迎提交其他语言的社区教程。</p><div><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE-HOU">MITNC-1.0 (Dengzhe Hou)</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE">MIT (other contributors)</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep">Built on ARIS</a><a href="index.html">English</a> · <span aria-current="page">简体中文</span> · <a href="index.ja.html">日本語</a></div></footer>
+python tools/install_skills.py --agent both</code></pre>
+<p>在仓库根目录启动 <code>codex</code> 或 <code>claude</code>。把记录放进 <code>projects/my-study/raw/</code>，配方的数据参数写成 <code>--data projects/my-study</code>。</p>
+</details></div>
 </div>
+<h3 class="subhead">使用 MATLAB 或 EEGLAB？</h3>
+<div class="measure"><p>可以通过 EEGLAB 扩展管理器安装 AEA 0.1.3，或使用 MATLAB 工具箱预览包。原生 MATLAB 流程可以用已分段的数据，按指定的条件、电极和时间窗计算 ERP 平均幅值，其余大部分资源主要使用 MNE-Python。</p></div>
+<p class="links"><a href="EEGLAB.html">EEGLAB 扩展</a><a href="WINDOWS_FIRST_RUN.html">在 Windows 上完成第一份报告</a><a href="MATLAB_NATIVE.html">原生 MATLAB 流程的范围</a></p>
+</section></div>
+
+<section class="page-section wrap" id="evidence" aria-labelledby="evidence-title">
+<h2 id="evidence-title">已经检查了什么</h2>
+<div class="measure"><p>下面的比较检验计算本身，与编程助手的表现分开。每一项只适用于当时记录的设置和输出。</p></div>
+<table class="evidence"><thead><tr><th scope="col">比较对象</th><th scope="col">结果</th><th scope="col">需要注意</th></tr></thead><tbody>
+<tr><th scope="row">ERP 幅值，对照 MNE-BIDS-Pipeline</th><td>112 个幅值全部相差不超过 0.1 µV</td><td>两者都用 MNE 的底层计算，所以检验的是各步骤的组合方式。</td></tr>
+<tr><th scope="row">ERP 幅值，对照 FieldTrip</th><td>统一滤波约定后，74 个幅值全部相差不超过 0.1 µV</td><td>统一之前为 41 个。涉及四个不剔除试次的成分。</td></tr>
+<tr><th scope="row">ERP 幅值，对照 EEGLAB</th><td>112 个中 101 个相差不超过 0.1 µV</td><td>使用 EEGLAB 原有设置，没有进一步统一。</td></tr>
+<tr><th scope="row">簇统计量，对照 FieldTrip</th><td>5,610 个观测 <i>t</i> 值相差不超过 3.55 × 10<sup>−15</sup>，簇的划分一致</td><td>输入波形相同，不涉及置换检验的 <i>p</i> 值。</td></tr>
+<tr><th scope="row">Welch 频带功率，对照独立 NumPy 代码</th><td>在浮点精度内一致</td><td>前提是窗函数和去均值的约定相同。</td></tr>
+</tbody></table>
+<p class="measure" style="margin-top:1.5rem">22 个技能中，4 个有跨工具箱证据，1 个有独立实现的核对，3 个检查过编程助手使用该技能时的表现，9 个用已知输入测试过部分操作，5 个只做过接口检查。</p>
+<p class="measure">验证范围取决于测试过的输出和配置，不代表每个生成的工作流都已认证。</p>
+<p class="links"><a href="CERTIFICATION_LEVELS.html">验证范围</a><a href="SKILL_EVIDENCE.html">每个技能的证据</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/995f53d42cc74205b164e8711d4b289b8c2ad3a1/docs/BENCHMARK.md">基准记录</a></p>
+</section>
+
+<section class="page-section wrap" id="project" aria-labelledby="project-title">
+<h2 id="project-title">参与贡献与引用</h2>
+<div class="measure"><p>欢迎添加配方、改进技能、分享教程，或告诉我们你第一次运行的情况。贡献指南写明了需要提供的证据和署名办法。</p></div>
+<p class="links"><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CONTRIBUTING.md">贡献指南</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues/new?template=first-run-platform-feedback.md">反馈首次运行情况</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues">提问与报告故障</a></p>
+<h3 class="subhead" id="cite">引用实际使用的版本</h3>
+<div class="measure"><p>请引用论文，记录所用的 AEA 版本或提交，并引用原始方法和数据集。</p></div>
+<div class="code-heading"><span>BibTeX</span><button class="copy-button" data-copy="bibtex" type="button" aria-label="复制 BibTeX">复制</button></div>
+<pre><code id="bibtex">@misc{hou2026aea,
+  title = {Reusable skills for {EEG} analysis with {AI} agents},
+  author = {Hou, Dengzhe},
+  year = {2026},
+  eprint = {2612.50781},
+  archivePrefix = {arXiv},
+  primaryClass = {q-bio.NC},
+  url = {https://arxiv.org/abs/2612.50781}
+}</code></pre>
+<p class="note measure">论文对应的 Zenodo 记录（版本 1.0.0）包含每次运行的判定结果、部分汇总统计和重新统计用的脚本，不含脑电信号、测试时所用的软件快照、原始分析方案、编程助手生成的程序和首次提交的结果。完整档案尚未公开。旧记录（10.5281/zenodo.24012489）的下载受限。</p>
+<p class="links"><a href="https://arxiv.org/abs/2612.50781">arXiv 论文</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CITATION.cff">软件引用信息</a><a href="https://doi.org/10.5281/zenodo.25829722">Zenodo 记录</a></p>
+</section>
 </main>
-</body></html>
+<p class="sr-only" id="copy-status" role="status" data-copy-success="已复制" data-copy-fallback="已选中，请按 Ctrl/Cmd+C"></p>
+
+<footer class="wrap">
+<p>详细使用教程以英文版为准，欢迎提交其他语言的社区教程。</p>
+<p>许可：<a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE-HOU">MITNC-1.0（Dengzhe Hou）</a>，<a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE">MIT（其他贡献者）</a>，配方元数据 CC BY 4.0，<a href="DATA_LICENSES.html">ERP CORE 衍生数据 CC BY-SA 4.0</a>。</p>
+<p class="links"><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CHANGELOG.md">更新记录</a><a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep">基于 ARIS</a><a href="llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>
