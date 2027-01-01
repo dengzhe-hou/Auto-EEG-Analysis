@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 title: "Automated EEG Analysis (AEA)"
 message: >
-  Cite AEA and record the software version or commit used. Also cite the source
+  Cite the arXiv paper and record the AEA version or commit used. Also cite the source
   papers declared by the recipes you use. The referenced Zenodo dataset contains
   saved session outcomes, selected aggregate statistics and recount scripts,
   version 1.0.0, and is separate from the current software packages.
@@ -29,6 +29,21 @@ keywords:
   - EEGLAB
   - FieldTrip
 license-url: "https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE"
+preferred-citation:
+  type: generic
+  title: "Reusable skills for EEG analysis with AI agents"
+  authors:
+    - family-names: Hou
+      given-names: Dengzhe
+      affiliation: Tohoku University
+  year: 2026
+  month: 12
+  doi: "10.48550/arXiv.2612.50781"
+  url: "https://arxiv.org/abs/2612.50781"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.50781"
+      description: "arXiv preprint"
 references:
   - type: data
     title: 'Session outcomes and recount scripts for "Reusable skills for EEG analysis with AI agents"'
