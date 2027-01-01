@@ -2,13 +2,18 @@
 
 # Auto EEG Analysis
 
-**エージェントに、EEG解析の手順書を渡す。**
-
 [![arXiv 2612.50781](https://img.shields.io/badge/arXiv-2612.50781-b31b1b)](https://arxiv.org/abs/2612.50781)
 [![PyPI version](https://img.shields.io/pypi/v/auto-eeg-analysis?color=0072b2)](https://pypi.org/project/auto-eeg-analysis/)
 [![Python 3.10 or newer](https://img.shields.io/badge/python-3.10%2B-0072b2)](docs/GETTING_STARTED.md)
 [![CI status](https://github.com/dengzhe-hou/Auto-EEG-Analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/dengzhe-hou/Auto-EEG-Analysis/actions/workflows/ci.yml)
 [![License: MITNC-1.0 and MIT](https://img.shields.io/badge/license-MITNC--1.0%20and%20MIT-50606c)](#license)
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/home/overview-ja-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/assets/home/overview-ja-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home/overview-ja-dark.svg">
+  <img src="docs/assets/home/overview-ja-light.svg" width="100%" alt="EEG研究に必要な4つのことと、対応するAEAの手順、スキル、確かめ方をまとめた表。科学的な選択は、研究者が承認する計画で固定する。ノイズが少なく説明の整った記録には、読み込み、品質確認、フィルタ、ICA、エポック化が対応する。前処理とエポック化は最終的なERP振幅をほかのツールボックスと比較し、残りは既知の入力で検査した。明記された数値の決まりはERP、スペクトル、結合性、統計などを扱う。一部の演算は数値で検査し、群間比較と行動解析はインターフェースの検査のみ。ほかの人が確かめられる結果は図、方法欄の文章、報告、監査。スクリプトは再実行でき、監査と図の検査は誤りを仕込んで動作を確認した。">
+</picture>
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語**
 
@@ -16,14 +21,21 @@
 
 </div>
 
-エージェントが書いたMNEのコードは、動いていてもイベントコードや時間窓、平均の取り方を間違えていることがあります。AEAは、計算をCodexやClaude Codeに任せつつ、科学的な判断は自分で行いたいEEG研究者のためのライブラリです。**22のスキル**と**10の研究レシピ**に、手順、設定、確認項目を書き出しています。計画を承認するのは研究者です。計算は手元のPython環境で行われ、スクリプト、数値、図、論文の方法欄に使う文章が残ります。
+エージェントが書いたMNEのコードは、動いていてもイベントコードや時間窓、平均の取り方を間違えていることがあります。AEAは、計算をCodexやClaude Codeに任せつつ、科学的な判断は自分で行いたいEEG研究者のためのライブラリです。次のものを用意しています。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home/overview-ja-dark.svg">
-  <img src="docs/assets/home/overview-ja-light.svg" width="100%" alt="概要：研究者が計画を決めて承認し、エージェントがAEAに沿って実行し、スクリプトと結果が残る">
-</picture>
+1. **10の研究レシピ**は、N400やP300から安静時の結合性まで、研究デザイン全体を扱います。検証済みか実験段階かをそれぞれ明記しています。
+2. **22のスキル**は、処理の種類ごとに入力、手法、数値計算の決まりを記しています。
+3. **計画は研究者が承認**します。計算はその後に、手元のPython環境で行われます。
+4. **ファイルは手元に残ります。** スクリプト、数値、図、方法欄の文章があるので、再実行して確かめられます。
 
-<sub>上は役割分担の模式図、下の波形はN400チュートリアルの実際の出力です。</sub>
+同じモデルでAEAの有無を比べた結果です。数値は[論文](https://arxiv.org/abs/2612.50781)によります。比較に使ったモデルはClaude Haiku 5.5の1つだけで、どちらも事前に決めた同じ計画に従いました。多くの課題ではほとんど差がありませんでした。
+
+|  | エージェントのみ | AEAを使うエージェント |
+| --- | --- | --- |
+| **手順の決まった短い課題** | 300セッション中272で結果項目が正しい | 300セッション中299 |
+| **そのうち差が最大の課題、電源ノイズの帯域値** | 計画は各周波数点の単純平均とも読めた。基準値と一致したのは15セッション中1 | 両端の点の重みは半分、とスペクトル解析スキルに明記。15セッションすべて一致 |
+| **長い多段階ワークフロー** | 72セッション中42で全項目に合格 | 72セッション中45。はっきりした優位なし |
+| **短い課題の解析費用** | 低い | 88.7%高い |
 
 [例](#example) · [論文の結果](#results) · [クイックスタート](#quickstart) · [ライブラリ](#library) · [検証範囲](#validation) · [貢献](#contributing) · [引用](#cite)
 
@@ -50,6 +62,8 @@ python tools/examples/gen_recipe_case_figures.py --run-dir projects/n400-recipe-
 [論文](https://arxiv.org/abs/2612.50781)では、1つのモデル（Claude Haiku 5.5）に、同じ100件の依頼をAEAありとなしで3回ずつ行わせました。解析計画は事前に決めてあります。多段階ワークフローは別の評価で、ほかの24件の記録を使い、同じく3回ずつ行いました。
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/home/results-ja-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/assets/home/results-ja-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home/results-ja-dark.svg">
   <img src="docs/assets/home/results-ja-light.svg" width="100%" alt="AEAありとなしで合格したセッション数。結果項目は300中299と272。全項目に合格した成果物は300中294と248。多段階ワークフローは72中45と42。">
 </picture>
