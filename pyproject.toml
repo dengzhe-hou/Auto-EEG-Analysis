@@ -8,8 +8,8 @@ version = "0.3.5"
 description = "Reusable EEG analysis skills and study recipes for large language model agents"
 readme = "packaging/README.md"
 requires-python = ">=3.10"
-license = "MIT AND CC-BY-4.0"
-license-files = ["LICENSE"]
+license = "LicenseRef-MITNC-1.0 AND MIT AND CC-BY-4.0"
+license-files = ["LICENSE", "LICENSE-HOU"]
 authors = [{name = "Dengzhe Hou"}]
 keywords = ["EEG", "MNE", "agent", "skills", "neuroscience"]
 classifiers = [

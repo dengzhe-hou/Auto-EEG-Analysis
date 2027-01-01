@@ -28,7 +28,7 @@ keywords:
   - MNE-Python
   - EEGLAB
   - FieldTrip
-license: MIT
+license-url: "https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE"
 references:
   - type: data
     title: 'Session outcomes and recount scripts for "Reusable skills for EEG analysis with AI agents"'

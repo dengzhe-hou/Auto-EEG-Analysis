@@ -169,4 +169,4 @@ Maintainers reserve the right at any stage, including after merge, to decline, d
 
 ## License
 
-The repository is distributed under the [MIT License](LICENSE). Existing recipe frontmatter also declares `CC-BY-4.0`, so preserve its license and attribution fields when editing a recipe.
+The [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE-HOU) applies to the current software components authored solely by Dengzhe Hou. The existing [MIT notice](LICENSE) remains in force for other contributors’ code and prior releases. Third-party materials, recipes and ERP CORE derivatives keep their separate licenses. Existing recipe frontmatter also declares `CC-BY-4.0`, so preserve its license and attribution fields when editing a recipe.

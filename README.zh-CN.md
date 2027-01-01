@@ -107,4 +107,6 @@ MNE-Python 是主要后端。EEGLAB 和 FieldTrip 提供独立比较与部分替
 
 详细使用教程维护英文版本，欢迎提交其他语言的社区教程。
 
-[MIT](LICENSE) · Recipe metadata CC BY 4.0 · [ERP CORE-derived data CC BY-SA 4.0](docs/DATA_LICENSES.md) · Built on [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)
+[MITNC-1.0 (Dengzhe Hou)](LICENSE-HOU) · [MIT (other contributors)](LICENSE) · Recipe metadata CC BY 4.0 · [ERP CORE-derived data CC BY-SA 4.0](docs/DATA_LICENSES.md) · Built on [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)
+
+The [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE-HOU) applies to the current software components authored solely by Dengzhe Hou. The existing [MIT notice](LICENSE) remains in force for other contributors’ code and prior releases. Third-party materials, recipes and ERP CORE derivatives keep their separate licenses.
