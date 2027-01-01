@@ -1,6 +1,6 @@
 # Data attribution and licenses
 
-AEA code is released under the [MIT license](../LICENSE). That license does not cover the data files listed here, which are derived from ERP CORE.
+AEA software components authored solely by Dengzhe Hou are released under the [MIT + NO CLAUDE License (MITNC-1.0)](../LICENSE-HOU). The [MIT license](../LICENSE) applies to other contributors’ code and prior releases. Neither license covers the data files listed here, which are derived from ERP CORE.
 
 ## ERP CORE
 
