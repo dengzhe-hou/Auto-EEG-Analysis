@@ -1,0 +1,17 @@
+{
+  "python": "3.12.12",
+  "platform": "Linux (x86_64)",
+  "packages": {
+    "mne": "1.13.2",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "stages": [
+    "W",
+    "N1",
+    "N2",
+    "N3",
+    "REM"
+  ]
+}

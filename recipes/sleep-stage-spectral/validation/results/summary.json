@@ -1,0 +1,427 @@
+{
+  "recipe": "sleep-stage-spectral",
+  "method": "sleep-edf",
+  "case": "sleep-edf-age-night1-n10",
+  "dataset": "PhysioNet Sleep-EDF Expanded (sleep-cassette, Night 1)",
+  "dataset_doi": "10.1109/10.867928",
+  "n_subjects": 10,
+  "subjects": [
+    "SC4001",
+    "SC4011",
+    "SC4021",
+    "SC4031",
+    "SC4041",
+    "SC4051",
+    "SC4061",
+    "SC4071",
+    "SC4081",
+    "SC4091"
+  ],
+  "primary_channel": "EEG Fpz-Cz",
+  "posterior_channel": "EEG Pz-Oz",
+  "macro_architecture_group_mean": {
+    "mean_trimmed_recording_min": 495.65,
+    "mean_total_sleep_time_min": 407.65,
+    "mean_sleep_efficiency_pct": 81.77877030518958,
+    "mean_stage_pct_of_tst": {
+      "N1": 9.267151259781363,
+      "N2": 51.96451313670427,
+      "N3": 19.549933381581376,
+      "REM": 19.218402221932983
+    }
+  },
+  "primary_contrasts": [
+    {
+      "id": "C1_delta_N3_minus_REM",
+      "metric": "relative_delta",
+      "stage_a": "N3",
+      "stage_b": "REM",
+      "predicted_direction": "positive",
+      "status": "computed",
+      "n_pairs": 10,
+      "subjects_included": [
+        "SC4001",
+        "SC4011",
+        "SC4021",
+        "SC4031",
+        "SC4041",
+        "SC4051",
+        "SC4061",
+        "SC4071",
+        "SC4081",
+        "SC4091"
+      ],
+      "subjects_excluded": [],
+      "mean_stage_a": 0.9313996685552043,
+      "sd_stage_a": 0.02421757847211842,
+      "mean_stage_b": 0.7131307160599359,
+      "sd_stage_b": 0.052739071806496535,
+      "mean_difference": 0.2182689524952684,
+      "sd_difference": 0.04875814815746776,
+      "sem_difference": 0.015418680266954032,
+      "cohens_dz": 4.476563625639636,
+      "paired_t": 14.156137147682584,
+      "degrees_of_freedom": 9,
+      "p_two_sided": 1.8633401113215969e-07,
+      "wilcoxon_statistic": 0.0,
+      "wilcoxon_p_two_sided": 0.001953125,
+      "direction_matches_prediction": true,
+      "p_fdr": 7.453360445286387e-07,
+      "significant_fdr": true
+    },
+    {
+      "id": "C2_sigma_N2_minus_REM",
+      "metric": "relative_sigma",
+      "stage_a": "N2",
+      "stage_b": "REM",
+      "predicted_direction": "positive",
+      "status": "computed",
+      "n_pairs": 10,
+      "subjects_included": [
+        "SC4001",
+        "SC4011",
+        "SC4021",
+        "SC4031",
+        "SC4041",
+        "SC4051",
+        "SC4061",
+        "SC4071",
+        "SC4081",
+        "SC4091"
+      ],
+      "subjects_excluded": [],
+      "mean_stage_a": 0.04356240891823816,
+      "sd_stage_a": 0.02112763538894002,
+      "mean_stage_b": 0.024726984523487098,
+      "sd_stage_b": 0.007657462946566101,
+      "mean_difference": 0.018835424394751075,
+      "sd_difference": 0.01879973934487503,
+      "sem_difference": 0.0059449995747286825,
+      "cohens_dz": 1.0018981672682485,
+      "paired_t": 3.1682801921160237,
+      "degrees_of_freedom": 9,
+      "p_two_sided": 0.011397446984054036,
+      "wilcoxon_statistic": 3.0,
+      "wilcoxon_p_two_sided": 0.009765625,
+      "direction_matches_prediction": true,
+      "p_fdr": 0.011397446984054036,
+      "significant_fdr": true
+    },
+    {
+      "id": "C3_aperiodic_N3_minus_W",
+      "metric": "aperiodic_exponent",
+      "stage_a": "N3",
+      "stage_b": "W",
+      "predicted_direction": "positive",
+      "status": "computed",
+      "n_pairs": 10,
+      "subjects_included": [
+        "SC4001",
+        "SC4011",
+        "SC4021",
+        "SC4031",
+        "SC4041",
+        "SC4051",
+        "SC4061",
+        "SC4071",
+        "SC4081",
+        "SC4091"
+      ],
+      "subjects_excluded": [],
+      "mean_stage_a": 1.3738139486788117,
+      "sd_stage_a": 0.723082395696648,
+      "mean_stage_b": 0.1634670533207979,
+      "sd_stage_b": 0.3510979275818569,
+      "mean_difference": 1.2103468953580139,
+      "sd_difference": 0.6420020245933175,
+      "sem_difference": 0.20301886601543181,
+      "cohens_dz": 1.8852695926071574,
+      "paired_t": 5.961745916096356,
+      "degrees_of_freedom": 9,
+      "p_two_sided": 0.00021224620300643659,
+      "wilcoxon_statistic": 1.0,
+      "wilcoxon_p_two_sided": 0.00390625,
+      "direction_matches_prediction": true,
+      "p_fdr": 0.00042449240601287317,
+      "significant_fdr": true
+    },
+    {
+      "id": "C4_spindle_density_N2_minus_REM",
+      "metric": "spindle_density_per_min",
+      "stage_a": "N2",
+      "stage_b": "REM",
+      "predicted_direction": "positive",
+      "status": "computed",
+      "n_pairs": 10,
+      "subjects_included": [
+        "SC4001",
+        "SC4011",
+        "SC4021",
+        "SC4031",
+        "SC4041",
+        "SC4051",
+        "SC4061",
+        "SC4071",
+        "SC4081",
+        "SC4091"
+      ],
+      "subjects_excluded": [],
+      "mean_stage_a": 3.304113608764402,
+      "sd_stage_a": 1.8115370262734605,
+      "mean_stage_b": 0.11514408824426163,
+      "sd_stage_b": 0.16325832854976496,
+      "mean_difference": 3.18896952052014,
+      "sd_difference": 1.8404733230841248,
+      "sem_difference": 0.5820087673724788,
+      "cohens_dz": 1.7326898904333523,
+      "paired_t": 5.479246532516987,
+      "degrees_of_freedom": 9,
+      "p_two_sided": 0.0003905455237005119,
+      "wilcoxon_statistic": 0.0,
+      "wilcoxon_p_two_sided": 0.001953125,
+      "direction_matches_prediction": true,
+      "p_fdr": 0.0005207273649340159,
+      "significant_fdr": true
+    }
+  ],
+  "secondary_contrasts": [
+    {
+      "id": "S1_posterior_alpha_W_minus_N2",
+      "metric": "posterior_relative_alpha",
+      "stage_a": "W",
+      "stage_b": "N2",
+      "predicted_direction": "positive",
+      "status": "computed",
+      "n_pairs": 10,
+      "subjects_included": [
+        "SC4001",
+        "SC4011",
+        "SC4021",
+        "SC4031",
+        "SC4041",
+        "SC4051",
+        "SC4061",
+        "SC4071",
+        "SC4081",
+        "SC4091"
+      ],
+      "subjects_excluded": [],
+      "mean_stage_a": 0.16136677354111822,
+      "sd_stage_a": 0.11372593074509409,
+      "mean_stage_b": 0.04541760770075208,
+      "sd_stage_b": 0.01584638025806998,
+      "mean_difference": 0.11594916584036612,
+      "sd_difference": 0.11559683637219696,
+      "sem_difference": 0.036554929324593796,
+      "cohens_dz": 1.00304791618202,
+      "paired_t": 3.1719160174208474,
+      "degrees_of_freedom": 9,
+      "p_two_sided": 0.011331027330546424,
+      "wilcoxon_statistic": 0.0,
+      "wilcoxon_p_two_sided": 0.001953125,
+      "direction_matches_prediction": true
+    },
+    {
+      "id": "S2_delta_N3_minus_W",
+      "metric": "relative_delta",
+      "stage_a": "N3",
+      "stage_b": "W",
+      "predicted_direction": "positive",
+      "status": "computed",
+      "n_pairs": 10,
+      "subjects_included": [
+        "SC4001",
+        "SC4011",
+        "SC4021",
+        "SC4031",
+        "SC4041",
+        "SC4051",
+        "SC4061",
+        "SC4071",
+        "SC4081",
+        "SC4091"
+      ],
+      "subjects_excluded": [],
+      "mean_stage_a": 0.9313996685552043,
+      "sd_stage_a": 0.02421757847211842,
+      "mean_stage_b": 0.8505103781428465,
+      "sd_stage_b": 0.07401370876364219,
+      "mean_difference": 0.0808892904123579,
+      "sd_difference": 0.0679657573175316,
+      "sem_difference": 0.02149265960216557,
+      "cohens_dz": 1.1901477097422515,
+      "paired_t": 3.7635775148184827,
+      "degrees_of_freedom": 9,
+      "p_two_sided": 0.004460355785290802,
+      "wilcoxon_statistic": 0.0,
+      "wilcoxon_p_two_sided": 0.001953125,
+      "direction_matches_prediction": true
+    }
+  ],
+  "loso_decoding": {
+    "status": "computed",
+    "classifier": "shrinkage_lda_temporal_context",
+    "lda_shrinkage": 0.15,
+    "prior_power": 0.5,
+    "n_folds": 10,
+    "mean_fold_accuracy": 0.8172615859349965,
+    "mean_fold_balanced_accuracy": 0.7843248931054286,
+    "mean_fold_macro_f1": 0.7535305191017424,
+    "mean_fold_cohens_kappa": 0.7476477179512404,
+    "pooled_accuracy": 0.813477252093211,
+    "pooled_balanced_accuracy": 0.7783553661269458,
+    "pooled_macro_f1": 0.7645411134364314,
+    "pooled_cohens_kappa": 0.7474425424366455,
+    "per_stage": {
+      "W": {
+        "support": 1760,
+        "precision": 0.9361438313701178,
+        "recall": 0.8579545454545454,
+        "f1": 0.8953453898606581
+      },
+      "N1": {
+        "support": 764,
+        "precision": 0.4625,
+        "recall": 0.48429319371727747,
+        "f1": 0.4731457800511509
+      },
+      "N2": {
+        "support": 4312,
+        "precision": 0.9138110072689511,
+        "recall": 0.8163265306122449,
+        "f1": 0.8623223909848113
+      },
+      "N3": {
+        "support": 1483,
+        "precision": 0.8072215422276622,
+        "recall": 0.8894133513149022,
+        "f1": 0.84632659608598
+      },
+      "REM": {
+        "support": 1594,
+        "precision": 0.6678252234359484,
+        "recall": 0.8437892095357591,
+        "f1": 0.7455654101995566
+      }
+    },
+    "confusion_matrix": [
+      [
+        1510,
+        171,
+        6,
+        8,
+        65
+      ],
+      [
+        85,
+        370,
+        73,
+        5,
+        231
+      ],
+      [
+        14,
+        104,
+        3520,
+        302,
+        372
+      ],
+      [
+        3,
+        1,
+        159,
+        1319,
+        1
+      ],
+      [
+        1,
+        154,
+        94,
+        0,
+        1345
+      ]
+    ],
+    "folds": [
+      {
+        "subject": "SC4001",
+        "n_epochs": 841,
+        "accuracy": 0.7657550535077289,
+        "balanced_accuracy": 0.6797243246848529,
+        "macro_f1": 0.6491784468818468,
+        "cohens_kappa": 0.6969563388268003
+      },
+      {
+        "subject": "SC4011",
+        "n_epochs": 1103,
+        "accuracy": 0.8168631006346329,
+        "balanced_accuracy": 0.7892645468658952,
+        "macro_f1": 0.7378755206759073,
+        "cohens_kappa": 0.7409307868957299
+      },
+      {
+        "subject": "SC4021",
+        "n_epochs": 1025,
+        "accuracy": 0.7082926829268292,
+        "balanced_accuracy": 0.7792845662113997,
+        "macro_f1": 0.689608658045118,
+        "cohens_kappa": 0.6093675316514585
+      },
+      {
+        "subject": "SC4031",
+        "n_epochs": 952,
+        "accuracy": 0.8350840336134454,
+        "balanced_accuracy": 0.7751353840529542,
+        "macro_f1": 0.7489427016609695,
+        "cohens_kappa": 0.7559484543489194
+      },
+      {
+        "subject": "SC4041",
+        "n_epochs": 1235,
+        "accuracy": 0.7522267206477733,
+        "balanced_accuracy": 0.7367986772384232,
+        "macro_f1": 0.7205594104444567,
+        "cohens_kappa": 0.6506930034153353
+      },
+      {
+        "subject": "SC4051",
+        "n_epochs": 672,
+        "accuracy": 0.8541666666666666,
+        "balanced_accuracy": 0.7850449080050599,
+        "macro_f1": 0.7668121309636404,
+        "cohens_kappa": 0.8057660261609473
+      },
+      {
+        "subject": "SC4061",
+        "n_epochs": 843,
+        "accuracy": 0.900355871886121,
+        "balanced_accuracy": 0.893575338915024,
+        "macro_f1": 0.8647177064535375,
+        "cohens_kappa": 0.8597773848161475
+      },
+      {
+        "subject": "SC4071",
+        "n_epochs": 976,
+        "accuracy": 0.9026639344262295,
+        "balanced_accuracy": 0.8579195689199315,
+        "macro_f1": 0.8693006902264703,
+        "cohens_kappa": 0.8665011849603621
+      },
+      {
+        "subject": "SC4081",
+        "n_epochs": 1134,
+        "accuracy": 0.8403880070546738,
+        "balanced_accuracy": 0.7574620025591594,
+        "macro_f1": 0.7709394182704148,
+        "cohens_kappa": 0.7870976976918833
+      },
+      {
+        "subject": "SC4091",
+        "n_epochs": 1132,
+        "accuracy": 0.7968197879858657,
+        "balanced_accuracy": 0.7890396136015865,
+        "macro_f1": 0.7173705073950625,
+        "cohens_kappa": 0.7034387707448202
+      }
+    ]
+  }
+}

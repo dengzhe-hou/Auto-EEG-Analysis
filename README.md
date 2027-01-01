@@ -10,7 +10,7 @@
 
 </div>
 
-AEA provides **22 analysis skills and 10 study recipes** for coding agents. You approve the scientific plan. The agent reads the procedures and runs code in your environment, retaining scripts, results, figures and review records.
+AEA provides **22 analysis skills and 11 study recipes** for coding agents. You approve the scientific plan. The agent reads the procedures and runs code in your environment, retaining scripts, results, figures and review records.
 
 [Quickstart](#quickstart) · [Explore the library](#library) · [Validation](#validation) · [Contribute](#contributing)
 
@@ -57,7 +57,7 @@ Install AEA 0.1.3 through the EEGLAB extension manager, or use the MATLAB toolbo
 <a id="library"></a>
 ## Explore the library
 
-### 10 Recipes
+### 11 Recipes
 
 | Recipes | Analysis | Status |
 | --- | --- | --- |
@@ -71,6 +71,7 @@ Install AEA 0.1.3 through the EEGLAB extension manager, or use the MATLAB toolbo
 | [resting-microstate](recipes/resting-microstate/RECIPE.md) | Resting microstate maps and dynamics | Validated |
 | [resting-spectral-connectivity](recipes/resting-spectral-connectivity/RECIPE.md) | Power spectra, aperiodic fits, connectivity | Validated |
 | [complexity-anesthesia](recipes/complexity-anesthesia/RECIPE.md) | Continuous complexity and entropy | Validated. Awake-state check only. Anesthesia untested. |
+| [sleep-stage-spectral](recipes/sleep-stage-spectral/RECIPE.md) | Sleep stage spectra, 1/f slope, spindles, LOSO staging | Validated. PhysioNet Sleep-EDF Night 1 (N=10). |
 
 Recipe status and validation apply to the configurations recorded in each source. [Recipe catalogue](recipes/README.md)
 

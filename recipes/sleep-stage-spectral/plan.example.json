@@ -1,0 +1,103 @@
+{
+  "recipe": "sleep-stage-spectral",
+  "method": "sleep-edf",
+  "case": "sleep-edf-age-night1",
+  "people": [
+    {
+      "subject": "SC4001",
+      "psg": "physionet-sleep-data/SC4001E0-PSG.edf",
+      "hypnogram": "physionet-sleep-data/SC4001EC-Hypnogram.edf"
+    },
+    {
+      "subject": "SC4011",
+      "psg": "physionet-sleep-data/SC4011E0-PSG.edf",
+      "hypnogram": "physionet-sleep-data/SC4011EH-Hypnogram.edf"
+    }
+  ],
+  "analysis_plan": {
+    "channels": [
+      "EEG Fpz-Cz",
+      "EEG Pz-Oz"
+    ],
+    "primary_channel": "EEG Fpz-Cz",
+    "posterior_channel": "EEG Pz-Oz",
+    "preprocessing": {
+      "l_freq_hz": 0.3,
+      "h_freq_hz": 45.0,
+      "notch_hz": null
+    },
+    "epoching": {
+      "epoch_seconds": 30.0,
+      "trim_wake_min": 30.0,
+      "max_peak_to_peak_uv": 1000.0,
+      "min_epochs_per_stage": 5,
+      "annotation_map": {
+        "Sleep stage W": "W",
+        "Sleep stage 1": "N1",
+        "Sleep stage 2": "N2",
+        "Sleep stage 3": "N3",
+        "Sleep stage 4": "N3",
+        "Sleep stage R": "REM"
+      }
+    },
+    "spectral": {
+      "window": "hann",
+      "segment_seconds": 4.0,
+      "overlap_fraction": 0.5,
+      "total_power_hz": [
+        0.5,
+        30.0
+      ],
+      "bands_hz": {
+        "delta": [
+          0.5,
+          4.0
+        ],
+        "theta": [
+          4.0,
+          8.0
+        ],
+        "alpha": [
+          8.0,
+          12.0
+        ],
+        "sigma": [
+          11.0,
+          16.0
+        ],
+        "beta": [
+          16.0,
+          30.0
+        ]
+      },
+      "aperiodic_fit_hz": [
+        30.0,
+        45.0
+      ]
+    },
+    "spindles": {
+      "band_hz": [
+        11.0,
+        16.0
+      ],
+      "broad_hz": [
+        0.3,
+        30.0
+      ],
+      "rms_window_s": 0.3,
+      "n2_mad_threshold": 1.5,
+      "min_relative_sigma": 0.18,
+      "min_rms_uv": 3.5,
+      "min_duration_s": 0.5,
+      "max_duration_s": 2.0,
+      "merge_gap_s": 0.1
+    },
+    "decoding": {
+      "lda_shrinkage": 0.15,
+      "prior_power": 0.5
+    },
+    "statistics": {
+      "fdr_alpha": 0.05
+    }
+  }
+}
