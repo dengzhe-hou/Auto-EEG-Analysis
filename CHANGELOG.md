@@ -20,7 +20,7 @@
 ## Choose a version
 
 The website and setup commands describe **`main`**, which includes fixes and examples
-added after the latest tagged release, **v0.3.2**. The tag is a fixed historical
+added after the latest tagged release, **v0.3.4**, which matches the PyPI package. Each tag is a fixed historical
 snapshot; it does not receive later fixes.
 
 - **Use `main`** for the current instructions, saved-analysis replay helpers and
