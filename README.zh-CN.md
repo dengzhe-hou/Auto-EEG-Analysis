@@ -6,7 +6,7 @@
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md)
 
-[Website](https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html) · [使用文档](docs/GETTING_STARTED.md) · [PyPI package](https://pypi.org/project/auto-eeg-analysis/0.3.4/) · [EEGLAB 0.1.3](docs/EEGLAB.md) · [Zenodo](https://doi.org/10.5281/zenodo.25829722)
+[Website](https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html) · [使用文档](docs/GETTING_STARTED.md) · [PyPI package](https://pypi.org/project/auto-eeg-analysis/0.3.4/) · [EEGLAB 0.1.3](docs/EEGLAB.md) · [arXiv](https://arxiv.org/abs/2612.50781) · [Zenodo](https://doi.org/10.5281/zenodo.25829722)
 
 </div>
 
@@ -102,6 +102,20 @@ MNE-Python 是主要后端。EEGLAB 和 FieldTrip 提供独立比较与部分替
 ## 引用实际使用的版本
 
 引用 AEA 时记录软件版本或提交，同时引用原始方法和数据集。论文“Reusable skills for EEG analysis with AI agents”对应的Zenodo 记录（版本 1.0.0）仅包含已存逐场结果、部分汇总统计和重计脚本，不含脑电信号、受测软件快照、原始方案、生成程序和首次交付。完整档案尚未公开。旧记录（10.5281/zenodo.24012489）的下载受限。
+
+[arXiv 论文](https://arxiv.org/abs/2612.50781)介绍了 AEA 及其评估，可按以下格式引用。
+
+```bibtex
+@misc{hou2026aea,
+  title = {Reusable skills for {EEG} analysis with {AI} agents},
+  author = {Hou, Dengzhe},
+  year = {2026},
+  eprint = {2612.50781},
+  archivePrefix = {arXiv},
+  primaryClass = {q-bio.NC},
+  url = {https://arxiv.org/abs/2612.50781}
+}
+```
 
 [软件引用信息](CITATION.cff) · [安装包与版本](docs/PACKAGES.md#public-versions-and-archives)
 

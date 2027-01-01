@@ -6,7 +6,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-[Website](https://dengzhe-hou.github.io/Auto-EEG-Analysis/) · [Documentation](docs/GETTING_STARTED.md) · [PyPI package](https://pypi.org/project/auto-eeg-analysis/0.3.4/) · [EEGLAB 0.1.3](docs/EEGLAB.md) · [Zenodo](https://doi.org/10.5281/zenodo.25829722)
+[Website](https://dengzhe-hou.github.io/Auto-EEG-Analysis/) · [Documentation](docs/GETTING_STARTED.md) · [PyPI package](https://pypi.org/project/auto-eeg-analysis/0.3.4/) · [EEGLAB 0.1.3](docs/EEGLAB.md) · [arXiv](https://arxiv.org/abs/2612.50781) · [Zenodo](https://doi.org/10.5281/zenodo.25829722)
 
 </div>
 
@@ -102,6 +102,20 @@ Contribute a recipe, improve a skill, share a tutorial, or report a first run. S
 ## Cite the version you use
 
 Cite AEA with the software version or commit, and cite the original methods and datasets. For the paper "Reusable skills for EEG analysis with AI agents", the Zenodo record (version 1.0.0) contains saved session outcomes, selected aggregate statistics and recount scripts. It does not include EEG signals, the tested software snapshot, original plans, generated programs or first deliveries. The complete archive is not yet public. Downloads from the older record (10.5281/zenodo.24012489) are restricted.
+
+The [arXiv paper](https://arxiv.org/abs/2612.50781) describes AEA and its evaluation. Cite it as follows.
+
+```bibtex
+@misc{hou2026aea,
+  title = {Reusable skills for {EEG} analysis with {AI} agents},
+  author = {Hou, Dengzhe},
+  year = {2026},
+  eprint = {2612.50781},
+  archivePrefix = {arXiv},
+  primaryClass = {q-bio.NC},
+  url = {https://arxiv.org/abs/2612.50781}
+}
+```
 
 [Software citation](CITATION.cff) · [Packages and versions](docs/PACKAGES.md#public-versions-and-archives)
 
