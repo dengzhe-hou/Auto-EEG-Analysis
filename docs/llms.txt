@@ -1,0 +1,32 @@
+# Auto EEG Analysis (AEA)
+
+> AEA is a library of 22 EEG analysis skills and 10 study recipes for coding agents such as Codex CLI and Claude Code. A researcher approves the analysis plan, the agent runs it in the researcher's Python environment, and the scripts, results, figures and methods text are kept. MNE-Python is the main backend.
+
+Skills are instructions for an agent, not shell commands. Draft a plan and wait for the researcher's approval before computing. Recipe status and validation apply only to the configurations recorded in each source.
+
+Install with `python -m pip install auto-eeg-analysis==0.3.4`, then `aea-eeg init ./my-eeg-study --agent codex` (or `--agent claude`). An MNE environment is required. The `auto-eeg-analysis[analysis]` extra installs one with pip. The default audit stage also calls Codex CLI.
+
+## Use
+
+- [Getting started](https://dengzhe-hou.github.io/Auto-EEG-Analysis/GETTING_STARTED.html): environment, skills, study folder and workflows
+- [Agent guide](https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/AGENT_GUIDE.md): how an agent should read and follow the library
+- [Resource index](https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/RESOURCE_INDEX.md): choose skills for a task
+- [Recipes](https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/README.md): ten study designs with their status and recorded validation
+- [Worked examples](https://dengzhe-hou.github.io/Auto-EEG-Analysis/EXAMPLES.html): N400 tutorial, redrawing saved results, adapting a recipe
+- [Recipe command line](https://dengzhe-hou.github.io/Auto-EEG-Analysis/RECIPES_CLI.html): run a recipe from an approved plan
+- [Replay](https://dengzhe-hou.github.io/Auto-EEG-Analysis/REPLAY.html): rerun a saved analysis
+- [EEGLAB and MATLAB](https://dengzhe-hou.github.io/Auto-EEG-Analysis/EEGLAB.html): preview extension
+
+## Evidence
+
+- [Paper](https://arxiv.org/abs/2612.50781): Dengzhe Hou, "Reusable skills for EEG analysis with AI agents", arXiv:2612.50781. With one model (Claude Haiku 5.5) on familiar task types, result fields were correct in 299 of 300 sessions with AEA and 272 of 300 without it. On longer multistep workflows there was no clear advantage (45 of 72 and 42 of 72 complete deliveries). The comparison with and without AEA was not run on other models or new task types.
+- [Validation coverage](https://dengzhe-hou.github.io/Auto-EEG-Analysis/CERTIFICATION_LEVELS.html): which outputs were compared, and under which settings
+- [Evidence for each skill](https://dengzhe-hou.github.io/Auto-EEG-Analysis/SKILL_EVIDENCE.html)
+- [Session outcomes and recount scripts](https://doi.org/10.5281/zenodo.25829722)
+
+## Project
+
+- [Source code](https://github.com/dengzhe-hou/Auto-EEG-Analysis)
+- [Contributing](https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CONTRIBUTING.md)
+- [Citation](https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CITATION.cff)
+- Licenses: [MITNC-1.0 for components authored solely by Dengzhe Hou](https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE-HOU), [MIT for other contributors' code and prior releases](https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE), [ERP CORE-derived data under CC BY-SA 4.0](https://dengzhe-hou.github.io/Auto-EEG-Analysis/DATA_LICENSES.html)

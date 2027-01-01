@@ -17,6 +17,8 @@ ERP CORE was created by Emily S. Kappenman, Jaclyn L. Farrens, Wendy Zhang, Andr
 | Files | Content |
 |---|---|
 | `docs/assets/n400-example.png` | N400 example figure |
+| `docs/assets/home/trace-*.svg`, `overview-*.svg`, `social-card.*`, `icon.svg` | Homepage and README drawings of the N400 example waveforms |
+| `docs/assets/home/paper-fig3*.png` | Panels b–d of Fig. 3 in [arXiv:2612.50781](https://arxiv.org/abs/2612.50781), N400 group results |
 | `tools/examples/n400/recipe_case_figure_data.npz`, `recipe_case_results.json` | N400 example waveforms and results |
 | `templates/backends/validation/ft_p3_minus6db.json`, `ft_p3_passband.json` | P3 results from the FieldTrip template |
 | `tools/tests/fixtures/certification/benchmark/*.json` | Amplitude and waveform comparisons between toolboxes |

@@ -16,7 +16,7 @@ def included(name):
         return False
     if name in ROOT_FILES or parts[0] in {"skills", "recipes", "templates", "extensions", "tools"}:
         return True
-    return parts[0] == "docs" and (name.endswith(".md") or name.startswith("docs/assets/eeglab/") or name in {"docs/assets/n400-example.png", "docs/assets/library-overview.svg"})
+    return parts[0] == "docs" and (name.endswith(".md") or name.startswith("docs/assets/eeglab/") or name.startswith(("docs/assets/home/overview-", "docs/assets/home/results-")) or name in {"docs/assets/n400-example.png", "docs/assets/library-overview.svg"})
 
 
 def main():

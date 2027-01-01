@@ -2,28 +2,67 @@
 
 # Auto EEG Analysis
 
-**让编程助手复用 EEG 分析流程。**
+**让编程助手照着明确的流程做 EEG 分析。**
+
+[![arXiv 2612.50781](https://img.shields.io/badge/arXiv-2612.50781-b31b1b)](https://arxiv.org/abs/2612.50781)
+[![PyPI version](https://img.shields.io/pypi/v/auto-eeg-analysis?color=0072b2)](https://pypi.org/project/auto-eeg-analysis/)
+[![Python 3.10 or newer](https://img.shields.io/badge/python-3.10%2B-0072b2)](docs/GETTING_STARTED.md)
+[![CI status](https://github.com/dengzhe-hou/Auto-EEG-Analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/dengzhe-hou/Auto-EEG-Analysis/actions/workflows/ci.yml)
+[![License: MITNC-1.0 and MIT](https://img.shields.io/badge/license-MITNC--1.0%20and%20MIT-50606c)](#license)
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md)
 
-[Website](https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html) · [使用文档](docs/GETTING_STARTED.md) · [PyPI package](https://pypi.org/project/auto-eeg-analysis/0.3.4/) · [EEGLAB 0.1.3](docs/EEGLAB.md) · [arXiv](https://arxiv.org/abs/2612.50781) · [Zenodo](https://doi.org/10.5281/zenodo.25829722)
+[项目主页](https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html) · [文档](docs/GETTING_STARTED.md) · [PyPI](https://pypi.org/project/auto-eeg-analysis/0.3.4/) · [EEGLAB](docs/EEGLAB.md) · [arXiv](https://arxiv.org/abs/2612.50781) · [Zenodo](https://doi.org/10.5281/zenodo.25829722)
 
 </div>
 
-AEA 提供面向编程助手的 **22 个分析技能和 10 个工作流配方**。研究者批准科学方案，助手读取流程并在本机环境执行代码，保留脚本、结果、图与审阅记录。
+编程助手写出的 MNE 代码能跑通，却仍可能用错事件码、时间窗或平均方法。如果你做 EEG 研究，想把计算交给 Codex 或 Claude Code，又想自己把握科学决定，可以用 AEA。它用 **22 个技能**和 **10 个研究配方**写清楚步骤、设置和检查。方案由你批准，计算在你自己的 Python 环境里完成，脚本、数值、图和方法文字都会保存下来。
 
-[快速开始](#quickstart) · [浏览资源库](#library) · [验证范围](#validation) · [参与贡献](#contributing)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home/overview-zh-CN-dark.svg">
+  <img src="docs/assets/home/overview-zh-CN-light.svg" width="100%" alt="总览：你做决定并批准方案，编程助手按 AEA 执行，你得到脚本和结果">
+</picture>
 
-[![N400 results from 20 ERP CORE participants](docs/assets/n400-example.png)](docs/EXAMPLES.md#erp-core-complete-n400-recipe-case)
+<sub>上半部分是分工示意图，下方波形是 N400 教程的真实输出。</sub>
 
-20 名 ERP CORE 参与者的固定教程。CPz/Cz/Pz ERP 的阴影为参与者间 ±1 SEM，幅值时间窗为 300–500 ms。教程不使用 ICA，与助手执行案例分别记录。
+[示例](#example) · [论文结果](#results) · [快速开始](#quickstart) · [资源目录](#library) · [验证范围](#validation) · [参与贡献](#contributing) · [引用](#cite)
 
-[用保存的结果作图](docs/EXAMPLES.md#replot-the-saved-results) · [运行完整教程](docs/EXAMPLES.md#erp-core-complete-n400-recipe-case) · [助手执行案例](docs/EXAMPLES.md#adapt-a-recipe-to-your-study)
+<a id="example"></a>
+## 示例
+
+N400 教程比较目标词与前一个词无关或相关时的脑电反应，数据来自 20 名 ERP CORE 参与者。在 CPz、Cz、Pz 上，300–500 ms 的平均差值为 −2.96 µV。
+
+[![教程图，包含 N400 波形、头皮地形图和每名参与者的幅值](docs/assets/n400-example.png)](docs/EXAMPLES.md#erp-core-complete-n400-recipe-case)
+
+阴影为参与者间 ±1 SEM。这个教程的设置是固定的，不使用 ICA，与论文中由编程助手完成的那次 N400 分析不是同一次分析。
+
+克隆仓库并装好分析环境和 Arial 或 Helvetica 字体后，可以自己重画这张图，不用下载脑电数据，也不用模型账户。
+
+```sh
+python tools/examples/gen_recipe_case_figures.py --run-dir projects/n400-recipe-figure --figure-data tools/examples/n400/recipe_case_figure_data.npz --summary tools/examples/n400/recipe_case_results.json
+```
+
+[运行完整教程](docs/EXAMPLES.md#erp-core-complete-n400-recipe-case) · [看编程助手完成一次分析的全过程](https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html#examples) · [把配方用到你的研究](docs/EXAMPLES.md#adapt-a-recipe-to-your-study)
+
+<a id="results"></a>
+## 论文结果
+
+[论文](https://arxiv.org/abs/2612.50781)让同一个模型 Claude Haiku 5.5 在使用和不使用 AEA 时完成同样的 100 个请求，各做三次。分析方案事先已经定好。多步骤流程是另一项测试，用了另外 24 份记录，同样各做三次。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home/results-zh-CN-dark.svg">
+  <img src="docs/assets/home/results-zh-CN-light.svg" width="100%" alt="使用与不使用 AEA 时通过的运行次数。结果字段 299 与 272（共 300）。完整交付 294 与 248（共 300）。多步骤流程 45 与 42（共 72）。">
+</picture>
+
+- **步骤明确的短任务。** 使用 AEA 时，300 次运行中有 299 次的结果字段（数值、排序、类别或状态）与参考结果一致，不使用时为 272 次，相差 9.00 个百分点（近似 95% 区间为 2.11 到 22.69）。不使用 AEA 时的 28 次错误，有一半来自工频噪声抑制这一类任务。
+- **较长的多步骤流程。** 没有看到明显优势，72 次运行中完整交付的分别为 45 次（使用 AEA）和 42 次（不使用）。
+- **费用。** 使用 AEA 后，该模型的分析总费用增加了 88.7%。
+- **适用范围。** 测试只涉及一个模型和开发 AEA 时用过的任务类型，不能说明 AEA 对其他模型或新的任务类型也有帮助。
 
 <a id="quickstart"></a>
 ## 快速开始
 
-PyPI 软件包会创建包含 AEA 资源的新工程，需要 Python 3.10+ 和已有的 MNE 环境。默认安装包不包含科学计算依赖。
+需要 Python 3.10+、已有的 MNE 环境，以及已登录的 Codex CLI 或 Claude Code。默认安装包不带 MNE。如果还没有装，第一条命令改用 `python -m pip install "auto-eeg-analysis[analysis]==0.3.4"`。默认的审阅阶段还会调用 Codex CLI，所以使用 Claude Code 时也要装好并登录 Codex CLI。
 
 ```sh
 python -m pip install auto-eeg-analysis==0.3.4
@@ -32,51 +71,51 @@ cd my-eeg-study
 codex
 ```
 
-把兼容数据放入 my-eeg-study/raw/，在该工程内启动已登录的编程客户端。选择适合范式的配方，计算前确认分析方案。
+把兼容的数据放进 `my-eeg-study/raw/`。在编程客户端内指定适合你实验范式的配方，批准方案之后再开始计算。
 
 ```text
 $eeg-recipe n400-semantic --data .
 ```
 
-Claude Code → `--agent claude`, `claude`, `/eeg-recipe n400-semantic --data .`
+使用 Claude Code 时，改用 `--agent claude`，启动 `claude`，再输入 `/eeg-recipe n400-semantic --data .`
 
-[完整安装与依赖说明](docs/GETTING_STARTED.md) · [为审阅阶段配置审阅模型。](docs/GETTING_STARTED.md#configure-the-reviewer)
+[完整安装与依赖说明](docs/GETTING_STARTED.md) · [为审阅阶段配置审阅模型](docs/GETTING_STARTED.md#configure-the-reviewer)
 
-### 选择入口
+### 其他入口
 
-| | |
+| 使用环境 | 从这里开始 |
 | --- | --- |
 | **Python / MNE** | 用 PyPI 软件包创建工程，也可使用 Git 源码。 [使用文档](docs/PACKAGES.md) |
 | **MATLAB / EEGLAB** | 安装 EEGLAB 扩展或 MATLAB 工具箱预览包。 [使用文档](docs/EEGLAB.md) |
 | **不使用模型账户** | 用保存的数组重新作图，或运行固定 N400 教程。 [使用文档](docs/EXAMPLES.md#replot-the-saved-results) |
 
-通过 EEGLAB 扩展管理器安装 AEA 0.1.3，或使用 MATLAB 工具箱预览包。原生 MATLAB 路线支持从已有 epochs 计算明确指定的 ERP 均值。更广泛的资源库主要使用 MNE-Python。
+通过 EEGLAB 扩展管理器安装 AEA 0.1.3，或使用 MATLAB 工具箱预览包。原生 MATLAB 流程可以用已分段的数据，按指定的条件、电极和时间窗计算 ERP 平均幅值。其余大部分资源主要使用 MNE-Python。
 
-[Windows 首次报告指南](docs/WINDOWS_FIRST_RUN.md) · [MATLAB 原生路线范围](docs/MATLAB_NATIVE.md) · [FieldTrip](https://www.fieldtriptoolbox.org/extensions/) · [File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/185187-aea-for-matlab-and-eeglab)
+[在 Windows 上生成第一份分析报告](docs/WINDOWS_FIRST_RUN.md) · [原生 MATLAB 流程的范围](docs/MATLAB_NATIVE.md) · [FieldTrip](https://www.fieldtriptoolbox.org/extensions/) · [File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/185187-aea-for-matlab-and-eeglab)
 
 <a id="library"></a>
-## 浏览资源库
+## 资源目录
 
-### 10 配方
+### 10 个配方
 
-| 配方 | 分析 | Status |
+| 配方 | 分析内容 | 状态 |
 | --- | --- | --- |
 | [ern-flankers](recipes/ern-flankers/RECIPE.md) | N2、反应相关负波、额叶 theta | 已验证 |
 | [mmn-oddball](recipes/mmn-oddball/RECIPE.md) | 听觉失匹配负波 | 已验证 |
-| [p300-oddball](recipes/p300-oddball/RECIPE.md) | 稀有目标诱发的 P300 | 实验性 已记录组水平验证结果 |
+| [p300-oddball](recipes/p300-oddball/RECIPE.md) | 小概率目标刺激诱发的 P300 | 实验性。已记录组水平验证结果。 |
 | [n170-faces](recipes/n170-faces/RECIPE.md) | 人脸与非人脸对照 | 已验证 |
 | [n170-face-inversion](recipes/n170-face-inversion/RECIPE.md) | 正立与倒立人脸 | 实验性 |
 | [n400-semantic](recipes/n400-semantic/RECIPE.md) | 语义启动 | 已验证 |
 | [alpha-attention-cueing](recipes/alpha-attention-cueing/RECIPE.md) | 后部 alpha 调制 | 实验性 |
-| [resting-microstate](recipes/resting-microstate/RECIPE.md) | 静息态微状态图与动态 | 已验证 |
+| [resting-microstate](recipes/resting-microstate/RECIPE.md) | 静息态微状态地形图与时间动态 | 已验证 |
 | [resting-spectral-connectivity](recipes/resting-spectral-connectivity/RECIPE.md) | 功率谱、非周期成分拟合、连接性 | 已验证 |
-| [complexity-anesthesia](recipes/complexity-anesthesia/RECIPE.md) | 连续信号的复杂度与熵 | 已验证 已检查清醒状态；此处尚未测试麻醉状态 |
+| [complexity-anesthesia](recipes/complexity-anesthesia/RECIPE.md) | 连续信号的复杂度与熵 | 已验证。仅检查了清醒状态，尚未测试麻醉状态。 |
 
-配方状态与验证适用于各源码文件记录的具体配置。 [配方完整目录](recipes/README.md)
+配方的状态和验证结果只适用于各配方文件中记录的具体配置。[配方完整目录](recipes/README.md)
 
-### 22 技能
+### 22 个技能
 
-| | |
+| 类别 | 技能 |
 | --- | --- |
 | 数据与准备 | [eeg-bids](skills/eeg-bids/SKILL.md) · [eeg-qc](skills/eeg-qc/SKILL.md) · [eeg-preprocess](skills/eeg-preprocess/SKILL.md) · [eeg-ica](skills/eeg-ica/SKILL.md) · [eeg-epoch](skills/eeg-epoch/SKILL.md) |
 | ERP 与时频 | [eeg-erp](skills/eeg-erp/SKILL.md) · [eeg-tfr](skills/eeg-tfr/SKILL.md) |
@@ -88,22 +127,21 @@ Claude Code → `--agent claude`, `claude`, `/eeg-recipe n400-semantic --data .`
 <a id="validation"></a>
 ## 验证范围
 
-MNE-Python 是主要后端。EEGLAB 和 FieldTrip 提供独立比较与部分替代路线。认证适用于覆盖记录中的输出和配置。
+MNE-Python 是主要后端。部分结果与 EEGLAB 和 FieldTrip 做过独立比较，部分步骤也可以改用这两个工具箱完成。认证只适用于验证范围文档中列出的输出和配置。
 
-[验证范围](docs/CERTIFICATION_LEVELS.md) · [Benchmark](https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/995f53d42cc74205b164e8711d4b289b8c2ad3a1/docs/BENCHMARK.md) · [研究材料归档](https://doi.org/10.5281/zenodo.25829722) · [重放说明](docs/REPLAY.md)
+[验证范围](docs/CERTIFICATION_LEVELS.md) · [Benchmark](https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/995f53d42cc74205b164e8711d4b289b8c2ad3a1/docs/BENCHMARK.md) · [研究材料归档](https://doi.org/10.5281/zenodo.25829722) · [重新计算说明](docs/REPLAY.md)
 
 <a id="contributing"></a>
 ## 参与贡献
 
-可以添加配方、改进技能、分享教程，或报告首次运行情况。验证要求和贡献认可见贡献指南。
+可以添加配方、改进技能、分享教程，或报告首次运行情况。验证要求和署名办法见贡献指南。
 
-[贡献指南](CONTRIBUTING.md) · [报告首次运行](https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues/new?template=first-run-platform-feedback.md) · [使用问题与故障](https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues)
+[贡献指南](CONTRIBUTING.md) · [反馈首次运行情况](https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues/new?template=first-run-platform-feedback.md) · [使用问题与故障](https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues)
 
+<a id="cite"></a>
 ## 引用实际使用的版本
 
-引用 AEA 时记录软件版本或提交，同时引用原始方法和数据集。论文“Reusable skills for EEG analysis with AI agents”对应的Zenodo 记录（版本 1.0.0）仅包含已存逐场结果、部分汇总统计和重计脚本，不含脑电信号、受测软件快照、原始方案、生成程序和首次交付。完整档案尚未公开。旧记录（10.5281/zenodo.24012489）的下载受限。
-
-[arXiv 论文](https://arxiv.org/abs/2612.50781)介绍了 AEA 及其评估，可按以下格式引用。
+请引用论文，记录所用的 AEA 版本或提交，并引用原始方法和数据集。
 
 ```bibtex
 @misc{hou2026aea,
@@ -117,9 +155,14 @@ MNE-Python 是主要后端。EEGLAB 和 FieldTrip 提供独立比较与部分替
 }
 ```
 
+论文对应的 Zenodo 记录（版本 1.0.0）包含每次运行的判定结果、部分汇总统计和重新统计用的脚本，不含脑电信号、测试时所用的软件快照、原始分析方案、编程助手生成的程序和首次提交的结果。完整档案尚未公开。旧记录（10.5281/zenodo.24012489）的下载受限。
+
 [软件引用信息](CITATION.cff) · [安装包与版本](docs/PACKAGES.md#public-versions-and-archives)
 
-详细使用教程维护英文版本，欢迎提交其他语言的社区教程。
+详细使用教程以英文版为准，欢迎提交其他语言的社区教程。
+
+<a id="license"></a>
+## 许可
 
 [MITNC-1.0 (Dengzhe Hou)](LICENSE-HOU) · [MIT (other contributors)](LICENSE) · Recipe metadata CC BY 4.0 · [ERP CORE-derived data CC BY-SA 4.0](docs/DATA_LICENSES.md) · Built on [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)
 
