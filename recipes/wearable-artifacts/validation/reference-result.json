@@ -1,0 +1,184 @@
+{
+  "status": "computed",
+  "n_participants": 30,
+  "within_device": [
+    {
+      "n": 30,
+      "median_log2_ratio": 1.983896015705713,
+      "bootstrap_95_ci": [
+        1.7011685941109451,
+        2.1585214715152725
+      ],
+      "positive": 30,
+      "negative": 0,
+      "sign_test_p": 1.862645149230957e-09,
+      "task": "EB",
+      "device": "BLP",
+      "unit": "uV",
+      "median_rest": 88.42898085936629,
+      "median_cue": 362.799104949356,
+      "holm_p": 1.1175870895385742e-08
+    },
+    {
+      "n": 30,
+      "median_log2_ratio": 3.5489339752217806,
+      "bootstrap_95_ci": [
+        3.249673426117477,
+        3.7791663321587974
+      ],
+      "positive": 30,
+      "negative": 0,
+      "sign_test_p": 1.862645149230957e-09,
+      "task": "EB",
+      "device": "DSI",
+      "unit": "uV",
+      "median_rest": 28.010559241433448,
+      "median_cue": 329.8891043026091,
+      "holm_p": 1.1175870895385742e-08
+    },
+    {
+      "n": 30,
+      "median_log2_ratio": 2.3302414317199807,
+      "bootstrap_95_ci": [
+        1.9622907752725698,
+        2.549166875233758
+      ],
+      "positive": 30,
+      "negative": 0,
+      "sign_test_p": 1.862645149230957e-09,
+      "task": "EB",
+      "device": "MW2",
+      "unit": "uV",
+      "median_rest": 57.50811892607767,
+      "median_cue": 323.20597351485617,
+      "holm_p": 1.1175870895385742e-08
+    },
+    {
+      "n": 30,
+      "median_log2_ratio": 4.736920790205534,
+      "bootstrap_95_ci": [
+        3.647703185216711,
+        5.549476724938962
+      ],
+      "positive": 30,
+      "negative": 0,
+      "sign_test_p": 1.862645149230957e-09,
+      "task": "BT",
+      "device": "BLP",
+      "unit": "uV^2",
+      "median_rest": 154.41054423881462,
+      "median_cue": 4953.922179306848,
+      "holm_p": 1.1175870895385742e-08
+    },
+    {
+      "n": 30,
+      "median_log2_ratio": 5.4772447372269575,
+      "bootstrap_95_ci": [
+        5.016529132612891,
+        7.055227582294558
+      ],
+      "positive": 30,
+      "negative": 0,
+      "sign_test_p": 1.862645149230957e-09,
+      "task": "BT",
+      "device": "DSI",
+      "unit": "uV^2",
+      "median_rest": 5.073810745035051,
+      "median_cue": 370.76265919656294,
+      "holm_p": 1.1175870895385742e-08
+    },
+    {
+      "n": 30,
+      "median_log2_ratio": 4.577237511987169,
+      "bootstrap_95_ci": [
+        3.9289357543100163,
+        5.465155803778817
+      ],
+      "positive": 30,
+      "negative": 0,
+      "sign_test_p": 1.862645149230957e-09,
+      "task": "BT",
+      "device": "MW2",
+      "unit": "uV^2",
+      "median_rest": 122.01754012334133,
+      "median_cue": 4053.302731351249,
+      "holm_p": 1.1175870895385742e-08
+    }
+  ],
+  "paired_device_differences": [
+    {
+      "n": 30,
+      "median_log2_ratio": -1.6698924672681328,
+      "bootstrap_95_ci": [
+        -1.884823907189742,
+        -1.4143995613441525
+      ],
+      "positive": 0,
+      "negative": 30,
+      "sign_test_p": 1.862645149230957e-09,
+      "task": "EB",
+      "device": "BLP",
+      "reference": "DSI",
+      "holm_p": 7.450580596923828e-09
+    },
+    {
+      "n": 30,
+      "median_log2_ratio": -1.1860950882447978,
+      "bootstrap_95_ci": [
+        -1.5261745701856817,
+        -1.0042647873003414
+      ],
+      "positive": 0,
+      "negative": 30,
+      "sign_test_p": 1.862645149230957e-09,
+      "task": "EB",
+      "device": "MW2",
+      "reference": "DSI",
+      "holm_p": 7.450580596923828e-09
+    },
+    {
+      "n": 30,
+      "median_log2_ratio": -1.1437571078116429,
+      "bootstrap_95_ci": [
+        -1.5420912651096992,
+        -0.6607037299728766
+      ],
+      "positive": 3,
+      "negative": 27,
+      "sign_test_p": 8.430331945419312e-06,
+      "task": "BT",
+      "device": "BLP",
+      "reference": "DSI",
+      "holm_p": 1.6860663890838623e-05
+    },
+    {
+      "n": 30,
+      "median_log2_ratio": -0.9777997980457847,
+      "bootstrap_95_ci": [
+        -1.7039365250161964,
+        -0.2380296753023412
+      ],
+      "positive": 7,
+      "negative": 23,
+      "sign_test_p": 0.005222879350185395,
+      "task": "BT",
+      "device": "MW2",
+      "reference": "DSI",
+      "holm_p": 0.005222879350185395
+    }
+  ],
+  "rest_control_median_log2_ratio": [
+    [
+      -0.005011172522227422,
+      0.04417376142743489,
+      0.06522625709970317
+    ],
+    [
+      0.025618118997952945,
+      0.007104736907864026,
+      0.038745549005628065
+    ]
+  ],
+  "recordings": 180,
+  "windows": 7200
+}

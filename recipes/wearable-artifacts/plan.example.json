@@ -1,0 +1,124 @@
+{
+  "recipe": "wearable-artifacts",
+  "method": "wearable-artifacts",
+  "case": "nemar-30",
+  "analysis": {
+    "dataset": "nm001677/v1.0.0",
+    "devices": [
+      "BLP",
+      "DSI",
+      "MW2"
+    ],
+    "tasks": [
+      "EB",
+      "BT"
+    ],
+    "window_s": 2.0,
+    "rest_offset_s": 1.0,
+    "rest_spacing_s": 3.0,
+    "cue_count": 20,
+    "blink_filter_hz": [
+      0.5,
+      8.0
+    ],
+    "blink_filter_butter_order": 4,
+    "jaw_band_hz": [
+      20.0,
+      45.0
+    ],
+    "bootstrap_replicates": 10000,
+    "seed": 20261230
+  },
+  "people": [
+    {
+      "subject": "sub-01"
+    },
+    {
+      "subject": "sub-02"
+    },
+    {
+      "subject": "sub-03"
+    },
+    {
+      "subject": "sub-04"
+    },
+    {
+      "subject": "sub-05"
+    },
+    {
+      "subject": "sub-06"
+    },
+    {
+      "subject": "sub-07"
+    },
+    {
+      "subject": "sub-08"
+    },
+    {
+      "subject": "sub-09"
+    },
+    {
+      "subject": "sub-10"
+    },
+    {
+      "subject": "sub-11"
+    },
+    {
+      "subject": "sub-12"
+    },
+    {
+      "subject": "sub-13"
+    },
+    {
+      "subject": "sub-14"
+    },
+    {
+      "subject": "sub-15"
+    },
+    {
+      "subject": "sub-16"
+    },
+    {
+      "subject": "sub-17"
+    },
+    {
+      "subject": "sub-18"
+    },
+    {
+      "subject": "sub-19"
+    },
+    {
+      "subject": "sub-20"
+    },
+    {
+      "subject": "sub-21"
+    },
+    {
+      "subject": "sub-22"
+    },
+    {
+      "subject": "sub-23"
+    },
+    {
+      "subject": "sub-24"
+    },
+    {
+      "subject": "sub-25"
+    },
+    {
+      "subject": "sub-26"
+    },
+    {
+      "subject": "sub-27"
+    },
+    {
+      "subject": "sub-28"
+    },
+    {
+      "subject": "sub-29"
+    },
+    {
+      "subject": "sub-30"
+    }
+  ]
+}

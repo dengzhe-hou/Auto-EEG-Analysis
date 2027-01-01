@@ -37,4 +37,5 @@ Recipes: NAME is at recipes/NAME/RECIPE.md.
 - p300-oddball
 - resting-microstate
 - resting-spectral-connectivity
+- wearable-artifacts
 Recipe template: recipes/_template/RECIPE.md

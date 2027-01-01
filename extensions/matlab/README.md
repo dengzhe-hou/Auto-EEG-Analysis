@@ -2,7 +2,7 @@
 
 AEA connects EEGLAB datasets to a coding assistant and retains reusable EEG
 analysis procedures. The toolbox includes the AEA 0.1.3 EEGLAB adapter,
-22 skills, 10 recipes, templates and supporting tools.
+22 skills, 11 recipes, templates and supporting tools.
 
 Install the `.mltbx` file and run `aea_setup` with the folder containing
 `eeglab.m`. Existing AEA plugin files are retained. Restart EEGLAB after a new

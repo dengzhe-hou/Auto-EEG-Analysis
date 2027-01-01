@@ -1,0 +1,12 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux x86_64 CPU",
+  "libraries": {
+    "mne": "1.13.2",
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "base_repository_commit": "7b3e4eda2aee249ca9f321c5a9f35819605eefd7",
+  "tests": "13 passed, including real-data replay and independent EDF calibration for all 180 recordings"
+}

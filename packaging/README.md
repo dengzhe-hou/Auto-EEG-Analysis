@@ -5,7 +5,7 @@ model coding agents. MNE-Python is the primary computation backend. Selected
 EEGLAB and FieldTrip routes are described in the bundled documentation.
 
 This package installs the resource library and a project initialization command.
-It includes 22 skills, 10 study recipes, analysis helpers, templates and setup
+It includes 22 skills, 11 study recipes, analysis helpers, templates and setup
 documentation. It does not install or configure a model client or an account.
 
 ## Install and create a project
@@ -41,7 +41,7 @@ resource directory.
 
 After installing the analysis dependencies, execute a supported method with
 `aea-eeg run-recipe RECIPE --plan PLAN --data DATA --output RUN`. The bundled
-`docs/RECIPES_CLI.md` describes the input and output files for all ten recipes.
+`docs/RECIPES_CLI.md` describes the input and output files for all eleven recipes.
 
 ## Version and evidence
 

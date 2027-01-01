@@ -31,6 +31,7 @@ frequencies require approval for your study.
 | [N400 semantic priming](../recipes/n400-semantic/RECIPE.md) | `erp-core` | ERP CORE unrelated versus related target words. Pass the approved ERP CORE N400 analysis plan. |
 | [P300 oddball](../recipes/p300-oddball/RECIPE.md) | `erp-core` | ERP CORE visual target versus standard. Pass the approved ERP CORE P3 analysis plan. |
 | [Resting microstates](../recipes/resting-microstate/RECIPE.md) | `resting-microstate` | MPI LEMON eye-closure blocks and an independent `calibration_template` or `calibration_recording`. Computes backfit labels, temporal parameters, and transitions. |
+| [Wearable EEG artifacts](../recipes/wearable-artifacts/RECIPE.md) | `wearable-artifacts` | NEMAR nm001677 EDFs, matching channel/event TSVs, named participants. Native-rate cue/rest artifact features, paired statistics and unit calibration checks. |
 | [Resting spectra and connectivity](../recipes/resting-spectral-connectivity/RECIPE.md) | `resting-spectral` | MPI LEMON BrainVision blocks or Mumtaz pairs of native EDFs. Computes Welch spectra, aperiodic exponents, debiased wPLI and the approved group inference. |
 
 The installed methods execute the workflows in this table. Other formats

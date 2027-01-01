@@ -25,6 +25,7 @@ METHODS = {
     "p300-oddball": ("erp-core",),
     "resting-microstate": ("resting-microstate",),
     "resting-spectral-connectivity": ("resting-spectral",),
+    "wearable-artifacts": ("wearable-artifacts",),
 }
 
 
@@ -259,6 +260,11 @@ def resting(plan, root, work):
     return work / "result.json", evidence, partial(microstate_maps if microstate else spectra, evidence)
 
 
+def wearable_artifacts(plan, root, work):
+    from recipe_methods.wearable_artifacts.workflow import run
+    return run(plan, root, work)
+
+
 def run_recipe(recipe, filename, data_root, work):
     import matplotlib
     matplotlib.use("Agg")
@@ -273,7 +279,8 @@ def run_recipe(recipe, filename, data_root, work):
     write_json(work / "approved-plan.json", plan)
     handlers = {"erp-core": erp_core, "erp-core-mmn": erp_core_mmn, "pursue-mmn": pursue_mmn,
                 "fast": fast, "spatial-attention": spatial_attention, "propofol": propofol,
-                "resting-microstate": resting, "resting-spectral": resting}
+                "resting-microstate": resting, "resting-spectral": resting,
+                "wearable-artifacts": wearable_artifacts}
     result, evidence, draw = handlers[plan["method"]](plan, data_root, work)
     summary = read_json(result)
     if not evidence.is_file() or evidence.stat().st_size == 0:

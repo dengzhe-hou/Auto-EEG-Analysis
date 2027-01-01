@@ -77,6 +77,14 @@ recipes/resting-microstate/plan.example.json
 recipes/resting-spectral-connectivity/RECIPE.md
 recipes/resting-spectral-connectivity/citation.bib
 recipes/resting-spectral-connectivity/plan.example.json
+recipes/wearable-artifacts/RECIPE.md
+recipes/wearable-artifacts/citation.bib
+recipes/wearable-artifacts/plan.example.json
+recipes/wearable-artifacts/validation/README.md
+recipes/wearable-artifacts/validation/download.py
+recipes/wearable-artifacts/validation/environment.json
+recipes/wearable-artifacts/validation/reference-figure.svg
+recipes/wearable-artifacts/validation/reference-result.json
 skills/eeg-audit/SKILL.md
 skills/eeg-audit/references/background.md
 skills/eeg-audit/references/procedure.md
@@ -247,6 +255,8 @@ tools/recipe_methods/resting/resting_block_analysis.py
 tools/recipe_methods/resting/resting_cleaning.py
 tools/recipe_methods/resting/resting_microstate_pipeline.py
 tools/recipe_methods/resting/resting_native_blocks.py
+tools/recipe_methods/wearable_artifacts/__init__.py
+tools/recipe_methods/wearable_artifacts/workflow.py
 tools/regression_pipeline.py
 tools/render_statistical_report.py
 tools/replay.py

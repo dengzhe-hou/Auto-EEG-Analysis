@@ -49,7 +49,7 @@ Read the recipe's numerical-specification notes before comparing outputs with a 
 
 ## Available recipes
 
-The library contains **10 recipes**. The status column below reproduces each recipe's frontmatter. Validation evidence is described separately because it applies to the datasets, contrasts, and configurations recorded in that recipe.
+The library contains **11 recipes**. The status column below reproduces each recipe's frontmatter. Validation evidence is described separately because it applies to the datasets, contrasts, and configurations recorded in that recipe.
 
 | Recipe | Analysis | Declared status | Recorded validation |
 |---|---|---|---|
@@ -62,6 +62,7 @@ The library contains **10 recipes**. The status column below reproduces each rec
 | [alpha-attention-cueing](alpha-attention-cueing/RECIPE.md) | Posterior alpha modulation during spatial attention | `experimental` | Predicted outputs; end-to-end validation pending |
 | [resting-microstate](resting-microstate/RECIPE.md) | Resting microstate maps and temporal parameters | `validated` | PhysioNet EEGBCI eyes-closed analysis |
 | [resting-spectral-connectivity](resting-spectral-connectivity/RECIPE.md) | Spectral power, aperiodic fits, and debiased wPLI | `validated` | EEGBCI alpha-reactivity validation; the recipe records separate aperiodic and connectivity checks and their limitations |
+| [wearable-artifacts](wearable-artifacts/RECIPE.md) | Cue-locked blink and jaw-clench features across wearable and research EEG | `validated` | NEMAR nm001677, 30 participants and three devices |
 | [complexity-anesthesia](complexity-anesthesia/RECIPE.md) | Continuous complexity and entropy measures | `validated` | EEGBCI eyes-open versus eyes-closed check; the anesthesia contrast has not been tested here |
 
 For face selectivity, use `n170-faces`. Face inversion is a different contrast and has its own `n170-face-inversion` recipe.

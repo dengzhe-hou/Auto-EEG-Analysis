@@ -11,7 +11,7 @@ cd my-eeg-study
 ```
 
 Use `--agent claude` for Claude Code or `--agent both` for both clients. The
-command creates a new project containing 22 skills, 10 recipes, templates and
+command creates a new project containing 22 skills, 11 recipes, templates and
 tools, then registers project-local skill links. Existing nonempty folders are
 refused. Start your separately installed coding client inside the new project.
 
