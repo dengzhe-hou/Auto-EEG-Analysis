@@ -22,7 +22,7 @@
 <meta property="og:image" content="https://dengzhe-hou.github.io/Auto-EEG-Analysis/assets/home/social-card.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Give your coding agent an EEG procedure to follow. N400 waveforms from 20 participants.">
+<meta property="og:image:alt" content="Give your coding agent an EEG procedure to follow. You decide and approve the plan, the agent runs AEA, and you keep the scripts and results.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/">
 <link rel="alternate" hreflang="en" href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/">
@@ -31,6 +31,7 @@
 <link rel="alternate" hreflang="x-default" href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/">
 <link rel="icon" href="assets/home/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
 <script defer src="assets/site.js"></script>
 <script type="application/ld+json">
 {
@@ -96,43 +97,72 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap header-inner">
+<header class="site-header"><div class="header-inner">
 <a class="brand" href="#main" aria-label="AEA, top of page"><img src="assets/home/icon.svg" width="28" height="28" alt="">AEA</a>
-<nav class="top-nav" aria-label="Main"><a href="#examples">Example</a><a href="#results">Results</a><a href="#library">Library</a><a href="#get-started">Get started</a><a href="GETTING_STARTED.html">Docs</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis">GitHub</a></nav>
+<nav class="top-nav" aria-label="Main"><a href="#get-started">Get started</a><a href="GETTING_STARTED.html">Docs</a><a href="https://arxiv.org/abs/2612.50781">arXiv</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis">GitHub</a></nav>
 <nav class="language-switcher" aria-label="Language"><span aria-current="page">English</span><a href="index.zh-CN.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="index.ja.html" hreflang="ja" lang="ja">日本語</a></nav>
+<button class="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">Contents</button>
 </div></header>
+<aside class="sidebar" id="contents">
+<nav aria-label="Contents of this page"><p class="side-heading">Contents</p><ol><li><a href="#overview"><span>01</span>Overview</a></li><li><a href="#why"><span>02</span>Why a procedure</a></li><li><a href="#examples"><span>03</span>Worked example</a></li><li><a href="#results"><span>04</span>Paper results</a></li><li><a href="#library"><span>05</span>Library</a></li><li><a href="#get-started"><span>06</span>Get started</a></li><li><a href="#evidence"><span>07</span>Validation</a></li><li><a href="#project"><span>08</span>Contribute and cite</a></li></ol></nav>
+<p class="side-links"><a href="GETTING_STARTED.html">Docs</a><a href="https://arxiv.org/abs/2612.50781">arXiv</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis">GitHub</a></p>
+<ul class="key" aria-label="Color key"><li class="researcher">Researcher</li><li class="agent">Agent with AEA</li><li class="output">What you keep</li><li class="plain">Agent without AEA</li></ul>
+</aside>
 
 <main id="main">
-<section class="hero wrap" aria-labelledby="hero-title">
-<p class="hero-name">Auto EEG Analysis (AEA)</p>
-<h1 id="hero-title">Give your coding agent an EEG procedure to follow</h1>
-<p class="hero-lead">An agent can write MNE code that runs and still uses the wrong event code, time window or averaging rule. AEA gives Codex or Claude Code 22 skills and 10 study recipes that spell those choices out. You approve the plan. The agent runs it in your Python environment, and you keep the scripts, results, figures and methods text.</p>
-<div class="actions"><a class="button" href="#get-started">Get started</a><a href="https://arxiv.org/abs/2612.50781">Read the paper</a><a href="#library" data-show-kind="recipe">10 recipes</a><a href="#library" data-show-kind="skill">22 skills</a></div>
-<figure class="trace"><picture><source media="(max-width: 48rem)" srcset="assets/home/trace-en-narrow.svg" width="390" height="430"><img src="assets/home/trace-en.svg" width="1200" height="500" fetchpriority="high" alt="N400 waveforms with the recipe’s choices marked. Time zero is the target word, the baseline is −200 to 0 ms, and unrelated minus related is averaged over CPz, Cz and Pz at 300–500 ms. The mean is −2.96 µV with SEM 0.47 in 20 participants."></picture>
-<figcaption>The choices the <a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n400-semantic/RECIPE.md">n400-semantic</a> recipe writes down, marked on real data from 20 <a href="https://erpinfo.org/erp-core">ERP CORE</a> participants. This is the fixed tutorial, which runs without ICA. Shading shows ±1 SEM.</figcaption></figure>
+<section class="hero wrap" id="overview" aria-labelledby="hero-title">
+<div class="title-block">
+<h1 id="hero-title"><span class="wordmark">AEA</span> <span class="fullname">Auto EEG Analysis</span></h1>
+<p class="tagline">Give your <b class="agent">coding agent</b> an EEG procedure to follow</p>
+<p class="author">Dengzhe Hou<sup>1,2</sup></p>
+<p class="affiliation" lang="en"><span><sup>1</sup>Graduate School of Information Sciences, Tohoku University</span> <span><sup>2</sup>Unprecedented-scale Data Analytics Center, Tohoku University</span></p>
+<div class="actions"><a class="button" href="#get-started">Get started</a><a class="button" href="https://arxiv.org/abs/2612.50781">Read the paper</a><a class="button" href="https://github.com/dengzhe-hou/Auto-EEG-Analysis">GitHub</a></div>
+</div>
+<div class="map" role="group" aria-labelledby="map-title">
+<p class="map-title" id="map-title">Schematic of who does what</p>
+<div class="map-row">
+<div class="role researcher"><h2>You decide</h2><ul><li>Research question</li><li>What each event means</li><li>Electrodes and window</li><li>Approval of the plan</li></ul></div>
+<p class="flow"><span>decisions and approval</span></p>
+<div class="role agent"><h2>Your agent runs</h2><ul><li>Drafts a plan from an AEA recipe</li><li>Writes the analysis script</li><li>Computes with MNE-Python</li><li>Checks values and files</li></ul></div>
+<p class="flow"><span>saved outputs</span></p>
+<div class="role output"><h2>You keep</h2><ul><li>Scripts you can rerun</li><li>Numbers and statistics</li><li>Figures</li><li>Methods text</li></ul></div>
+</div>
+</div>
+<ul class="stats">
+<li><a href="#library" data-show-kind="recipe"><strong>10</strong><span>study recipes</span></a></li>
+<li><a href="#library" data-show-kind="skill"><strong>22</strong><span>analysis skills</span></a></li>
+<li><div class="pair"><p class="agent"><strong>299/300</strong> with AEA</p><p class="plain"><strong>272/300</strong> without</p></div><span>sessions with correct result fields, on short specified tasks</span></li>
+<li><div class="pair"><p class="agent"><strong>45/72</strong> with AEA</p><p class="plain"><strong>42/72</strong> without</p></div><span>complete deliveries on longer multistep workflows</span><span class="finding">No clear advantage</span></li>
+</ul>
+<p class="note stats-note">Both comparisons come from <a href="https://arxiv.org/abs/2612.50781">the paper</a> and used one model, Claude Haiku 5.5. <a href="#results">Results and limits</a></p>
+<div class="short"><p class="eyebrow">In short</p><p>An agent can write MNE code that runs and still uses the wrong event code, time window or averaging rule. AEA gives Codex or Claude Code 22 skills and 10 study recipes that spell those choices out. You approve the plan. The agent runs it in your Python environment, and you keep the scripts, results, figures and methods text.</p></div>
 </section>
 
 <section class="page-section wrap" id="why" aria-labelledby="why-title">
+<p class="section-label"><span>02</span> / Why a procedure</p>
 <h2 id="why-title">Why not just ask for MNE code?</h2>
 <div class="measure"><p>Because a small unstated rule can change the number. In <a href="https://arxiv.org/abs/2612.50781">the paper</a>, agents measured how well a notch filter removed line noise. Without AEA, 14 of 15 sessions had the right spectrum at every frequency and still reported the wrong band value. All 14 did classify the noise suppression correctly.</p><p>The plan could be read as an instruction to average the nine frequency bins from 49 to 51 Hz. The reference integrates them, so the two end bins count half. The AEA spectral skill states that rule.</p></div>
 <div class="weights">
-<div><h3>Without AEA</h3><p>Nine bins, equal weight</p><div class="bins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="bin-axis" aria-hidden="true"><span>49 Hz</span><span>50 Hz</span><span>51 Hz</span></p><p class="outcome">1 of 15 sessions correct</p></div>
+<div class="without"><h3>Without AEA</h3><p>Nine bins, equal weight</p><div class="bins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="bin-axis" aria-hidden="true"><span>49 Hz</span><span>50 Hz</span><span>51 Hz</span></p><p class="outcome">1 of 15 sessions correct</p></div>
 <div class="with"><h3>With AEA</h3><p>Trapezoidal integration, end bins at half weight</p><div class="bins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="bin-axis" aria-hidden="true"><span>49 Hz</span><span>50 Hz</span><span>51 Hz</span></p><p class="outcome">15 of 15 sessions correct</p></div>
 </div>
 <p class="note" style="margin-top:1.5rem">Diagram of the bin weights. Session counts are from the paper. This was the task family with the largest gap, and most families showed little or no difference.</p>
+<figure class="trace"><picture><source media="(max-width: 48rem)" srcset="assets/home/trace-en-narrow.svg" width="390" height="430"><img src="assets/home/trace-en.svg" width="1200" height="500" loading="lazy" alt="N400 waveforms with the recipe’s choices marked. Time zero is the target word, the baseline is −200 to 0 ms, and unrelated minus related is averaged over CPz, Cz and Pz at 300–500 ms. The mean is −2.96 µV with SEM 0.47 in 20 participants."></picture>
+<figcaption>The choices the <a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n400-semantic/RECIPE.md">n400-semantic</a> recipe writes down, marked on real data from 20 <a href="https://erpinfo.org/erp-core">ERP CORE</a> participants. This is the fixed tutorial, which runs without ICA. Shading shows ±1 SEM.</figcaption></figure>
 </section>
 
 <section class="page-section wrap" id="examples" aria-labelledby="examples-title">
+<p class="section-label"><span>03</span> / Worked example</p>
 <h2 id="examples-title">One analysis, from question to report</h2>
 <div class="measure"><p>This is a recorded run from the paper. A researcher asked whether unrelated target words evoke a more negative N400 than related ones, and a coding agent did the computing.</p></div>
 <ol class="steps">
-<li><div><h3>1. Question and data</h3><p class="who"><b>Researcher</b></p></div><div><p>The researcher supplied the question, the recordings and the meaning of each event code.</p></div><dl class="settings"><dt>Data</dt><dd>20 ERP CORE participants</dd><dt>Related</dt><dd>codes 211, 212</dd><dt>Unrelated</dt><dd>codes 221, 222</dd></dl></li>
-<li><div><h3>2. Plan</h3><p class="who"><b class="agent">Agent</b> + <b>Researcher</b></p></div><div><p>The agent drafted a dataset description and an analysis plan, and the researcher approved the plan.</p></div><dl class="settings"><dt>Filter</dt><dd>0.1–30 Hz</dd><dt>Epoch</dt><dd>−200 to 800 ms</dd><dt>Baseline</dt><dd>−200 to 0 ms</dd><dt>Measure</dt><dd>CPz, Cz, Pz at 300–500 ms</dd><dt>Minimum</dt><dd>30 trials per condition</dd><dt>Test</dt><dd>cluster, 5,000 permutations</dd></dl></li>
-<li><div><h3>3. Judgment calls</h3><p class="who"><b class="agent">Agent</b> + <b>Researcher</b></p></div><div><p>ICA left 43 ambiguous components in 13 participants. The agent proposed what to do with each one. The researcher accepted the proposals without inspecting every diagnostic.</p></div><dl class="settings"><dt>Removed</dt><dd>18 components</dd><dt>Kept</dt><dd>25 components</dd></dl></li>
+<li><div><h3>1. Question and data</h3><p class="who"><b class="researcher">Researcher</b></p></div><div><p>The researcher supplied the question, the recordings and the meaning of each event code.</p></div><dl class="settings"><dt>Data</dt><dd>20 ERP CORE participants</dd><dt>Related</dt><dd>codes 211, 212</dd><dt>Unrelated</dt><dd>codes 221, 222</dd></dl></li>
+<li><div><h3>2. Plan</h3><p class="who"><b class="agent">Agent</b> + <b class="researcher">Researcher</b></p></div><div><p>The agent drafted a dataset description and an analysis plan, and the researcher approved the plan.</p></div><dl class="settings"><dt>Filter</dt><dd>0.1–30 Hz</dd><dt>Epoch</dt><dd>−200 to 800 ms</dd><dt>Baseline</dt><dd>−200 to 0 ms</dd><dt>Measure</dt><dd>CPz, Cz, Pz at 300–500 ms</dd><dt>Minimum</dt><dd>30 trials per condition</dd><dt>Test</dt><dd>cluster, 5,000 permutations</dd></dl></li>
+<li><div><h3>3. Judgment calls</h3><p class="who"><b class="agent">Agent</b> + <b class="researcher">Researcher</b></p></div><div><p>ICA left 43 ambiguous components in 13 participants. The agent proposed what to do with each one. The researcher accepted the proposals without inspecting every diagnostic.</p></div><dl class="settings"><dt>Removed</dt><dd>18 components</dd><dt>Kept</dt><dd>25 components</dd></dl></li>
 <li><div><h3>4. Result</h3><p class="who"><b class="agent">Agent</b></p></div><div><p>All 20 participants contributed. Unrelated words gave a more negative voltage, as expected for an N400.</p></div><dl class="settings"><dt>Mean difference</dt><dd>−3.39 µV</dd><dt>95% interval</dt><dd>−4.13 to −2.65 µV</dd><dt>Cluster</dt><dd><i>p</i> = 0.0002</dd></dl><figure class="panels"><img src="assets/home/paper-fig3b.png" width="596" height="564" loading="lazy" alt="Average waveforms for related and unrelated target words at CPz, Cz and Pz"><img src="assets/home/paper-fig3c.png" width="596" height="564" loading="lazy" alt="Unrelated minus related difference wave, most negative between 300 and 500 ms"><img src="assets/home/paper-fig3d.png" width="596" height="564" loading="lazy" alt="Scalp map of the difference at 300–500 ms, negative over centro-parietal electrodes"><figcaption>Panels b–d of Fig. 3 in the <a href="https://arxiv.org/abs/2612.50781">paper</a>. Shading shows ±1 SEM and gray bands mark 300–500 ms. Data derived from ERP CORE, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure></li>
-<li><div><h3>5. Check and report</h3><p class="who"><b class="agent">Agent</b> + <b>Researcher</b></p></div><div><p>Three comparisons first fell outside tolerance. Resuming 13 participants from their ICA checkpoints resolved them. A later replay from raw EEG with corrected code passed every comparison. The run keeps its scripts, statistics, figures, methods text and review records.</p></div><dl class="settings"><dt>Replay</dt><dd>7,517 of 7,517 comparisons passed</dd></dl></li>
+<li><div><h3>5. Check and report</h3><p class="who"><b class="agent">Agent</b> + <b class="researcher">Researcher</b></p></div><div><p>Three comparisons first fell outside tolerance. Resuming 13 participants from their ICA checkpoints resolved them. A later replay from raw EEG with corrected code passed every comparison. The run keeps its scripts, statistics, figures, methods text and review records.</p></div><dl class="settings"><dt>Replay</dt><dd>7,517 of 7,517 comparisons passed</dd></dl></li>
 </ol>
-<p class="note" style="margin-top:1rem">The agent was Codex CLI with gpt-6.1-sol, and it had seen the recipe’s published validation value. It used ICA and local AutoReject at 1024 Hz. The fixed tutorial at the top of the page used neither and ran at 256 Hz. Because several steps differ, the gap between −3.39 and −2.96 µV cannot be put down to ICA alone.</p>
+<p class="note" style="margin-top:1rem">The agent was Codex CLI with gpt-6.1-sol, and it had seen the recipe’s published validation value. It used ICA and local AutoReject at 1024 Hz. The fixed tutorial in the waveform figure above used neither and ran at 256 Hz. Because several steps differ, the gap between −3.39 and −2.96 µV cannot be put down to ICA alone.</p>
 <p class="links"><a href="EXAMPLES.html#adapt-a-recipe-to-your-study">Set up this analysis with your agent</a><a href="REPLAY.html">How replay works</a></p>
 <details id="replot"><summary>Redraw the tutorial figure yourself</summary>
 <div class="measure"><p>The averages behind the tutorial are in the repository. With the Python environment and Arial or Helvetica installed, this command redraws the figure. It needs no EEG download and no model account.</p></div>
@@ -143,7 +173,8 @@
 </details>
 </section>
 
-<div class="tint"><section class="page-section wrap" id="results" aria-labelledby="results-title">
+<section class="page-section wrap" id="results" aria-labelledby="results-title">
+<p class="section-label"><span>04</span> / Paper results</p>
 <h2 id="results-title">What the paper found</h2>
 <div class="measure"><p>One model, Claude Haiku 5.5, worked on the same 100 requests with and without AEA, three times each. The plans were fixed beforehand. The EEG recordings were additional ones from two familiar sources, and the task types had been used while AEA was being developed. The multistep workflows were a separate test on 24 other recordings, also three times each.</p></div>
 <p class="legend" aria-hidden="true"><span class="aea">With AEA</span><span>Without AEA</span></p>
@@ -169,10 +200,11 @@
 <div><h3>How far this goes</h3><ul class="limits"><li>It covers one model and familiar task types. The comparison with and without AEA was not run on any other model or on new kinds of task.</li><li>Leaving out the line-noise family cuts the difference from 9.00 to 4.56 points (0.77 to 10.90).</li><li>AEA raised Haiku’s total analysis cost by 88.7%.</li><li>Claude Sonnet 5.5 without AEA got 298/300 result fields right, at about nine times the cost of Haiku with AEA.</li><li>The plans were fixed in advance, so this does not measure how well an agent chooses a method.</li></ul>
 <p class="links"><a href="https://arxiv.org/abs/2612.50781">Paper on arXiv</a><a href="https://doi.org/10.5281/zenodo.25829722">Session outcomes and recount scripts</a></p></div>
 </div>
-</section></div>
+</section>
 
 <section class="page-section wrap" id="library" aria-labelledby="library-title">
-<h2 id="library-title">Library</h2>
+<p class="section-label"><span>05</span> / Library</p>
+<h2 id="library-title">10 recipes and 22 skills to search</h2>
 <div class="measure"><p>A recipe covers a whole study design. A skill covers one kind of operation. Each opens on GitHub, where you can read its inputs, methods and numerical conventions.</p></div>
 <div class="library-controls" hidden><div class="resource-kinds" role="group" aria-label="Resource type"><button type="button" data-kind="all" aria-pressed="false">All</button><button type="button" data-kind="recipe" aria-pressed="true">Recipes</button><button type="button" data-kind="skill" aria-pressed="false">Skills</button></div>
 <div class="search-row"><label><span class="sr-only">Search the library</span><input id="resource-search" type="search" autocomplete="off" placeholder="Try N400, spectral, ICA"></label><label><span class="sr-only">Topic</span><select id="resource-group"><option value="all">All topics</option><option value="erp">Event-related</option><option value="continuous">Continuous data</option><option value="preparation">Preparation</option><option value="outputs">Statistics and outputs</option></select></label></div>
@@ -215,8 +247,9 @@
 <p class="note" style="margin-top:1rem">Recipe status and validation apply to the configurations recorded in each source. <a href="CERTIFICATION_LEVELS.html">Validation coverage</a></p>
 </section>
 
-<div class="tint"><section class="page-section wrap" id="get-started" aria-labelledby="get-started-title">
-<h2 id="get-started-title">Get started</h2>
+<section class="page-section wrap" id="get-started" aria-labelledby="get-started-title">
+<p class="section-label"><span>06</span> / Get started</p>
+<h2 id="get-started-title">Install it and try a recipe</h2>
 <div class="measure"><p>You need Python 3.10 or newer, an existing MNE environment, and a signed-in Codex CLI or Claude Code. The default package does not install MNE. If you do not have it yet, use <code>python -m pip install "auto-eeg-analysis[analysis]==0.3.4"</code> as the first command. The default audit stage also calls Codex CLI, so Claude Code users need that installed and signed in as well.</p></div>
 <div class="install-layout">
 <div><ol class="todo"><li>Create a project. It contains the AEA skills, recipes and tools.</li><li>Put compatible data in <code>my-eeg-study/raw/</code>.</li><li>Start your coding client in that folder and name the recipe that fits your paradigm.</li><li>Read the plan the agent drafts. Approve it before anything is computed.</li></ol><p class="links"><a href="GETTING_STARTED.html">Full setup and dependencies</a><a href="GETTING_STARTED.html#configure-the-reviewer">Configure the reviewer for the audit stage</a><a href="PACKAGES.html">Packages and versions</a></p></div>
@@ -252,9 +285,10 @@ python tools/install_skills.py --agent both</code></pre>
 <h3 class="subhead">Using MATLAB or EEGLAB?</h3>
 <div class="measure"><p>Install AEA 0.1.3 through the EEGLAB extension manager, or use the MATLAB toolbox preview. The native MATLAB route computes mean ERP amplitudes from existing epochs, for the conditions, electrodes and time window you specify. The broader library primarily uses MNE-Python.</p></div>
 <p class="links"><a href="EEGLAB.html">EEGLAB extension</a><a href="WINDOWS_FIRST_RUN.html">First report on Windows</a><a href="MATLAB_NATIVE.html">Native MATLAB scope</a></p>
-</section></div>
+</section>
 
 <section class="page-section wrap" id="evidence" aria-labelledby="evidence-title">
+<p class="section-label"><span>07</span> / Validation</p>
 <h2 id="evidence-title">What has been checked</h2>
 <div class="measure"><p>These comparisons test the calculations themselves, separately from any agent. Each applies to the settings and outputs recorded for it.</p></div>
 <table class="evidence"><thead><tr><th scope="col">Compared with</th><th scope="col">Result</th><th scope="col">Keep in mind</th></tr></thead><tbody>
@@ -270,6 +304,7 @@ python tools/install_skills.py --agent both</code></pre>
 </section>
 
 <section class="page-section wrap" id="project" aria-labelledby="project-title">
+<p class="section-label"><span>08</span> / Contribute and cite</p>
 <h2 id="project-title">Contribute and cite</h2>
 <div class="measure"><p>Add a recipe, improve a skill, share a tutorial, or tell us how your first run went. The contribution guide explains the expected evidence and how contributors are credited.</p></div>
 <p class="links"><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CONTRIBUTING.md">Contribution guide</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues/new?template=first-run-platform-feedback.md">Report a first run</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues">Questions and bugs</a></p>
@@ -291,10 +326,10 @@ python tools/install_skills.py --agent both</code></pre>
 </main>
 <p class="sr-only" id="copy-status" role="status" data-copy-success="Copied" data-copy-fallback="Selected, press Ctrl/Cmd+C"></p>
 
-<footer class="wrap">
+<footer><div class="wrap">
 <p>Detailed usage guides are maintained in English. Community tutorials in other languages are welcome.</p>
 <p>Licenses: <a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE-HOU">MITNC-1.0 (Dengzhe Hou)</a>, <a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE">MIT (other contributors)</a>, recipe metadata CC BY 4.0, <a href="DATA_LICENSES.html">ERP CORE-derived data CC BY-SA 4.0</a>.</p>
 <p class="links"><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep">Built on ARIS</a><a href="llms.txt">llms.txt</a></p>
-</footer>
+</div></footer>
 </body>
 </html>

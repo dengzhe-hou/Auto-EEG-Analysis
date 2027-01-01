@@ -2,13 +2,18 @@
 
 # Auto EEG Analysis
 
-**让编程助手照着明确的流程做 EEG 分析。**
-
 [![arXiv 2612.50781](https://img.shields.io/badge/arXiv-2612.50781-b31b1b)](https://arxiv.org/abs/2612.50781)
 [![PyPI version](https://img.shields.io/pypi/v/auto-eeg-analysis?color=0072b2)](https://pypi.org/project/auto-eeg-analysis/)
 [![Python 3.10 or newer](https://img.shields.io/badge/python-3.10%2B-0072b2)](docs/GETTING_STARTED.md)
 [![CI status](https://github.com/dengzhe-hou/Auto-EEG-Analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/dengzhe-hou/Auto-EEG-Analysis/actions/workflows/ci.yml)
 [![License: MITNC-1.0 and MIT](https://img.shields.io/badge/license-MITNC--1.0%20and%20MIT-50606c)](#license)
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/home/overview-zh-CN-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/assets/home/overview-zh-CN-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home/overview-zh-CN-dark.svg">
+  <img src="docs/assets/home/overview-zh-CN-light.svg" width="100%" alt="总览表，列出 EEG 研究的四项需要，以及对应的 AEA 流程、技能和检查方式。事先定好的科学选择写进方案，由研究者批准。干净、说明清楚的脑电数据对应导入、质控、滤波、ICA 和分段，其中预处理和分段的最终 ERP 幅值与其他工具箱比较过，其余用已知输入测试过。写明的数值规则覆盖 ERP、频谱、连接性、统计等分析，部分运算做过数值测试，组间比较和行为分析只做过接口检查。别人能核对的结果包括图、方法文字、报告和审阅，脚本可以重跑，审阅和图检查用人为植入的错误测试过。">
+</picture>
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md)
 
@@ -16,14 +21,21 @@
 
 </div>
 
-编程助手写出的 MNE 代码能跑通，却仍可能用错事件码、时间窗或平均方法。如果你做 EEG 研究，想把计算交给 Codex 或 Claude Code，又想自己把握科学决定，可以用 AEA。它用 **22 个技能**和 **10 个研究配方**写清楚步骤、设置和检查。方案由你批准，计算在你自己的 Python 环境里完成，脚本、数值、图和方法文字都会保存下来。
+编程助手写出的 MNE 代码能跑通，却仍可能用错事件码、时间窗或平均方法。如果你做 EEG 研究，想把计算交给 Codex 或 Claude Code，科学上的决定仍由自己来做，可以用 AEA。它提供以下内容。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home/overview-zh-CN-dark.svg">
-  <img src="docs/assets/home/overview-zh-CN-light.svg" width="100%" alt="总览：你做决定并批准方案，编程助手按 AEA 执行，你得到脚本和结果">
-</picture>
+1. **10 个研究配方**对应完整的研究设计，从 N400、P300 到静息态连接性，每个都标明已验证还是实验性。
+2. **22 个技能**各对应一类操作，写明输入、方法和数值约定。
+3. **方案由你批准**，之后才开始计算。编程助手在你自己的 Python 环境里执行。
+4. **文件留在你手里**，包括脚本、数值、图和方法文字，方便重跑和核对。
 
-<sub>上半部分是分工示意图，下方波形是 N400 教程的真实输出。</sub>
+同一个模型使用与不使用 AEA 的差别，数字来自[论文](https://arxiv.org/abs/2612.50781)。这项对比只用了 Claude Haiku 5.5 这一个模型，两边的方案相同，事先已经定好。多数任务类型几乎没有差别。
+
+|  | 只用编程助手 | 编程助手加 AEA |
+| --- | --- | --- |
+| **步骤明确的短任务** | 300 次中 272 次结果字段正确 | 300 次中 299 次 |
+| **其中差距最大的一类，工频噪声的频带数值** | 方案可以理解成对各频点直接求平均，15 次中 1 次与参考值一致 | 频谱技能写明首尾两个频点只算一半，15 次全部一致 |
+| **较长的多步骤流程** | 72 次中 42 次完整交付 | 72 次中 45 次，没有看到明显优势 |
+| **短任务的分析费用** | 较低 | 高 88.7% |
 
 [示例](#example) · [论文结果](#results) · [快速开始](#quickstart) · [资源目录](#library) · [验证范围](#validation) · [参与贡献](#contributing) · [引用](#cite)
 
@@ -50,6 +62,8 @@ python tools/examples/gen_recipe_case_figures.py --run-dir projects/n400-recipe-
 [论文](https://arxiv.org/abs/2612.50781)让同一个模型 Claude Haiku 5.5 在使用和不使用 AEA 时完成同样的 100 个请求，各做三次。分析方案事先已经定好。多步骤流程是另一项测试，用了另外 24 份记录，同样各做三次。
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/home/results-zh-CN-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/assets/home/results-zh-CN-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home/results-zh-CN-dark.svg">
   <img src="docs/assets/home/results-zh-CN-light.svg" width="100%" alt="使用与不使用 AEA 时通过的运行次数。结果字段 299 与 272（共 300）。完整交付 294 与 248（共 300）。多步骤流程 45 与 42（共 72）。">
 </picture>

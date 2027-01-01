@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://dengzhe-hou.github.io/Auto-EEG-Analysis/assets/home/social-card.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="给编程助手一套可以照着做的 EEG 流程。图为 20 名参与者的 N400 波形。">
+<meta property="og:image:alt" content="给编程助手一套可以照着做的 EEG 流程。研究者决定并批准方案，编程助手执行，脚本和结果留在研究者手里。">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/index.zh-CN.html">
 <link rel="alternate" hreflang="en" href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/">
@@ -24,6 +24,7 @@
 <link rel="alternate" hreflang="x-default" href="https://dengzhe-hou.github.io/Auto-EEG-Analysis/">
 <link rel="icon" href="assets/home/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
 <script defer src="assets/site.js"></script>
 <script type="application/ld+json">
 {
@@ -89,43 +90,72 @@
 </head>
 <body>
 <a class="skip-link" href="#main">跳到正文</a>
-<header class="site-header"><div class="wrap header-inner">
+<header class="site-header"><div class="header-inner">
 <a class="brand" href="#main" aria-label="AEA，回到页首"><img src="assets/home/icon.svg" width="28" height="28" alt="">AEA</a>
-<nav class="top-nav" aria-label="主导航"><a href="#examples">分析实例</a><a href="#results">论文结果</a><a href="#library">资源目录</a><a href="#get-started">开始使用</a><a href="GETTING_STARTED.html">文档</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis">GitHub</a></nav>
+<nav class="top-nav" aria-label="主导航"><a href="#get-started">开始使用</a><a href="GETTING_STARTED.html">文档</a><a href="https://arxiv.org/abs/2612.50781">arXiv</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis">GitHub</a></nav>
 <nav class="language-switcher" aria-label="语言"><a href="index.html" hreflang="en" lang="en">English</a><span aria-current="page">简体中文</span><a href="index.ja.html" hreflang="ja" lang="ja">日本語</a></nav>
+<button class="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">目录</button>
 </div></header>
+<aside class="sidebar" id="contents">
+<nav aria-label="本页目录"><p class="side-heading">目录</p><ol><li><a href="#overview"><span>01</span>概览</a></li><li><a href="#why"><span>02</span>为什么要写明流程</a></li><li><a href="#examples"><span>03</span>分析实例</a></li><li><a href="#results"><span>04</span>论文结果</a></li><li><a href="#library"><span>05</span>资源目录</a></li><li><a href="#get-started"><span>06</span>开始使用</a></li><li><a href="#evidence"><span>07</span>验证范围</a></li><li><a href="#project"><span>08</span>贡献与引用</a></li></ol></nav>
+<p class="side-links"><a href="GETTING_STARTED.html">文档</a><a href="https://arxiv.org/abs/2612.50781">arXiv</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis">GitHub</a></p>
+<ul class="key" aria-label="颜色说明"><li class="researcher">研究者</li><li class="agent">使用 AEA 的编程助手</li><li class="output">你得到的结果</li><li class="plain">不使用 AEA 的编程助手</li></ul>
+</aside>
 
 <main id="main">
-<section class="hero wrap" aria-labelledby="hero-title">
-<p class="hero-name">Auto EEG Analysis (AEA)</p>
-<h1 id="hero-title">让编程助手照着明确的流程做 EEG 分析</h1>
-<p class="hero-lead">编程助手写出的 MNE 代码能跑通，却仍可能用错事件码、时间窗或平均方法。AEA 用 22 个技能和 10 个研究配方把这些选择写清楚，交给 Codex 或 Claude Code 执行。方案由你批准，计算在你自己的 Python 环境里完成，脚本、结果、图和方法文字都会保存下来。</p>
-<div class="actions"><a class="button" href="#get-started">开始使用</a><a href="https://arxiv.org/abs/2612.50781">阅读论文</a><a href="#library" data-show-kind="recipe">10 个配方</a><a href="#library" data-show-kind="skill">22 个技能</a></div>
-<figure class="trace"><picture><source media="(max-width: 48rem)" srcset="assets/home/trace-zh-CN-narrow.svg" width="390" height="430"><img src="assets/home/trace-zh-CN.svg" width="1200" height="500" fetchpriority="high" alt="标出配方各项选择的 N400 波形。0 毫秒对齐目标词，基线为 −200 到 0 毫秒，在 CPz、Cz、Pz 上取 300–500 毫秒内无关减相关的平均。20 名参与者的均值为 −2.96 µV，SEM 为 0.47。"></picture>
-<figcaption><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n400-semantic/RECIPE.md">n400-semantic</a> 配方写明的各项选择，标在 20 名 <a href="https://erpinfo.org/erp-core">ERP CORE</a> 参与者的真实数据上。图中是不做 ICA 的固定教程，阴影为 ±1 SEM。</figcaption></figure>
+<section class="hero wrap" id="overview" aria-labelledby="hero-title">
+<div class="title-block">
+<h1 id="hero-title"><span class="wordmark">AEA</span> <span class="fullname">Auto EEG Analysis</span></h1>
+<p class="tagline">让<b class="agent">编程助手</b>照着明确的流程做 EEG 分析</p>
+<p class="author">Dengzhe Hou<sup>1,2</sup></p>
+<p class="affiliation" lang="en"><span><sup>1</sup>Graduate School of Information Sciences, Tohoku University</span> <span><sup>2</sup>Unprecedented-scale Data Analytics Center, Tohoku University</span></p>
+<div class="actions"><a class="button" href="#get-started">开始使用</a><a class="button" href="https://arxiv.org/abs/2612.50781">阅读论文</a><a class="button" href="https://github.com/dengzhe-hou/Auto-EEG-Analysis">GitHub</a></div>
+</div>
+<div class="map" role="group" aria-labelledby="map-title">
+<p class="map-title" id="map-title">分工示意</p>
+<div class="map-row">
+<div class="role researcher"><h2>你来决定</h2><ul><li>研究问题</li><li>每个事件码的含义</li><li>电极和时间窗</li><li>批准分析方案</li></ul></div>
+<p class="flow"><span>决定与批准</span></p>
+<div class="role agent"><h2>编程助手执行</h2><ul><li>按 <span class="nowrap">AEA 配方</span>起草方案</li><li>编写分析脚本</li><li>用 <span class="nowrap">MNE-Python</span> 计算</li><li>核对数值和文件</li></ul></div>
+<p class="flow"><span>保存的结果</span></p>
+<div class="role output"><h2>你会得到</h2><ul><li>可以重跑的脚本</li><li>数值和统计结果</li><li>图</li><li>方法部分的文字</li></ul></div>
+</div>
+</div>
+<ul class="stats">
+<li><a href="#library" data-show-kind="recipe"><strong>10</strong><span>个研究配方</span></a></li>
+<li><a href="#library" data-show-kind="skill"><strong>22</strong><span>个分析技能</span></a></li>
+<li><div class="pair"><p class="agent"><strong>299/300</strong> 使用 AEA</p><p class="plain"><strong>272/300</strong> 不使用</p></div><span>步骤明确的短任务，结果字段正确的次数</span></li>
+<li><div class="pair"><p class="agent"><strong>45/72</strong> 使用 AEA</p><p class="plain"><strong>42/72</strong> 不使用</p></div><span>较长的多步骤流程，完整交付的次数</span><span class="finding">没有看到明显优势</span></li>
+</ul>
+<p class="note stats-note">两组对比来自<a href="https://arxiv.org/abs/2612.50781">论文</a>，只用了 Claude Haiku 5.5 这一个模型。<a href="#results">看结果和限制</a></p>
+<div class="short"><p class="eyebrow">简单来说</p><p>编程助手写出的 MNE 代码能跑通，却仍可能用错事件码、时间窗或平均方法。AEA 用 22 个技能和 10 个研究配方把这些选择写清楚，交给 Codex 或 Claude Code 执行。方案由你批准，计算在你自己的 Python 环境里完成，脚本、结果、图和方法文字都会保存下来。</p></div>
 </section>
 
 <section class="page-section wrap" id="why" aria-labelledby="why-title">
+<p class="section-label"><span>02</span> / 为什么要写明流程</p>
 <h2 id="why-title">直接让 AI 写 MNE 代码不行吗？</h2>
 <div class="measure"><p>有时一条没写明的小规则就会改变结果。<a href="https://arxiv.org/abs/2612.50781">论文</a>里有一类题目，要求测量陷波滤波去除了多少工频噪声。不使用 AEA 时，编程助手独立运行了 15 次，其中 14 次在每个频率上的功率谱都正确，报告的频带数值却是错的。这 14 次对噪声是否被抑制的判断仍然正确。</p><p>原因在于方案里的说法可以理解成对 49 到 51 Hz 的九个频点直接求平均，而参考算法做的是积分，首尾两个频点只算一半。AEA 的频谱技能写明了这条规则。</p></div>
 <div class="weights">
-<div><h3>不使用 AEA</h3><p>九个频点权重相同</p><div class="bins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="bin-axis" aria-hidden="true"><span>49 Hz</span><span>50 Hz</span><span>51 Hz</span></p><p class="outcome">15 次中 1 次正确</p></div>
+<div class="without"><h3>不使用 AEA</h3><p>九个频点权重相同</p><div class="bins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="bin-axis" aria-hidden="true"><span>49 Hz</span><span>50 Hz</span><span>51 Hz</span></p><p class="outcome">15 次中 1 次正确</p></div>
 <div class="with"><h3>使用 AEA</h3><p>梯形积分，首尾频点权重减半</p><div class="bins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="bin-axis" aria-hidden="true"><span>49 Hz</span><span>50 Hz</span><span>51 Hz</span></p><p class="outcome">15 次全部正确</p></div>
 </div>
 <p class="note" style="margin-top:1.5rem">频点权重为示意图，运行次数来自论文。这是两组差距最大的一类任务，多数任务类型几乎没有差别。</p>
+<figure class="trace"><picture><source media="(max-width: 48rem)" srcset="assets/home/trace-zh-CN-narrow.svg" width="390" height="430"><img src="assets/home/trace-zh-CN.svg" width="1200" height="500" loading="lazy" alt="标出配方各项选择的 N400 波形。0 毫秒对齐目标词，基线为 −200 到 0 毫秒，在 CPz、Cz、Pz 上取 300–500 毫秒内无关减相关的平均。20 名参与者的均值为 −2.96 µV，SEM 为 0.47。"></picture>
+<figcaption><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/recipes/n400-semantic/RECIPE.md">n400-semantic</a> 配方写明的各项选择，标在 20 名 <a href="https://erpinfo.org/erp-core">ERP CORE</a> 参与者的真实数据上。图中是不做 ICA 的固定教程，阴影为 ±1 SEM。</figcaption></figure>
 </section>
 
 <section class="page-section wrap" id="examples" aria-labelledby="examples-title">
+<p class="section-label"><span>03</span> / 分析实例</p>
 <h2 id="examples-title">一次真实分析，从提问到报告</h2>
 <div class="measure"><p>下面是论文中记录的一次运行。研究者想知道，与前面的词无关的目标词，是否会比相关的目标词引起更负的 N400。计算由编程助手完成。</p></div>
 <ol class="steps">
-<li><div><h3>1. 问题与数据</h3><p class="who"><b>研究者</b></p></div><div><p>研究者提供研究问题、脑电记录和每个事件码的含义。</p></div><dl class="settings"><dt>数据</dt><dd>20 名 ERP CORE 参与者</dd><dt>相关词</dt><dd>事件码 211、212</dd><dt>无关词</dt><dd>事件码 221、222</dd></dl></li>
-<li><div><h3>2. 分析方案</h3><p class="who"><b class="agent">编程助手</b> + <b>研究者</b></p></div><div><p>编程助手起草数据说明和分析方案，研究者批准了方案。</p></div><dl class="settings"><dt>滤波</dt><dd>0.1–30 Hz</dd><dt>分段</dt><dd>−200 到 800 ms</dd><dt>基线</dt><dd>−200 到 0 ms</dd><dt>测量</dt><dd>CPz、Cz、Pz，300–500 ms</dd><dt>试次下限</dt><dd>每个条件 30 个</dd><dt>检验</dt><dd>基于簇（cluster）的置换检验，5,000 次</dd></dl></li>
-<li><div><h3>3. 需要判断的地方</h3><p class="who"><b class="agent">编程助手</b> + <b>研究者</b></p></div><div><p>ICA 之后，13 名参与者共有 43 个成分难以判定。编程助手逐个提出处理建议，研究者采纳了这些建议，但没有逐一查看全部诊断图。</p></div><dl class="settings"><dt>去除</dt><dd>18 个成分</dd><dt>保留</dt><dd>25 个成分</dd></dl></li>
+<li><div><h3>1. 问题与数据</h3><p class="who"><b class="researcher">研究者</b></p></div><div><p>研究者提供研究问题、脑电记录和每个事件码的含义。</p></div><dl class="settings"><dt>数据</dt><dd>20 名 ERP CORE 参与者</dd><dt>相关词</dt><dd>事件码 211、212</dd><dt>无关词</dt><dd>事件码 221、222</dd></dl></li>
+<li><div><h3>2. 分析方案</h3><p class="who"><b class="agent">编程助手</b> + <b class="researcher">研究者</b></p></div><div><p>编程助手起草数据说明和分析方案，研究者批准了方案。</p></div><dl class="settings"><dt>滤波</dt><dd>0.1–30 Hz</dd><dt>分段</dt><dd>−200 到 800 ms</dd><dt>基线</dt><dd>−200 到 0 ms</dd><dt>测量</dt><dd>CPz、Cz、Pz，300–500 ms</dd><dt>试次下限</dt><dd>每个条件 30 个</dd><dt>检验</dt><dd>基于簇（cluster）的置换检验，5,000 次</dd></dl></li>
+<li><div><h3>3. 需要判断的地方</h3><p class="who"><b class="agent">编程助手</b> + <b class="researcher">研究者</b></p></div><div><p>ICA 之后，13 名参与者共有 43 个成分难以判定。编程助手逐个提出处理建议，研究者采纳了这些建议，但没有逐一查看全部诊断图。</p></div><dl class="settings"><dt>去除</dt><dd>18 个成分</dd><dt>保留</dt><dd>25 个成分</dd></dl></li>
 <li><div><h3>4. 结果</h3><p class="who"><b class="agent">编程助手</b></p></div><div><p>20 名参与者全部纳入。无关词引起的电压更负，符合 N400 的预期方向。</p></div><dl class="settings"><dt>平均差值</dt><dd>−3.39 µV</dd><dt>95% 区间</dt><dd>−4.13 到 −2.65 µV</dd><dt>簇检验</dt><dd><i>p</i> = 0.0002</dd></dl><figure class="panels"><img src="assets/home/paper-fig3b.png" width="596" height="564" loading="lazy" alt="CPz、Cz、Pz 上相关与无关目标词的平均波形"><img src="assets/home/paper-fig3c.png" width="596" height="564" loading="lazy" alt="无关减相关的差异波，在 300 到 500 毫秒之间最负"><img src="assets/home/paper-fig3d.png" width="596" height="564" loading="lazy" alt="300–500 毫秒差值的头皮地形图，中央顶区为负"><figcaption>取自<a href="https://arxiv.org/abs/2612.50781">论文</a>图 3 的 b–d。阴影为 ±1 SEM，灰色区域为 300–500 ms。数据衍生自 ERP CORE，许可为 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。</figcaption></figure></li>
-<li><div><h3>5. 核对与报告</h3><p class="who"><b class="agent">编程助手</b> + <b>研究者</b></p></div><div><p>起初有三项比较超出容差。从 ICA 检查点重新处理其中 13 名参与者的数据后，问题得到解决。之后用修正过的代码从原始脑电数据重新计算，全部比较通过。脚本、统计结果、图、方法文字和审阅记录都有保存。</p></div><dl class="settings"><dt>重新计算</dt><dd>7,517 项比较全部通过</dd></dl></li>
+<li><div><h3>5. 核对与报告</h3><p class="who"><b class="agent">编程助手</b> + <b class="researcher">研究者</b></p></div><div><p>起初有三项比较超出容差。从 ICA 检查点重新处理其中 13 名参与者的数据后，问题得到解决。之后用修正过的代码从原始脑电数据重新计算，全部比较通过。脚本、统计结果、图、方法文字和审阅记录都有保存。</p></div><dl class="settings"><dt>重新计算</dt><dd>7,517 项比较全部通过</dd></dl></li>
 </ol>
-<p class="note" style="margin-top:1rem">这次运行使用 Codex CLI 和 gpt-6.1-sol，助手事先看到过配方公布的验证数值。分析在 1024 Hz 下进行，使用了 ICA 和局部 AutoReject。页首的固定教程两者都没有用，采样率为 256 Hz。两次分析有多处设置不同，−3.39 与 −2.96 µV 的差别不能只归因于 ICA。</p>
+<p class="note" style="margin-top:1rem">这次运行使用 Codex CLI 和 gpt-6.1-sol，助手事先看到过配方公布的验证数值。分析在 1024 Hz 下进行，使用了 ICA 和局部 AutoReject。上面波形图里的固定教程两者都没有用，采样率为 256 Hz。两次分析有多处设置不同，−3.39 与 −2.96 µV 的差别不能只归因于 ICA。</p>
 <p class="links"><a href="EXAMPLES.html#adapt-a-recipe-to-your-study">用你的编程助手做这项分析</a><a href="REPLAY.html">如何重新计算并核对</a></p>
 <details id="replot"><summary>自己重画教程图</summary>
 <div class="measure"><p>教程用到的平均数据就在仓库里。装好 Python 环境和 Arial 或 Helvetica 字体后，运行下面的命令即可重画，不用下载脑电数据，也不用模型账户。</p></div>
@@ -136,7 +166,8 @@
 </details>
 </section>
 
-<div class="tint"><section class="page-section wrap" id="results" aria-labelledby="results-title">
+<section class="page-section wrap" id="results" aria-labelledby="results-title">
+<p class="section-label"><span>04</span> / 论文结果</p>
 <h2 id="results-title">论文的主要结果</h2>
 <div class="measure"><p>同一个模型 Claude Haiku 5.5，在使用和不使用 AEA 两种条件下完成同样的 100 个请求，各做三次。分析方案事先已经定好。脑电记录是新增的，但两个数据来源和这些任务类型在开发 AEA 时都用过。多步骤流程是另一项测试，用了另外 24 份记录，同样各做三次。</p></div>
 <p class="legend" aria-hidden="true"><span class="aea">使用 AEA</span><span>不使用 AEA</span></p>
@@ -162,10 +193,11 @@
 <div><h3>这些结果能说明什么</h3><ul class="limits"><li>只涉及一个模型，任务类型也都在开发 AEA 时用过。没有在其他模型或新的任务类型上比较过使用与不使用 AEA 的差别。</li><li>去掉工频噪声这一类后，差距从 9.00 降到 4.56 个百分点（0.77 到 10.90）。</li><li>使用 AEA 后，Haiku 的分析总费用增加了 88.7%。</li><li>Claude Sonnet 5.5 不使用 AEA 时，结果字段有 298/300 次正确，费用约为 Haiku 加 AEA 的九倍。</li><li>方案是事先定好的，所以这项测试不反映编程助手自己选择方法的能力。</li></ul>
 <p class="links"><a href="https://arxiv.org/abs/2612.50781">arXiv 论文</a><a href="https://doi.org/10.5281/zenodo.25829722">每次运行的结果与统计脚本</a></p></div>
 </div>
-</section></div>
+</section>
 
 <section class="page-section wrap" id="library" aria-labelledby="library-title">
-<h2 id="library-title">资源目录</h2>
+<p class="section-label"><span>05</span> / 资源目录</p>
+<h2 id="library-title">10 个配方和 22 个技能</h2>
 <div class="measure"><p>配方对应一整套研究设计，技能对应一类操作。点开后可在 GitHub 上查看输入要求、方法和数值约定。</p></div>
 <div class="library-controls" hidden><div class="resource-kinds" role="group" aria-label="资源类型"><button type="button" data-kind="all" aria-pressed="false">全部</button><button type="button" data-kind="recipe" aria-pressed="true">配方</button><button type="button" data-kind="skill" aria-pressed="false">技能</button></div>
 <div class="search-row"><label><span class="sr-only">搜索资源</span><input id="resource-search" type="search" autocomplete="off" placeholder="试试 N400、频谱、ICA"></label><label><span class="sr-only">主题</span><select id="resource-group"><option value="all">全部主题</option><option value="erp">事件相关</option><option value="continuous">连续信号</option><option value="preparation">数据准备</option><option value="outputs">统计与输出</option></select></label></div>
@@ -208,8 +240,9 @@
 <p class="note" style="margin-top:1rem">配方的状态和验证结果只适用于各配方文件中记录的具体配置。 <a href="CERTIFICATION_LEVELS.html">验证范围</a></p>
 </section>
 
-<div class="tint"><section class="page-section wrap" id="get-started" aria-labelledby="get-started-title">
-<h2 id="get-started-title">开始使用</h2>
+<section class="page-section wrap" id="get-started" aria-labelledby="get-started-title">
+<p class="section-label"><span>06</span> / 开始使用</p>
+<h2 id="get-started-title">安装并试用一个配方</h2>
 <div class="measure"><p>需要 Python 3.10 或更高版本、已有的 MNE 环境，以及已登录的 Codex CLI 或 Claude Code。默认安装包不带 MNE。如果还没有装，第一条命令改用 <code>python -m pip install "auto-eeg-analysis[analysis]==0.3.4"</code>。默认的审阅阶段还会调用 Codex CLI，所以使用 Claude Code 时也要装好并登录 Codex CLI。</p></div>
 <div class="install-layout">
 <div><ol class="todo"><li>创建工程，里面会带上 AEA 的技能、配方和工具。</li><li>把兼容的数据放进 <code>my-eeg-study/raw/</code>。</li><li>在该目录启动编程客户端，指定适合你实验范式的配方。</li><li>阅读助手起草的方案，批准之后再开始计算。</li></ol><p class="links"><a href="GETTING_STARTED.html">完整安装与依赖说明</a><a href="GETTING_STARTED.html#configure-the-reviewer">为审阅阶段配置审阅模型</a><a href="PACKAGES.html">安装包与版本</a></p></div>
@@ -245,9 +278,10 @@ python tools/install_skills.py --agent both</code></pre>
 <h3 class="subhead">使用 MATLAB 或 EEGLAB？</h3>
 <div class="measure"><p>可以通过 EEGLAB 扩展管理器安装 AEA 0.1.3，或使用 MATLAB 工具箱预览包。原生 MATLAB 流程可以用已分段的数据，按指定的条件、电极和时间窗计算 ERP 平均幅值，其余大部分资源主要使用 MNE-Python。</p></div>
 <p class="links"><a href="EEGLAB.html">EEGLAB 扩展</a><a href="WINDOWS_FIRST_RUN.html">在 Windows 上完成第一份报告</a><a href="MATLAB_NATIVE.html">原生 MATLAB 流程的范围</a></p>
-</section></div>
+</section>
 
 <section class="page-section wrap" id="evidence" aria-labelledby="evidence-title">
+<p class="section-label"><span>07</span> / 验证范围</p>
 <h2 id="evidence-title">已经检查了什么</h2>
 <div class="measure"><p>下面的比较检验计算本身，与编程助手的表现分开。每一项只适用于当时记录的设置和输出。</p></div>
 <table class="evidence"><thead><tr><th scope="col">比较对象</th><th scope="col">结果</th><th scope="col">需要注意</th></tr></thead><tbody>
@@ -263,6 +297,7 @@ python tools/install_skills.py --agent both</code></pre>
 </section>
 
 <section class="page-section wrap" id="project" aria-labelledby="project-title">
+<p class="section-label"><span>08</span> / 贡献与引用</p>
 <h2 id="project-title">参与贡献与引用</h2>
 <div class="measure"><p>欢迎添加配方、改进技能、分享教程，或告诉我们你第一次运行的情况。贡献指南写明了需要提供的证据和署名办法。</p></div>
 <p class="links"><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CONTRIBUTING.md">贡献指南</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues/new?template=first-run-platform-feedback.md">反馈首次运行情况</a><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/issues">提问与报告故障</a></p>
@@ -284,10 +319,10 @@ python tools/install_skills.py --agent both</code></pre>
 </main>
 <p class="sr-only" id="copy-status" role="status" data-copy-success="已复制" data-copy-fallback="已选中，请按 Ctrl/Cmd+C"></p>
 
-<footer class="wrap">
+<footer><div class="wrap">
 <p>详细使用教程以英文版为准，欢迎提交其他语言的社区教程。</p>
 <p>许可：<a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE-HOU">MITNC-1.0（Dengzhe Hou）</a>，<a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/LICENSE">MIT（其他贡献者）</a>，配方元数据 CC BY 4.0，<a href="DATA_LICENSES.html">ERP CORE 衍生数据 CC BY-SA 4.0</a>。</p>
 <p class="links"><a href="https://github.com/dengzhe-hou/Auto-EEG-Analysis/blob/main/CHANGELOG.md">更新记录</a><a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep">基于 ARIS</a><a href="llms.txt">llms.txt</a></p>
-</footer>
+</div></footer>
 </body>
 </html>

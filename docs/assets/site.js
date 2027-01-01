@@ -1,3 +1,41 @@
+// Contents: mark the section being read, and open as a panel on narrow screens.
+const contents = document.getElementById('contents');
+const toggle = document.querySelector('.toc-toggle');
+const entries = [...contents.querySelectorAll('ol a')].map(link => ({ link, section: document.querySelector(link.hash) }));
+function markSection() {
+  const line = window.innerHeight * 0.35;
+  let current = entries[0];
+  for (const entry of entries) if (entry.section.getBoundingClientRect().top <= line) current = entry;
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = entries.at(-1);
+  for (const { link } of entries) {
+    if (link === current.link) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+let queued = false;
+function queueMark() {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => { queued = false; markSection(); });
+}
+window.addEventListener('scroll', queueMark, { passive: true });
+window.addEventListener('resize', queueMark);
+markSection();
+function setContents(open) {
+  contents.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+}
+toggle.addEventListener('click', () => setContents(toggle.getAttribute('aria-expanded') !== 'true'));
+contents.addEventListener('click', event => { if (event.target.closest('a')) setContents(false); });
+contents.addEventListener('focusout', event => {
+  const next = event.relatedTarget;
+  if (next && !contents.contains(next) && !toggle.contains(next)) setContents(false);
+});
+document.addEventListener('click', event => { if (!contents.contains(event.target) && !toggle.contains(event.target)) setContents(false); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && contents.classList.contains('open')) { setContents(false); toggle.focus(); }
+});
+
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 function selectClient(tab, focus = false) {
   for (const item of tabs) {

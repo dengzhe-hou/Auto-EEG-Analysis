@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 430" width="390" height="430" role="img" aria-label="Sessions passed with and without AEA. Result fields 299 and 272 of 300. Complete deliveries 294 and 248 of 300. Multistep workflows 45 and 42 of 72." font-family="Arial, Helvetica, sans-serif">
+<rect x="0.0" y="0.0" width="390.0" height="430.0" fill="#ffffff" />
+<rect x="0.0" y="6.0" width="14.0" height="14.0" fill="#0b7468" />
+<text x="22.0" y="19.0" font-size="15" fill="#14212b" text-anchor="start" font-weight="400">With AEA</text>
+<rect x="150.0" y="6.0" width="14.0" height="14.0" fill="#aab6be" />
+<text x="172.0" y="19.0" font-size="15" fill="#14212b" text-anchor="start" font-weight="400">Without AEA</text>
+<text x="0.0" y="54.0" font-size="16" fill="#14212b" text-anchor="start" font-weight="700">Correct result fields</text>
+<text x="0.0" y="74.0" font-size="13" fill="#50606c" text-anchor="start" font-weight="400">300 sessions per condition</text>
+<line x1="64.8" y1="82.0" x2="64.8" y2="138.0" stroke="#dbe5e9" stroke-width="1.0" />
+<line x1="128.5" y1="82.0" x2="128.5" y2="138.0" stroke="#dbe5e9" stroke-width="1.0" />
+<line x1="192.2" y1="82.0" x2="192.2" y2="138.0" stroke="#dbe5e9" stroke-width="1.0" />
+<line x1="256.0" y1="82.0" x2="256.0" y2="138.0" stroke="#dbe5e9" stroke-width="1.0" />
+<rect x="1.0" y="84.0" width="254.2" height="23.0" fill="#0b7468" />
+<text x="266.0" y="101.0" font-size="16" fill="#14212b" text-anchor="start" font-weight="700">299/300</text>
+<text x="388.0" y="101.0" font-size="14" fill="#50606c" text-anchor="end" font-weight="400">99.7%</text>
+<rect x="1.0" y="111.0" width="231.2" height="23.0" fill="#aab6be" />
+<text x="266.0" y="128.0" font-size="16" fill="#14212b" text-anchor="start" font-weight="400">272/300</text>
+<text x="388.0" y="128.0" font-size="14" fill="#50606c" text-anchor="end" font-weight="400">90.7%</text>
+<line x1="1.0" y1="82.0" x2="1.0" y2="138.0" stroke="#50606c" stroke-width="1.0" />
+<text x="0.0" y="170.0" font-size="16" fill="#14212b" text-anchor="start" font-weight="700">Complete deliveries</text>
+<text x="0.0" y="190.0" font-size="13" fill="#50606c" text-anchor="start" font-weight="400">300 sessions per condition</text>
+<line x1="64.8" y1="198.0" x2="64.8" y2="254.0" stroke="#dbe5e9" stroke-width="1.0" />
+<line x1="128.5" y1="198.0" x2="128.5" y2="254.0" stroke="#dbe5e9" stroke-width="1.0" />
+<line x1="192.2" y1="198.0" x2="192.2" y2="254.0" stroke="#dbe5e9" stroke-width="1.0" />
+<line x1="256.0" y1="198.0" x2="256.0" y2="254.0" stroke="#dbe5e9" stroke-width="1.0" />
+<rect x="1.0" y="200.0" width="249.9" height="23.0" fill="#0b7468" />
+<text x="266.0" y="217.0" font-size="16" fill="#14212b" text-anchor="start" font-weight="700">294/300</text>
+<text x="388.0" y="217.0" font-size="14" fill="#50606c" text-anchor="end" font-weight="400">98.0%</text>
+<rect x="1.0" y="227.0" width="210.8" height="23.0" fill="#aab6be" />
+<text x="266.0" y="244.0" font-size="16" fill="#14212b" text-anchor="start" font-weight="400">248/300</text>
+<text x="388.0" y="244.0" font-size="14" fill="#50606c" text-anchor="end" font-weight="400">82.7%</text>
+<line x1="1.0" y1="198.0" x2="1.0" y2="254.0" stroke="#50606c" stroke-width="1.0" />
+<text x="0.0" y="286.0" font-size="16" fill="#14212b" text-anchor="start" font-weight="700">Longer multistep workflows</text>
+<text x="0.0" y="306.0" font-size="13" fill="#50606c" text-anchor="start" font-weight="400">complete deliveries, 72 sessions per condition</text>
+<line x1="64.8" y1="314.0" x2="64.8" y2="370.0" stroke="#dbe5e9" stroke-width="1.0" />
+<line x1="128.5" y1="314.0" x2="128.5" y2="370.0" stroke="#dbe5e9" stroke-width="1.0" />
+<line x1="192.2" y1="314.0" x2="192.2" y2="370.0" stroke="#dbe5e9" stroke-width="1.0" />
+<line x1="256.0" y1="314.0" x2="256.0" y2="370.0" stroke="#dbe5e9" stroke-width="1.0" />
+<rect x="1.0" y="316.0" width="159.4" height="23.0" fill="#0b7468" />
+<text x="266.0" y="333.0" font-size="16" fill="#14212b" text-anchor="start" font-weight="700">45/72</text>
+<text x="388.0" y="333.0" font-size="14" fill="#50606c" text-anchor="end" font-weight="400">62.5%</text>
+<rect x="1.0" y="343.0" width="148.8" height="23.0" fill="#aab6be" />
+<text x="266.0" y="360.0" font-size="16" fill="#14212b" text-anchor="start" font-weight="400">42/72</text>
+<text x="388.0" y="360.0" font-size="14" fill="#50606c" text-anchor="end" font-weight="400">58.3%</text>
+<line x1="1.0" y1="314.0" x2="1.0" y2="370.0" stroke="#50606c" stroke-width="1.0" />
+<text x="1.0" y="402.0" font-size="13" fill="#50606c" text-anchor="start" font-weight="400">0</text>
+<text x="64.8" y="402.0" font-size="13" fill="#50606c" text-anchor="middle" font-weight="400">25</text>
+<text x="128.5" y="402.0" font-size="13" fill="#50606c" text-anchor="middle" font-weight="400">50</text>
+<text x="192.2" y="402.0" font-size="13" fill="#50606c" text-anchor="middle" font-weight="400">75</text>
+<text x="256.0" y="402.0" font-size="13" fill="#50606c" text-anchor="middle" font-weight="400">100</text>
+<text x="128.5" y="422.0" font-size="13" fill="#50606c" text-anchor="middle" font-weight="400">Sessions passed (%)</text>
+</svg>

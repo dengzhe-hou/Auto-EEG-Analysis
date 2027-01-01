@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 886" width="390" height="886" role="img" aria-label="EEG研究に必要な4つのことと、対応するAEAの手順、スキル、確かめ方をまとめた表。科学的な選択は、研究者が承認する計画で固定する。ノイズが少なく説明の整った記録には、読み込み、品質確認、フィルタ、ICA、エポック化が対応する。前処理とエポック化は最終的なERP振幅をほかのツールボックスと比較し、残りは既知の入力で検査した。明記された数値の決まりはERP、スペクトル、結合性、統計などを扱う。一部の演算は数値で検査し、群間比較と行動解析はインターフェースの検査のみ。ほかの人が確かめられる結果は図、方法欄の文章、報告、監査。スクリプトは再実行でき、監査と図の検査は誤りを仕込んで動作を確認した。" font-family="Arial, 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif">
+<rect x="0.0" y="0.0" width="390.0" height="886.0" fill="#0d1117" />
+<rect x="1.5" y="1.5" width="387.0" height="171.0" fill="none" stroke="#4b3660" stroke-width="3"/>
+<rect x="0.0" y="0.0" width="390.0" height="36.0" fill="#4b3660" />
+<text x="12.0" y="24.0" font-size="17" fill="#e9eff3" text-anchor="start" font-weight="700">科学的な選択の固定</text>
+<text x="12.0" y="60.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">AEAの手順</text>
+<text x="130.0" y="60.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">データの説明と</text>
+<text x="130.0" y="80.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">解析計画</text>
+<text x="12.0" y="110.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">スキル（eeg-…）</text>
+<text x="130.0" y="110.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">recipe · pipeline</text>
+<text x="12.0" y="140.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">確かめ方</text>
+<text x="130.0" y="140.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">研究者が先に</text>
+<text x="130.0" y="160.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">計画を承認</text>
+<rect x="1.5" y="185.5" width="387.0" height="211.0" fill="none" stroke="#574325" stroke-width="3"/>
+<rect x="0.0" y="184.0" width="390.0" height="36.0" fill="#574325" />
+<text x="12.0" y="208.0" font-size="17" fill="#e9eff3" text-anchor="start" font-weight="700">ノイズが少なく、説明の整った記録</text>
+<text x="12.0" y="244.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">AEAの手順</text>
+<text x="130.0" y="244.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">読み込み、品質確認、</text>
+<text x="130.0" y="264.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">フィルタ、ICA、エポック</text>
+<text x="12.0" y="294.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">スキル（eeg-…）</text>
+<text x="130.0" y="294.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">bids · qc · preprocess</text>
+<text x="130.0" y="314.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">ica · epoch</text>
+<text x="12.0" y="344.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">確かめ方</text>
+<text x="130.0" y="344.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">preprocessとepochは</text>
+<text x="130.0" y="364.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">ERP振幅を他ツールと比較。</text>
+<text x="130.0" y="384.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">ほかは既知の入力で検査</text>
+<rect x="1.5" y="409.5" width="387.0" height="251.0" fill="none" stroke="#1f5046" stroke-width="3"/>
+<rect x="0.0" y="408.0" width="390.0" height="36.0" fill="#1f5046" />
+<text x="12.0" y="432.0" font-size="17" fill="#e9eff3" text-anchor="start" font-weight="700">明記された数値の決まり</text>
+<text x="12.0" y="468.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">AEAの手順</text>
+<text x="130.0" y="468.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">ERP、時間周波数、</text>
+<text x="130.0" y="488.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">スペクトル、結合性、統計など</text>
+<text x="12.0" y="518.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">スキル（eeg-…）</text>
+<text x="130.0" y="518.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">erp · tfr · spectral</text>
+<text x="130.0" y="538.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">connectivity · microstate · complexity</text>
+<text x="130.0" y="558.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">source · stats · group-compare</text>
+<text x="130.0" y="578.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">decoding · behavior</text>
+<text x="12.0" y="608.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">確かめ方</text>
+<text x="130.0" y="608.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">一部の演算を数値で検査。</text>
+<text x="130.0" y="628.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">group-compareとbehaviorは</text>
+<text x="130.0" y="648.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">インターフェースの検査のみ</text>
+<rect x="1.5" y="673.5" width="387.0" height="211.0" fill="none" stroke="#2f4670" stroke-width="3"/>
+<rect x="0.0" y="672.0" width="390.0" height="36.0" fill="#2f4670" />
+<text x="12.0" y="696.0" font-size="17" fill="#e9eff3" text-anchor="start" font-weight="700">ほかの人が確かめられる結果</text>
+<text x="12.0" y="732.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">AEAの手順</text>
+<text x="130.0" y="732.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">図、方法欄の文章、</text>
+<text x="130.0" y="752.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">報告、監査</text>
+<text x="12.0" y="782.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">スキル（eeg-…）</text>
+<text x="130.0" y="782.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">figure · methods-text</text>
+<text x="130.0" y="802.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">report · audit</text>
+<text x="12.0" y="832.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">確かめ方</text>
+<text x="130.0" y="832.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">スクリプトは再実行可能。</text>
+<text x="130.0" y="852.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">監査と図の検査は</text>
+<text x="130.0" y="872.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">誤りを仕込んで動作を確認</text>
+</svg>

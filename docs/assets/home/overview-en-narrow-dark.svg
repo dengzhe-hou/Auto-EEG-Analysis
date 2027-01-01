@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 886" width="390" height="886" role="img" aria-label="Table matching four needs of an EEG study to the AEA procedure, its skills and how they are checked. Fixed scientific choices come from a plan the researcher approves. Clean recordings come from import, quality control, filtering, ICA and epoching. Preprocessing and epoching were compared with other toolboxes through the final ERP amplitudes, and the others had known-input tests. Stated numerical rules cover ERP, spectra, connectivity, statistics and more. Selected operations were tested numerically, while group comparison and behavior had interface checks only. Results others can check are figures, methods text, a report and an audit. Saved scripts can be rerun, and the audit and figure checks were tried on planted errors." font-family="Arial, Helvetica, sans-serif">
+<rect x="0.0" y="0.0" width="390.0" height="886.0" fill="#0d1117" />
+<rect x="1.5" y="1.5" width="387.0" height="171.0" fill="none" stroke="#4b3660" stroke-width="3"/>
+<rect x="0.0" y="0.0" width="390.0" height="36.0" fill="#4b3660" />
+<text x="12.0" y="24.0" font-size="17" fill="#e9eff3" text-anchor="start" font-weight="700">Fixed scientific choices</text>
+<text x="12.0" y="60.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">AEA procedure</text>
+<text x="130.0" y="60.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">Dataset brief and</text>
+<text x="130.0" y="80.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">analysis plan</text>
+<text x="12.0" y="110.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">Skills (eeg-…)</text>
+<text x="130.0" y="110.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">recipe · pipeline</text>
+<text x="12.0" y="140.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">How it is checked</text>
+<text x="130.0" y="140.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">The researcher approves</text>
+<text x="130.0" y="160.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">the plan first</text>
+<rect x="1.5" y="185.5" width="387.0" height="211.0" fill="none" stroke="#574325" stroke-width="3"/>
+<rect x="0.0" y="184.0" width="390.0" height="36.0" fill="#574325" />
+<text x="12.0" y="208.0" font-size="17" fill="#e9eff3" text-anchor="start" font-weight="700">Clean, well-described recordings</text>
+<text x="12.0" y="244.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">AEA procedure</text>
+<text x="130.0" y="244.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">Import, quality control,</text>
+<text x="130.0" y="264.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">filtering, ICA, epochs</text>
+<text x="12.0" y="294.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">Skills (eeg-…)</text>
+<text x="130.0" y="294.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">bids · qc · preprocess</text>
+<text x="130.0" y="314.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">ica · epoch</text>
+<text x="12.0" y="344.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">How it is checked</text>
+<text x="130.0" y="344.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">preprocess, epoch: final ERP</text>
+<text x="130.0" y="364.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">amplitudes vs other toolboxes.</text>
+<text x="130.0" y="384.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">Others: known-input tests</text>
+<rect x="1.5" y="409.5" width="387.0" height="251.0" fill="none" stroke="#1f5046" stroke-width="3"/>
+<rect x="0.0" y="408.0" width="390.0" height="36.0" fill="#1f5046" />
+<text x="12.0" y="432.0" font-size="17" fill="#e9eff3" text-anchor="start" font-weight="700">Stated numerical rules</text>
+<text x="12.0" y="468.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">AEA procedure</text>
+<text x="130.0" y="468.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">ERP, time-frequency, spectra,</text>
+<text x="130.0" y="488.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">connectivity, statistics, more</text>
+<text x="12.0" y="518.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">Skills (eeg-…)</text>
+<text x="130.0" y="518.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">erp · tfr · spectral</text>
+<text x="130.0" y="538.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">connectivity · microstate · complexity</text>
+<text x="130.0" y="558.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">source · stats · group-compare</text>
+<text x="130.0" y="578.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">decoding · behavior</text>
+<text x="12.0" y="608.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">How it is checked</text>
+<text x="130.0" y="608.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">Selected operations tested</text>
+<text x="130.0" y="628.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">numerically. group-compare and</text>
+<text x="130.0" y="648.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">behavior: interface checks only</text>
+<rect x="1.5" y="673.5" width="387.0" height="211.0" fill="none" stroke="#2f4670" stroke-width="3"/>
+<rect x="0.0" y="672.0" width="390.0" height="36.0" fill="#2f4670" />
+<text x="12.0" y="696.0" font-size="17" fill="#e9eff3" text-anchor="start" font-weight="700">Results others can check</text>
+<text x="12.0" y="732.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">AEA procedure</text>
+<text x="130.0" y="732.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">Figures, methods text,</text>
+<text x="130.0" y="752.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">report and audit</text>
+<text x="12.0" y="782.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">Skills (eeg-…)</text>
+<text x="130.0" y="782.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">figure · methods-text</text>
+<text x="130.0" y="802.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">report · audit</text>
+<text x="12.0" y="832.0" font-size="13" fill="#a3b1bb" text-anchor="start" font-weight="400">How it is checked</text>
+<text x="130.0" y="832.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">Saved scripts can be rerun.</text>
+<text x="130.0" y="852.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">Audit and figure checks</text>
+<text x="130.0" y="872.0" font-size="14.5" fill="#e9eff3" text-anchor="start" font-weight="400">tried on planted errors</text>
+</svg>

@@ -2,13 +2,18 @@
 
 # Auto EEG Analysis
 
-**EEG analysis procedures that your coding agent can follow.**
-
 [![arXiv 2612.50781](https://img.shields.io/badge/arXiv-2612.50781-b31b1b)](https://arxiv.org/abs/2612.50781)
 [![PyPI version](https://img.shields.io/pypi/v/auto-eeg-analysis?color=0072b2)](https://pypi.org/project/auto-eeg-analysis/)
 [![Python 3.10 or newer](https://img.shields.io/badge/python-3.10%2B-0072b2)](docs/GETTING_STARTED.md)
 [![CI status](https://github.com/dengzhe-hou/Auto-EEG-Analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/dengzhe-hou/Auto-EEG-Analysis/actions/workflows/ci.yml)
 [![License: MITNC-1.0 and MIT](https://img.shields.io/badge/license-MITNC--1.0%20and%20MIT-50606c)](#license)
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/home/overview-en-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/assets/home/overview-en-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home/overview-en-dark.svg">
+  <img src="docs/assets/home/overview-en-light.svg" width="100%" alt="Table matching four needs of an EEG study to the AEA procedure, its skills and how they are checked. Fixed scientific choices come from a plan the researcher approves. Clean recordings come from import, quality control, filtering, ICA and epoching. Preprocessing and epoching were compared with other toolboxes through the final ERP amplitudes, and the others had known-input tests. Stated numerical rules cover ERP, spectra, connectivity, statistics and more. Selected operations were tested numerically, while group comparison and behavior had interface checks only. Results others can check are figures, methods text, a report and an audit. Saved scripts can be rerun, and the audit and figure checks were tried on planted errors.">
+</picture>
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -16,14 +21,21 @@
 
 </div>
 
-An AI agent can write MNE code that runs and still uses the wrong event code, time window or averaging rule. AEA is for EEG researchers who want Codex or Claude Code to do the computing while they keep the scientific decisions. Its **22 skills** and **10 study recipes** spell out the steps, settings and checks. You approve the plan, the agent runs it in your own Python environment, and you keep the scripts, numbers, figures and methods text.
+An AI agent can write MNE code that runs and still uses the wrong event code, time window or averaging rule. AEA is for EEG researchers who want Codex or Claude Code to do the computing while they keep the scientific decisions. It provides the following.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home/overview-en-dark.svg">
-  <img src="docs/assets/home/overview-en-light.svg" width="100%" alt="Overview: you decide and approve the plan, the agent follows AEA and runs it, you keep the scripts and results">
-</picture>
+1. **10 study recipes** cover whole designs, from N400 and P300 to resting-state connectivity. Each states whether it is validated or experimental.
+2. **22 skills** write down the inputs, methods and numerical conventions for one kind of operation each.
+3. **A plan you approve** comes before any computing. The agent then runs it in your own Python environment.
+4. **Files you keep** include the scripts, numbers, figures and methods text, so the analysis can be rerun and checked.
 
-<sub>Schematic of who does what. The waveform below it is real output from the N400 tutorial.</sub>
+The same model with and without AEA, from [the paper](https://arxiv.org/abs/2612.50781). This comparison used one model, Claude Haiku 5.5, and both sides worked from the same fixed plans. Most task families showed little or no difference.
+
+|  | Agent alone | Agent with AEA |
+| --- | --- | --- |
+| **Short, specified tasks** | 272 of 300 sessions with correct result fields | 299 of 300 |
+| **Largest gap among those tasks, line-noise band value** | The plan could be read as a plain average of the frequency bins. 1 of 15 sessions reported the reference value | The spectral skill says the two end bins count half. 15 of 15 sessions reported it |
+| **Longer multistep workflows** | 42 of 72 complete deliveries | 45 of 72, no clear advantage |
+| **Analysis cost, short tasks** | Lower | 88.7% higher |
 
 [Example](#example) · [Results](#results) · [Quickstart](#quickstart) · [Library](#library) · [Validation](#validation) · [Contribute](#contributing) · [Cite](#cite)
 
@@ -50,6 +62,8 @@ python tools/examples/gen_recipe_case_figures.py --run-dir projects/n400-recipe-
 [The paper](https://arxiv.org/abs/2612.50781) gave one model, Claude Haiku 5.5, the same 100 requests with and without AEA, three times each. The plans were fixed beforehand. The multistep workflows were a separate test on 24 other recordings, also three times each.
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/home/results-en-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/assets/home/results-en-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home/results-en-dark.svg">
   <img src="docs/assets/home/results-en-light.svg" width="100%" alt="Sessions passed with and without AEA. Result fields 299 and 272 of 300. Complete deliveries 294 and 248 of 300. Multistep workflows 45 and 42 of 72.">
 </picture>
